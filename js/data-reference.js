@@ -209,3 +209,52 @@ HUB.templates = [
  {id:"incident", name:"Incident log entry", note:"One line per event during an emergency.",
   text:"[time] [who] — Observation / Action / Authorization from [name] / Result / Evidence file"}
 ];
+
+HUB.refs.unshift({
+  id: "cto-progress-2026-12-01",
+  group: "Management reports",
+  title: "CTO Progress Report - December 1, 2026",
+  sum: "Engineering progress, product planning, tool preparation, documentation and website improvements.",
+  blocks: [
+    {
+      h: "Executive summary",
+      p: "Vionario has established its product development direction and is preparing its engineering foundation while improving the official website."
+    },
+    {
+      h: "Department progress",
+      table: {
+        head: ["Priority", "Status"],
+        rows: [
+          ["Product engineering", "Strategic planning complete"],
+          ["Ultimate Engineering Stack", "Core preparation complete; technical verification deferred"],
+          ["Engineering Hub V2.0", "Approved; management reporting initiated"],
+          ["Website enhancement", "Enhanced homepage deployed"],
+          ["Website Template Factory", "Queued"]
+        ]
+      }
+    },
+    {
+      h: "Accomplishments",
+      ul: [
+        "Established the product development direction.",
+        "Completed core engineering tool selection and offline preparation.",
+        "Approved centralized engineering documentation.",
+        "Deployed the enhanced website homepage.",
+        "Completed homepage SEO improvements through saved-content verification."
+      ]
+    },
+    {
+      h: "Next priorities",
+      ol: [
+        "Finalize engineering stack preparation.",
+        "Expand the centralized documentation portal.",
+        "Continue website improvements.",
+        "Begin product development following readiness approval."
+      ]
+    },
+    {
+      h: "Quality and governance",
+      note: "Implementation and technical acceptance are separate milestones. Outstanding verification remains tracked. Confidential engineering records are excluded from this public summary."
+    }
+  ]
+});
