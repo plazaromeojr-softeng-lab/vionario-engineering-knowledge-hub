@@ -211,50 +211,186 @@ HUB.templates = [
 ];
 
 HUB.refs.unshift({
-  id: "cto-progress-2026-12-01",
-  group: "Management reports",
-  title: "CTO Progress Report - December 1, 2026",
-  sum: "Engineering progress, product planning, tool preparation, documentation and website improvements.",
-  blocks: [
+  "id": "cto-progress-2026-12-01",
+  "group": "Management reports",
+  "title": "CTO Executive Report - December 1, 2026",
+  "sum": "Engineering strategy, delivery plan, accomplishments and next priorities.",
+  "blocks": [
     {
-      h: "Executive summary",
-      p: "Vionario has established its product development direction and is preparing its engineering foundation while improving the official website."
+      "h": "01 - Executive summary",
+      "p": "Vionario is strengthening its engineering department while improving its official website and preparing for its own software product. Product planning and core engineering tool preparation are complete. Our next goal is to begin building the product through a controlled, efficient development process."
     },
     {
-      h: "Department progress",
-      table: {
-        head: ["Priority", "Status"],
-        rows: [
-          ["Product engineering", "Strategic planning complete"],
-          ["Ultimate Engineering Stack", "Core preparation complete; technical verification deferred"],
-          ["Engineering Hub V2.0", "Approved; management reporting initiated"],
-          ["Website enhancement", "Enhanced homepage deployed"],
-          ["Website Template Factory", "Queued"]
+      "h": "02 - Department progress",
+      "table": {
+        "head": [
+          "Priority",
+          "Progress",
+          "Status"
+        ],
+        "rows": [
+          [
+            "P01 - Product engineering",
+            "Planning complete",
+            "Development pending readiness approval"
+          ],
+          [
+            "P02 - Engineering stack",
+            "Preparation delivered",
+            "Advanced verification deferred"
+          ],
+          [
+            "P03 - Engineering Hub",
+            "Management reporting deployed",
+            "Full expansion planned"
+          ],
+          [
+            "P04 - Website enhancement",
+            "1 of 6 pages deployed",
+            "One additional page staged"
+          ],
+          [
+            "P05 - Template Factory",
+            "Queued",
+            "Future engineering initiative"
+          ]
         ]
       }
     },
     {
-      h: "Accomplishments",
-      ul: [
-        "Established the product development direction.",
-        "Completed core engineering tool selection and offline preparation.",
-        "Approved centralized engineering documentation.",
-        "Deployed the enhanced website homepage.",
-        "Completed homepage SEO improvements through saved-content verification."
+      "h": "03 - How our engineering department works",
+      "p": "Think of software development like building a house. Management decides what the house should achieve. The CTO prepares the blueprint, selects the tools and establishes quality standards. The engineering team builds it, an independent reviewer checks it, and the CTO approves the finished work before release."
+    },
+    {
+      "h": "04 - Our engineering tools",
+      "table": {
+        "head": [
+          "Capability",
+          "Business benefit"
+        ],
+        "rows": [
+          [
+            "AI-assisted development",
+            "Build software efficiently with human oversight"
+          ],
+          [
+            "Independent technical review",
+            "Identify defects before release"
+          ],
+          [
+            "Version control",
+            "Track changes and preserve previous work"
+          ],
+          [
+            "Reusable engineering standards",
+            "Reduce repeated work and improve consistency"
+          ],
+          [
+            "Centralized documentation",
+            "Preserve knowledge and make information easier to find"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "05 - Product development strategy",
+      "ol": [
+        "Define the product requirements and user experience.",
+        "Build an interactive frontend using fictional data.",
+        "Connect the application to its database and backend.",
+        "Implement integrations and automation capabilities.",
+        "Test, review and approve the product.",
+        "Release and maintain the approved application."
       ]
     },
     {
-      h: "Next priorities",
-      ol: [
-        "Finalize engineering stack preparation.",
-        "Expand the centralized documentation portal.",
-        "Continue website improvements.",
-        "Begin product development following readiness approval."
+      "h": "06 - Engineering Knowledge Hub",
+      "p": "The Engineering Hub brings technical knowledge and management reporting into one searchable location. Its existing scenario library contains 46 engineering scenarios and 15 core frameworks. The approved expansion will organize additional project documentation, lessons, procedures and progress records while protecting confidential information."
+    },
+    {
+      "h": "07 - Website progress",
+      "table": {
+        "head": [
+          "Page",
+          "Status"
+        ],
+        "rows": [
+          [
+            "Home",
+            "Enhanced and deployed; provisionally accepted"
+          ],
+          [
+            "Services",
+            "New design staged; corrections ongoing"
+          ],
+          [
+            "Work",
+            "Pending"
+          ],
+          [
+            "Agency",
+            "Pending"
+          ],
+          [
+            "Insights",
+            "Pending"
+          ],
+          [
+            "Contact",
+            "Pending"
+          ],
+          [
+            "Unified navigation",
+            "Planned"
+          ],
+          [
+            "Final quality verification",
+            "Pending"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "08 - Website accomplishments",
+      "ul": [
+        "Enhanced the official homepage design.",
+        "Improved the service and industry showcase sections.",
+        "Improved article presentation and homepage SEO settings.",
+        "Prepared the enhanced Services design without deploying it to the official Services page.",
+        "Preserved existing page content and prepared recovery snapshots."
       ]
     },
     {
-      h: "Quality and governance",
-      note: "Implementation and technical acceptance are separate milestones. Outstanding verification remains tracked. Confidential engineering records are excluded from this public summary."
+      "h": "09 - Website delivery progress",
+      "p": "One of six main pages has been enhanced and deployed (16.7%). One additional page is staged and undergoing corrections. Four pages remain pending. Final independent website verification and recovery qualification are not yet complete."
+    },
+    {
+      "h": "10 - Immediate delivery roadmap",
+      "ol": [
+        "Review and accept the consolidated engineering preparation package.",
+        "Expand centralized engineering documentation.",
+        "Begin product frontend development following readiness approval.",
+        "Continue website design and quality verification in parallel.",
+        "Implement backend functionality and integrations in later phases."
+      ]
+    },
+    {
+      "h": "11 - Cost and quality controls",
+      "ul": [
+        "Reuse existing tools and resources wherever practical.",
+        "No additional engineering expenditure has been authorized for current preparation work.",
+        "Separate implementation from independent quality verification.",
+        "Require approval before major production releases.",
+        "Preserve historical work and recovery evidence."
+      ]
+    },
+    {
+      "h": "12 - Management conclusion",
+      "p": "The engineering department has established its direction, selected its core tools and introduced centralized management reporting. Website improvements are progressing in parallel. The next major milestone is engineering readiness approval and the beginning of product implementation."
+    },
+    {
+      "h": "Reporting boundaries",
+      "note": "This is a public-safe management summary. Detailed product specifications, internal technical configurations and security evidence remain confidential. Engineering preparation completion does not establish full runtime-security qualification or production readiness."
     }
   ]
 });
