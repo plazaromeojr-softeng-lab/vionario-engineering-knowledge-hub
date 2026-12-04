@@ -49,7 +49,7 @@ function searchScenarios(q, cat) {
 
 /* ---------- routing ---------- */
 function parseHash() {
-  const p = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  const p = location.hash.slice(1).split('/').filter(Boolean);
   if (p[0] === 's' && p[1] && byId[p[1].toUpperCase()]) return { type: 's', id: p[1].toUpperCase(), tab: TABS.some(t => t[0] === p[2]) ? p[2] : 'overview' };
   if (p[0] === 'f' && fwById[p[1]]) return { type: 'f', id: p[1] };
   if (p[0] === 'r' && refById[p[1]]) return { type: 'r', id: p[1] };
@@ -57,14 +57,16 @@ function parseHash() {
 }
 const href = r => r.type === 's' ? `#/s/${r.id}${r.tab && r.tab !== 'overview' ? '/' + r.tab : ''}` : `#/${r.type}/${r.id}`;
 function render() {
+  if (window.renderProjectRoute?.(userNav)) { userNav = false; return; }
   route = parseHash();
   if (route.type === 's' && filter !== -1) filter = byId[route.id].cat;
   renderMenu(); renderResults(); renderRefs(); renderDetail();
   if (userNav) {
     userNav = false;
     const t = $('detailTitle');
-    if (t) t.focus({ preventScroll: true });
-    if (innerWidth <= 1050) $('detail').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
+    if (route.fallback) $('search').focus({preventScroll:true});
+    else if (t) t.focus({ preventScroll: true });
+    if (!route.fallback && innerWidth <= 1050) $('detail').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
   }
 }
 
@@ -199,6 +201,13 @@ function nextBoxHtml(s) {
   const i = gates.indexOf(g);
   return `<p class="next-text"><strong>What should I do next?</strong> ${g.id} ${esc(g.name)}: ${esc(s.g[i])}</p><button type="button" class="print-btn" data-open-gate="${g.id}">Show ${g.id} details</button>`;
 }
+function estimatedEffort(id) {
+  const hours = H.effortHours[id];
+  const rows = gates.map((gate, i) => [gate.id + ' · ' + gate.name, hours[i] + 'h']);
+  return sec('Estimated effort', '<div class="effort">' + table({head: ['Gate', 'Person-hours'], rows}) +
+    '</div><p>Draft hands-on person-hours for a normally scoped assignment. These planning estimates do not measure performance or specify elapsed time, a deadline or an SLA. G5 covers review and acceptance effort and excludes approval waits. G7 covers the first maintenance check only.</p>');
+}
+
 function scenarioPage(s) {
   const f = fwById[s.fw], cat = cats[s.cat], tab = route.tab || 'overview';
   const rel = (s.rel || []).map(id => byId[id]).filter(Boolean);
@@ -207,7 +216,7 @@ function scenarioPage(s) {
       + sec('Required information and prerequisites', ul(s.info) + ul(['A named human owner and an approved assignment brief (G1).', 'Authorized access to the environment you will use. Access you were given is not the same as authority to change it.', 'A private copy or separate workspace. The live product stays untouched until G6.']))
       + (s.light ? sec('Keeping it proportionate', `<p>${esc(f.light)}</p><p class="notice">Lightweight never means skipping CTO approval, independent QA, human acceptance or separate release authorization.</p>`) : '')
       + (rel.length ? sec('Related scenarios', `<ul class="fw-sc-list">${rel.map(r => `<li><a href="#/s/${r.id}">${esc(r.t)}</a> <small>${r.id}</small></li>`).join('')}</ul>`) : ''),
-    workflow: sec('Engineering workflow', `<div class="next-box" data-next>${nextBoxHtml(s)}</div><p>Follow the seven gates in order. Select a gate for what to do in this scenario, the standard activities of the ${esc(f.name)} framework, the evidence needed and when to stop.</p>`
+    workflow: estimatedEffort(s.id) + sec('Workflow', `<div class="next-box" data-next>${nextBoxHtml(s)}</div><p>Follow the seven gates in order. Select a gate for what to do in this scenario, the standard activities of the ${esc(f.name)} framework, the evidence needed and when to stop.</p>`
       + gateAccordion('sc-' + s.id, g => {
         const i = gates.indexOf(g);
         return { summary: s.g[i], body: `<p class="gate-meta">Responsible: ${esc(g.who)}</p><h4>Standard activities (${esc(f.name)})</h4>${ul(f.gates[g.id] || [])}${gateCommon(g)}` };
@@ -310,6 +319,7 @@ function copyTemplate(id) {
 const modal = $('command'), cs = $('commandSearch');
 let matches = [], active = 0;
 const palette = [
+  ...(window.projectSearch || []),
   ...items.map(s => ({ label: s.t, category: `${s.id} · ${cats[s.cat].name}`, hay: scenHay(s), title: (s.id + ' ' + s.t).toLowerCase(), go: () => { filter = s.cat; location.hash = `#/s/${s.id}`; } })),
   ...fws.map(f => ({ label: f.name, category: 'Core framework', hay: `${f.name} ${f.purpose} ${f.track} framework ${f.scenarios.map(s => s.id).join(' ')}`.toLowerCase(), title: f.name.toLowerCase(), go: () => { location.hash = `#/f/${f.id}`; } })),
   ...refs.map(r => ({ label: r.title, category: 'Reference', hay: `${r.title} ${r.sum} ${r.group}`.toLowerCase(), title: r.title.toLowerCase(), go: () => { location.hash = `#/r/${r.id}`; } }))
@@ -319,7 +329,8 @@ function drawCommand() {
   matches = tokens.length ? palette.map(p => ({ p, r: rank(p.hay, p.title, tokens) })).filter(x => x.r >= 0).sort((a, b) => b.r - a.r).map(x => x.p) : palette;
   active = 0;
   $('commandResults').innerHTML = matches.length ? matches.map((x, i) => `<button type="button" role="option" id="cmd-${i}" data-i="${i}" aria-selected="${i === 0}"><span>${esc(x.label)}</span><small>${esc(x.category)}</small></button>`).join('') : '<p class="no-results">No matching scenarios, frameworks or references.</p>';
-  cs.setAttribute('aria-activedescendant', matches.length ? 'cmd-0' : '');
+  if (matches.length) cs.setAttribute('aria-activedescendant', 'cmd-0');
+  else cs.removeAttribute('aria-activedescendant');
 }
 function setActive(i) {
   if (!matches.length) return;
@@ -350,7 +361,7 @@ document.addEventListener('click', e => {
 window.addEventListener('hashchange', render);
 document.addEventListener('keydown', e => {
   const tag = (document.activeElement && document.activeElement.tagName) || '';
-  if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) && !modal.open) { e.preventDefault(); $('search').focus(); }
+  if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) && !modal.open) { e.preventDefault(); if ($('library').hidden) openCommand(); else $('search').focus(); }
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommand(); }
 });
 $('openCommand').onclick = openCommand;
@@ -363,6 +374,12 @@ cs.onkeydown = e => {
 };
 $('commandResults').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) choose(matches[Number(b.dataset.i)]); });
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+const browse = document.querySelector('.browse');
+const compact = window.matchMedia('(max-width: 1024px)');
+function adaptBrowse() { browse.open = !compact.matches; }
+adaptBrowse();
+compact.addEventListener('change', adaptBrowse);
 
 if (parseHash().type === 's') filter = byId[parseHash().id].cat;
 render();

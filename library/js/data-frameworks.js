@@ -11,7 +11,7 @@ HUB.frameworks = [
  use: ["The client has an idea or problem but no agreed solution.", "A quote, estimate or go/no-go decision depends on technical facts you do not have yet.", "A proof of concept is needed before committing to a build."],
  notFor: "Scope is already agreed and approved. Open the matching build, repair or optimization scenario instead.",
  gates: {
-  G1: ["Write down the client’s goal, the business problem, constraints (deadline, budget range, existing systems) and the business owner.", "Agree with the CTO on discovery scope: the questions to answer, a time limit and read-only access only."],
+  G1: ["Write down the client’s goal, the business problem, constraints (deadline and existing systems) and the business owner.", "Agree with the CTO on discovery scope: the questions to answer, a time limit and read-only access only."],
   G2: ["Plan the investigation: what will be inspected, what small experiments are allowed and what the final recommendation must contain.", "Get CTO approval of the approach and send R1 (discovery scope and timeline)."],
   G3: ["Inspect existing systems read-only. Build throwaway experiments only in a local or private workspace with fictional data.", "Record findings as three separate lists: facts, assumptions and unknowns."],
   G4: ["Ask for an independent review of the findings: is every claim backed by evidence, are risks complete, are estimates reasonable?", "Record anything not verified as NOT TESTED and send R2."],

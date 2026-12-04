@@ -200,7 +200,7 @@ HUB.scenariosB = [
 
 {id:"DEV-01",t:"New software development",fw:"custom-software",
  why:"Creating a new application from requirements is the Custom Software Development framework’s main case.",
- kw:"new software application app build develop django python web app portal tool system from scratch signflow genesis",
+ kw:"new software application app build develop django python web app portal tool system from scratch",
  sum:"Plan and build a new application from agreed requirements in a separate workspace with tests, history and a recovery plan.",
  use:["A business problem needs a custom application.","No existing tool fits.","Requirements can be written and agreed."],
  not:"A quick proof (DEV-08), a feature in an existing app (DEV-02) or only a repair (DEV-03).",

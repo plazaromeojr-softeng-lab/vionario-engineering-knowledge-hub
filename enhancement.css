@@ -1,0 +1,68 @@
+/* Shared workspace layout for the Hub and standalone library. */
+[hidden] { display: none !important; }
+:root { --gutter: clamp(16px, 2vw, 32px); }
+html, body { background: #181c20; }
+body { padding: 0 var(--gutter) 32px; }
+body::before { content: none; }
+header, .shell { max-width: none; width: 100%; background: transparent; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; }
+header { height: auto; min-height: 68px; padding: 10px 0; gap: 28px; border-bottom: 1px solid var(--line); }
+.brand { text-decoration: none; }
+#primary { display: flex; align-items: stretch; gap: 18px; margin-right: auto; }
+#primary a { display: flex; align-items: center; color: var(--muted); font-weight: 600; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
+#primary a[aria-current] { color: var(--accent); border-color: currentColor; }
+#primary a:hover, #projects a:hover { color: white; }
+.shell { overflow: visible; padding: 0; }
+.work { padding: 20px 0; display: grid; align-items: start; gap: 20px; grid-template-columns: clamp(175px,15vw,250px) minmax(230px,.78fr) minmax(0,1.65fr); }
+.side, .directory, .detail, #projects { min-width: 0; }
+.side, .directory { padding: 0; border: 0; background: transparent; }
+.side summary { font-size: 14px; font-weight: 600; cursor: pointer; padding: 7px 0; }
+.browse-body { margin-top: 8px; }
+.directory .intro h1 { margin: 0 0 12px; font-size: 24px; }
+.results { max-height: max(340px, calc(100vh - 235px)); }
+.detail, .project-grid article, .project-reader article { padding: clamp(18px, 2vw, 32px); border: 1px solid var(--line); background: #202428; border-radius: 8px; }
+.detail { grid-column: auto; }
+.detail p, #projects p, .detail .simple-list { max-width: 76ch; }
+.detail p, #projects p { font-size: 14px; line-height: 1.65; }
+.detail h2, #projects h1 { font-size: clamp(24px, 2vw, 32px); }
+.appear { animation: none; }
+.effort { max-width: 48rem; }
+.effort td, .effort thead th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.effort .tbl :is(td,th) { padding: 5px 10px; }
+.detail-tabs { gap: 10px 16px; }
+.detail-tabs button:hover, .detail-tabs button[aria-selected=true] { color: var(--accent); }
+#projects { padding: 20px 0; }
+#projects h1 { margin: 0 0 12px; }
+#projects a { color: var(--accent); text-underline-offset: 3px; }
+.project-grid, .project-reader { display: grid; gap: 20px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.project-grid h2, .project-reader h2 { font-size: 20px; margin-top: 0; }
+.project-reader { grid-template-columns: minmax(190px,.45fr) minmax(0,1.55fr); align-items: start; }
+.project-reader li { margin-block: 8px; }
+.project-reader nav ul { padding-left: 18px; }
+.project-reader section + section { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 24px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.detail h2:focus-visible, .search:focus-within, .command-input:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (max-width: 1024px) {
+  .work { grid-template-columns: minmax(200px,.65fr) minmax(0,1.35fr); gap: 16px; }
+  .side { grid-area: 1 / 1 / 2 / -1; }
+  .side summary { border-bottom: 1px solid var(--line); }
+  .directory, .detail { grid-row: 2; }
+  .detail { grid-column: 2; }
+}
+@media (max-width: 700px) {
+  header { flex-wrap: wrap; gap: 8px 14px; justify-content: space-between; }
+  #primary { order: 3; width: 100%; gap: 16px; font-size: 13px; }
+  #primary a { line-height: 1.35; }
+  .work, .project-grid, .project-reader { display: grid; grid-template-columns: minmax(0,1fr); }
+  .work > * { grid-column: 1; grid-row: auto; }
+  .directory { padding: 0; }
+  .side .reference-menu { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); overflow: visible; }
+  .side .reference-menu .guide-link { white-space: normal; }
+  .results { max-height: 220px; }
+  .detail-tabs button, .command-trigger { min-height: 34px; }
+}
+@media print {
+  #projects { padding: 0; }
+  .project-reader { display: block; }
+  .project-reader nav { display: none; }
+  .project-reader article { border: 0; background: white; padding: 0; }
+}
