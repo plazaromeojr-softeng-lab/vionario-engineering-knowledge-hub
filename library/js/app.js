@@ -59,6 +59,10 @@ const href = r => r.type === 's' ? `#/s/${r.id}${r.tab && r.tab !== 'overview' ?
 function render() {
   if (window.renderProjectRoute?.(userNav)) { userNav = false; return; }
   route = parseHash();
+  const gateId = location.hash.split('/')[4];
+  if (route.type === 's' && route.tab === 'workflow' && gates.some(g => g.id === gateId)) {
+    selectedGates.set(route.id, gateId);
+  }
   if (route.type === 's' && filter !== -1) filter = byId[route.id].cat;
   renderMenu(); renderResults(); renderRefs(); renderDetail();
   if (userNav) {
@@ -117,6 +121,10 @@ function blocksHtml(bl) {
     let h = '';
     if (b.h) h += `<h3 class="sec">${esc(b.h)}</h3>`;
     if (b.p) h += `<p>${esc(b.p)}</p>`;
+    if (b.caseLink) {
+      const prefix = window.renderProjectRoute ? '' : '../index.html';
+      h += `<p><a href="${prefix}#/doc/${esc(b.caseLink.id)}">${esc(b.caseLink.label)}</a></p>`;
+    }
     if (b.gates) h += gatesTable() + `<h3 class="sec">Gate details</h3>` + gateAccordion('master', g => ({ summary: g.ask, body: `<p class="gate-meta">Responsible: ${esc(g.who)}</p>${gateCommon(g)}` }));
     if (b.ol) h += ol(b.ol);
     if (b.ul) h += ul(b.ul);
@@ -208,19 +216,60 @@ function estimatedEffort(id) {
     '</div><p>Draft hands-on person-hours for a normally scoped assignment. These planning estimates do not measure performance or specify elapsed time, a deadline or an SLA. G5 covers review and acceptance effort and excludes approval waits. G7 covers the first maintenance check only.</p>');
 }
 
+const selectedGates = new Map();
+function scenarioGates(s, rowFor) {
+  const selected = selectedGates.get(s.id) || 'G1';
+  const buttons = gates.map((g,i) => `<button type="button" data-select-gate="${g.id}" aria-pressed="${selected === g.id}" aria-controls="card-${g.id}"><strong>${g.id} ${esc(g.name)}</strong><span class="gate-estimate">Est. ${H.effortHours[s.id][i]}h</span></button>`).join('');
+  const cards = gates.map((g,i) => {
+    const row = rowFor(g), timing = s.timing?.[i];
+    const factors = timing ? `<dl class="timing"><dt>Scope assumption</dt><dd>${esc(timing.scope)}</dd><dt>What changes the effort</dt><dd>${esc(timing.effort)}</dd><dt>Calendar wait</dt><dd>${esc(timing.wait)}</dd></dl>` : '';
+    return `<section class="gate-card" id="card-${g.id}" data-gate="${g.id}" aria-labelledby="title-${g.id}" ${selected === g.id ? '' : 'hidden'}>
+      <h3 id="title-${g.id}">${g.id} · ${esc(g.name)}</h3>
+      <div class="estimate-banner"><div><span class="estimate-label">Estimated hands-on effort</span><strong class="estimate-value">${H.effortHours[s.id][i]}h</strong></div><p>Draft planning estimate, not a delivery date.</p></div>
+      <p>Range not yet validated.</p>${factors}<button type="button" class="print-btn" data-copy-gate="${g.id}">Copy link to this gate</button><span class="copied" role="status"></span><p>${esc(row.summary)}</p>${row.body}</section>`;
+  }).join('');
+  return `<div class="gatebar glass" role="group" aria-label="Select a workflow gate">${buttons}</div>${cards}`;
+}
+function selectScenarioGate(id, enteringWorkflow = false) {
+  const buttons = [...document.querySelectorAll('[data-select-gate]')];
+  const previous = buttons.find(b => b.getAttribute('aria-pressed') === 'true');
+  selectedGates.set(route.id, id);
+  history.replaceState(null, '', `#/s/${route.id}/workflow/${id}`);
+  buttons.forEach(b => {
+    const on = b.dataset.selectGate === id;
+    b.setAttribute('aria-pressed', String(on));
+    $(b.getAttribute('aria-controls')).hidden = !on;
+    if (on && (previous !== b || enteringWorkflow)) {
+      window.hubCue?.('gate');
+      window.moveHubLens?.(previous, b);
+    }
+  });
+}
+
 function scenarioPage(s) {
   const f = fwById[s.fw], cat = cats[s.cat], tab = route.tab || 'overview';
   const rel = (s.rel || []).map(id => byId[id]).filter(Boolean);
   const panels = {
     overview: sec('When to use this framework', ul(s.use) + `<p><strong>Not this scenario:</strong> ${esc(s.not)}</p><p><strong>Core framework:</strong> <a href="#/f/${f.id}">${esc(f.name)}</a>. ${esc(s.why)}</p><p>${esc(f.purpose)}</p>`)
       + sec('Required information and prerequisites', ul(s.info) + ul(['A named human owner and an approved assignment brief (G1).', 'Authorized access to the environment you will use. Access you were given is not the same as authority to change it.', 'A private copy or separate workspace. The live product stays untouched until G6.']))
+      + (s.reviewTask ? sec('Prepare review evidence', `<p>${esc(s.reviewTask)}</p>`) : '')
       + (s.light ? sec('Keeping it proportionate', `<p>${esc(f.light)}</p><p class="notice">Lightweight never means skipping CTO approval, independent QA, human acceptance or separate release authorization.</p>`) : '')
       + (rel.length ? sec('Related scenarios', `<ul class="fw-sc-list">${rel.map(r => `<li><a href="#/s/${r.id}">${esc(r.t)}</a> <small>${r.id}</small></li>`).join('')}</ul>`) : ''),
-    workflow: estimatedEffort(s.id) + sec('Workflow', `<div class="next-box" data-next>${nextBoxHtml(s)}</div><p>Follow the seven gates in order. Select a gate for what to do in this scenario, the standard activities of the ${esc(f.name)} framework, the evidence needed and when to stop.</p>`
-      + gateAccordion('sc-' + s.id, g => {
+    workflow: sec('Workflow', `<div class="next-box" data-next>${nextBoxHtml(s)}</div><p>G5 covers review work and excludes the wait for approval. G7 covers the first maintenance cycle only. Track ongoing support separately. Select a gate for what to do in this scenario, the standard activities of the ${esc(f.name)} framework, the evidence needed and when to stop.</p>`
+      + (s.gateHandoffs ? '<p>Track dependencies such as content delivery, access and approval waits separately from hands-on effort. Use the <a href="#/r/templates">report templates</a> for R1, R2 and R3.</p>' : '')
+      + scenarioGates(s, g => {
         const i = gates.indexOf(g);
+        const handoff = s.gateHandoffs?.[g.id];
+        if (handoff) {
+          const body = `<p class="gate-meta">Responsible: ${esc(g.who)}</p>
+            <h4>Prerequisites</h4><p>${esc(handoff.prerequisites)}</p>
+            <h4>Actions</h4>${ol(f.gates[g.id])}
+            <h4>Hand off</h4><p>${esc(handoff.artifact)}</p>
+            <h4>Pass criteria</h4><p>${esc(handoff.pass)}</p>`;
+          return { summary: s.g[i], body };
+        }
         return { summary: s.g[i], body: `<p class="gate-meta">Responsible: ${esc(g.who)}</p><h4>Standard activities (${esc(f.name)})</h4>${ul(f.gates[g.id] || [])}${gateCommon(g)}` };
-      })),
+      })) + estimatedEffort(s.id),
     roles: sec('Roles and responsibilities', `<p>${esc(s.role)}</p>${table({ head: ['Role', 'Responsibility'], rows: f.roles.concat([['Claude Code / ChatGPT / Codex', 'AI assistants help build, plan and independently review. People decide and accept; only the CTO authorizes release.']]) })}`)
       + sec('Tools and authorized working environments', ul(dedupe((s.tools || []).concat(f.tools))) + `<p><strong>Environment:</strong> ${esc(f.env)}</p><p class="notice">Installed tools never grant permission. Work in local, private staging or separate workspaces; production only at G6 with CTO authorization.</p>`),
     deliver: sec('Required deliverables', ul(dedupe((s.del || []).concat(f.deliver))))
@@ -247,11 +296,19 @@ function checklistPanel(s) {
 /* ---------- detail wiring ---------- */
 function wireDetail() {
   const d = $('detail');
+  d.querySelectorAll('[data-select-gate]').forEach(b => b.onclick = () => selectScenarioGate(b.dataset.selectGate));
   d.querySelectorAll('[data-print]').forEach(b => b.onclick = () => window.print());
   d.querySelectorAll('.gate-toggle').forEach(b => b.onclick = () => toggleGate(b));
   d.querySelectorAll('[data-gates]').forEach(b => b.onclick = () => {
     const open = b.dataset.gates === 'open';
     d.querySelectorAll('.gate-toggle').forEach(t => setGate(t, open));
+  });
+  d.querySelectorAll('[data-copy-gate]').forEach(button => {
+    button.onclick = () => {
+      const url = new URL(location.href);
+      url.hash = `/s/${route.id}/workflow/${button.dataset.copyGate}`;
+      copyText(url.href, button.nextElementSibling, url.href);
+    };
   });
   d.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copyTemplate(b.dataset.copy));
   const tabs = [...d.querySelectorAll('[data-tab]')];
@@ -281,10 +338,12 @@ function wireDetail() {
 }
 function wireNext(box) {
   box.querySelectorAll('[data-open-gate]').forEach(b => b.onclick = () => {
-    const key = `sc-${route.id}-${b.dataset.openGate}`;
-    setTab('workflow');
-    const t = $('detail').querySelector(`.gate-toggle[data-key="${key}"]`);
-    if (t) { setGate(t, true); t.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); t.focus({ preventScroll: true }); }
+    const enteringWorkflow = route.tab !== 'workflow';
+    setTab('workflow', false);
+    selectScenarioGate(b.dataset.openGate, enteringWorkflow);
+    const target = $('detail').querySelector(`[data-select-gate="${b.dataset.openGate}"]`);
+    target.scrollIntoView({block:'nearest',behavior:reduced()?'auto':'smooth'});
+    target.focus({preventScroll:true});
   });
 }
 function updateProgress(s) {
@@ -298,7 +357,8 @@ function setGate(btn, open) {
   open ? openGates.add(btn.dataset.key) : openGates.delete(btn.dataset.key);
 }
 function toggleGate(btn) { setGate(btn, btn.getAttribute('aria-expanded') !== 'true'); }
-function setTab(name) {
+function setTab(name, sound = true) {
+  if (sound && route.tab !== name) window.hubCue?.('page');
   const d = $('detail');
   d.querySelectorAll('[data-tab]').forEach(t => { const on = t.dataset.tab === name; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
   d.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== name);
@@ -307,7 +367,10 @@ function setTab(name) {
 }
 function copyTemplate(id) {
   const text = $('tpl-' + id).textContent, note = $('copied-' + id);
-  const done = ok => { note.textContent = ok ? 'Copied.' : 'Select the text and copy it manually.'; };
+  copyText(text, note, 'Select the text and copy it manually.');
+}
+function copyText(text, note, fallbackMessage) {
+  const done = ok => { note.textContent = ok ? 'Copied.' : fallbackMessage; };
   const fallback = () => {
     const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
     let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } ta.remove(); done(ok);
@@ -341,15 +404,17 @@ function setActive(i) {
 }
 function choose(p) {
   if (!p) return;
+  window.hubCue?.(p.category === 'Section' ? 'section' : 'page');
   modal.close(); userNav = true;
   const before = location.hash; p.go();
   if (location.hash === before) render(); // same page: no hashchange will fire
 }
-function openCommand() { if (!modal.open) { cs.value = ''; drawCommand(); modal.showModal(); cs.focus(); } }
+function openCommand() { if (!modal.open) { window.hubCue?.('search'); cs.value = ''; drawCommand(); modal.showModal(); cs.focus(); } }
 
 /* ---------- events ---------- */
 $('categories').addEventListener('click', e => {
   const b = e.target.closest('button[data-filter]'); if (!b) return;
+  if (Number(b.dataset.filter) !== filter) window.hubCue?.('filter');
   filter = Number(b.dataset.filter); query = ''; $('search').value = '';
   renderMenu(); renderResults();
 });
@@ -374,6 +439,12 @@ cs.onkeydown = e => {
 };
 $('commandResults').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) choose(matches[Number(b.dataset.i)]); });
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+const focusButton = $('focus-reading');
+focusButton.onclick = () => {
+  const active = document.body.classList.toggle('focus-reading');
+  focusButton.setAttribute('aria-pressed', String(active));
+};
 
 const browse = document.querySelector('.browse');
 const compact = window.matchMedia('(max-width: 1024px)');

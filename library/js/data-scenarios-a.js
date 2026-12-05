@@ -54,6 +54,52 @@ HUB.scenariosA = [
  not:"There is a live site being rebuilt (WEB-02) or an online shop is the main aim (WEB-08).",
  info:["Business goals, audience and the main action visitors should take","Page list and navigation","Content and image source and who approves wording","Domain and hosting plan; brand assets (logo, colours, fonts)"],
  g:["Confirm goals, page list, content owner, domain/hosting and what is excluded. Approve acceptance criteria.","Approve a wireframe or prototype of the home page and key templates, plus navigation and form plan.","Build on LocalWP or private staging with native Elementor sections; reuse templates; record plugins and versions.","Independent review of every page at phone, tablet and desktop, forms, links, speed and basic SEO.","Client and CTO review the staging site against the brief and sign off.","With CTO authorization, publish to Hostinger after a fresh backup, then test the live contact form.","Hand over editing guidance and set the maintenance owner."],
+ timing: [
+  {
+    "scope": "One owner and a proposed page list.",
+    "effort": "Additional audiences or conflicting success criteria require more discovery.",
+    "wait": "Waiting for the brief, content rights or confirmation of domain control."
+  },
+  {
+    "scope": "One navigation map and a shared set of page templates.",
+    "effort": "Extra templates or another design round require layout and review work.",
+    "wait": "Waiting for brand assets or the design decision."
+  },
+  {
+    "scope": "Approved content assembled in Elementor on private staging.",
+    "effort": "New page types, custom interactions or revised copy add implementation work.",
+    "wait": "Waiting for content, staging access or approved assets."
+  },
+  {
+    "scope": "One identified candidate checked against its agreed pages, layouts and contact path.",
+    "effort": "More forms, breakpoints or fixes add checks and retests.",
+    "wait": "Waiting for device access, a test mailbox or a repaired candidate."
+  },
+  {
+    "scope": "One reviewed version and a defined acceptance checklist.",
+    "effort": "Changed requirements or exceptions require additional review.",
+    "wait": "Waiting for the business owner and CTO to record a decision."
+  },
+  {
+    "scope": "One authorized launch with a verified backup and recovery procedure.",
+    "effort": "Additional destinations or failed live checks add verification or recovery work.",
+    "wait": "Waiting for release authorization, hosting access or the release window."
+  },
+  {
+    "scope": "One initial maintenance check of the released site.",
+    "effort": "Broken links, form failures or regressions add investigation. Scope repairs separately.",
+    "wait": "Waiting for the scheduled check or for usable monitoring data."
+  }
+],
+ gateHandoffs: {
+  G1: {"prerequisites": "A business owner, site goals, proposed pages, brand assets and a domain and hosting plan.", "artifact": "An assignment brief with the agreed page list, content owner, exclusions and a checkable result for each requirement.", "pass": "Management and the CTO agree on scope and success criteria. Resolve unclear content rights or domain control before design."},
+  G2: {"prerequisites": "The approved brief, page list and branding from Plan.", "artifact": "R1 Project Plan with the approved home page and key templates, navigation map, form destination, responsive test plan and rollback steps.", "pass": "The CTO approves the design. Every agreed page has a template and every primary visitor action has a destination."},
+  G3: {"prerequisites": "Approved design and content, R1 and access to LocalWP or private staging.", "artifact": "A staging candidate and change list identifying pages, templates, plugins, versions and any known limitations.", "pass": "Every agreed page exists and remains editable in Elementor. Hand QA the exact candidate tested. Escalate additions outside scope."},
+  G4: {"prerequisites": "The identified staging candidate, approved designs, acceptance criteria and access to the test mailbox.", "artifact": "R2 Progress & Quality with results by page and screen width, mailbox receipt, defects and retests.", "pass": "Independent review covers every required check. A failed or untested mandatory item stays open. Pass the reviewed version to acceptance after fixes are retested."},
+  G5: {"prerequisites": "The independently checked candidate and its R2 results.", "artifact": "An acceptance record naming the candidate, reviewer, date, result per requirement and any accepted exceptions.", "pass": "The business owner and CTO record their decision on that version. Schedule launch only after separate release authorization."},
+  G6: {"prerequisites": "Written CTO release authorization for the accepted candidate, a fresh verified backup and executable rollback steps.", "artifact": "R3 Release & Handover with the released changes, backup reference, live checks, receipt from the intended mailbox and final verdict.", "pass": "Verify the released pages, navigation and contact delivery. Record human confirmation. If a release check fails, stop and follow the authorized recovery plan."},
+  G7: {"prerequisites": "The release record, editing guide and a named maintenance owner.", "artifact": "A dated first-check record with results for links, the form, backups and speed, plus an owner for each follow-up.", "pass": "The owner has the editing guidance and first-check results. Record unresolved items and return new change requests to Plan."}
+ },
  tools:["Domain registrar and DNS (authorized)","Image optimization before upload"],del:["Page list and navigation map","Content sign-off record","Editing guide for the client"],
  qa:["Every page in the list exists and matches the approved design.","Contact form delivers to the right mailbox.","Basic accessibility (headings, alt text, contrast, keyboard) is acceptable."],
  esc:["The client wants a plugin or custom feature not in the brief.","Content or images have unclear usage rights.","Domain control is unclear."],
@@ -68,6 +114,7 @@ HUB.scenariosA = [
  not:"Only a few pages or sections change (WEB-03) or the host changes without a visual change (WEB-07).",
  info:["Admin access to the current site or a copy (authorized)","List of top pages, forms, integrations and what drives leads","Design direction or references the client likes","Anything that must not change (URLs, text, legal pages)"],
  g:["Audit the current site without changing it. Write a preserve-list and an exclusions list.","Approve the new layout and build a URL map from every old page to its new home, with redirect rules.","Recreate approved layouts on private staging using native WordPress and Elementor.","Independent review compares old and new: responsive layout, navigation, forms, redirects, SEO and accessibility.","Business owner and CTO review against the preserve-list and sign off.","Authorize release, verify a fresh backup and rollback, release in order, then test redirects and forms live.","Monitor 404s, search visibility and forms for several weeks and document the final structure."],
+ reviewTask: "Use one row per existing URL. Record its current title, destination, primary action and expected replacement. On staging, follow the old route and check the final page, navigation state and form destination against that row. Attach failed rows and their retests to R2.",
  tools:["Old-site URL inventory","Search Console (authorized)"],del:["Preserve-list","URL and redirect map","Before/after screenshots"],
  qa:["No old high-value URL returns an error.","Preserved functions behave as before.","Page titles, descriptions and indexing settings are preserved or improved."],
  esc:["A preserved feature cannot be rebuilt natively.","The redesign needs a new plugin or custom code.","Old content must be removed or rewritten."],
@@ -82,6 +129,7 @@ HUB.scenariosA = [
  not:"Something is broken (WEB-05), or the whole design is changing (WEB-02).",
  info:["Exact list of changes with page links","Before screenshots","Content or images to be used","What must stay the same"],
  g:["Turn the request into a numbered change list with before screenshots and acceptance criteria.","Agree a short fix or design plan using native Elementor controls; plan regression pages.","Implement each item on staging; record page revisions and settings.","Independent review of each change and the neighbouring pages and forms.","Business owner and CTO check each numbered item: PASS, FAIL or NOT TESTED.","After authorization, back up, publish only the listed items and verify live.","Watch the changed pages and update notes."],
+ reviewTask: "Record the affected page and section before editing. Compare the saved staging revision with the approved change at desktop and phone widths. Follow adjacent navigation links and record the result alongside the candidate revision.",
  tools:["Page revision history"],del:["Numbered change list","Before and after screenshots"],
  qa:["Each numbered item is verified separately.","Pages not on the list are unchanged."],
  esc:["The change list grows during the work.","A change needs a plugin or custom code."],

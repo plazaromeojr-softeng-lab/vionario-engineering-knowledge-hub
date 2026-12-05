@@ -7,41 +7,58 @@ window.projects = [
     "chapters": [
       {
         "id": "setup-access",
-        "title": "1. Get the approved test connection",
+        "title": "1. Obtain access and test inputs",
         "body": "Ask the site owner for access to the approved WordPress test site: you need to edit the Contact Us page in Elementor and inspect, configure and activate its PHP snippet in WPCode.",
         "parts": [
           {
-            "title": "From the LeadAI administrator",
+            "title": "LeadAI administrator",
             "text": "Request the test inbound lead address <LEADAI_TEST_ENDPOINT>, its matching bearer credential <TEST_BEARER_CREDENTIAL>, and access to read enquiries in the destination test workflow. Obtain the values through the owner’s approved private channel. The placeholders identify inputs to supply."
           },
           {
-            "title": "Confirm before setup",
+            "title": "Site owner and LeadAI administrator · Confirm before setup",
             "text": "Have the owners identify the current approved bridge snippet, how it should read the test secret, the test notification mailbox, and the expected workflow and stage. Obtain an approved dummy email and phone number, and confirm the test workflow will not call a real person. The preserved snippet snapshot predates the reported phone-normalization change."
           }
         ]
       },
       {
         "id": "setup-wordpress",
-        "title": "2. Connect the shortcode and its submission handler",
+        "title": "2. Open Contact Us in Elementor",
         "body": "On the test site, open Contact Us in Elementor. Locate the shortcode that renders the form and set or verify its value as [datum_leadai_form]. The Elementor page displays the form. The connection itself is configured in WPCode.",
+        "parts": []
+      },
+      {
+        "id": "submission",
+        "title": "3. Configure the approved WPCode handler",
+        "body": "Open the approved PHP snippet in the test site. Identify it by its registrations. The records do not verify its display name or an editor menu path.",
         "parts": [
           {
-            "title": "Select the bridge in WPCode",
-            "text": "Open the approved PHP snippet that registers both the datum_leadai_form shortcode and the datum_leadai_submit action. Its display name and editor menu path are unverified. Use the registrations to identify it. The form posts to WordPress admin-post.php, with action set to datum_leadai_submit. The snippet handles this action for signed-in visitors and guests."
+            "title": "Match the form to the handler",
+            "text": "Check that the snippet registers [datum_leadai_form] and handles the datum_leadai_submit action for guests and signed-in visitors. The form must post this action to WordPress admin-post.php."
           },
           {
-            "title": "Set the three connection inputs",
-            "text": "In the private test configuration used by the snippet, supply <LEADAI_TEST_ENDPOINT> as the inbound address, <TEST_BEARER_CREDENTIAL> for bearer authorization, and <TEST_NOTIFICATION_MAILBOX> for the separate email copy. The historical snippet kept all three near the top of the PHP handler. Confirm before setup: the owner-approved storage location for the current version. Never place the bearer credential in Elementor or the browser form."
+            "title": "Supply the private test configuration",
+            "text": "Have the site owner configure the approved version with <LEADAI_TEST_ENDPOINT>, <TEST_BEARER_CREDENTIAL> and <TEST_NOTIFICATION_MAILBOX>. The last input is for the separate notification copy. Confirm before setup where the current version reads these values. Keep the credential on the server."
+          }
+        ]
+      },
+      {
+        "id": "validation",
+        "title": "4. Check input and consent before sending",
+        "body": "Inspect the handler’s validation branch before enabling the test connection.",
+        "parts": [
+          {
+            "title": "Submission checks",
+            "text": "Verify the form security token (nonce) and that the hidden honeypot is empty. Sanitize the inputs and require the name, valid email, phone, site location, project type and brief. An absent required value or unticked consent must return the visitor to the form before a lead is sent."
           },
           {
-            "title": "Check the outgoing action and enable the test copy",
-            "text": "Verify that the handler makes one server-side HTTPS POST to the inbound address after validation. The Authorization header uses the Bearer scheme. Content-Type and Accept are application/json, and the recorded timeout is 20 seconds. Save and activate the approved snippet in the test site, then save the Contact Us page and reopen it as a visitor. You should see the rendered form rather than the literal shortcode."
+            "title": "Phone and consent evidence",
+            "text": "The retained snapshot predates phone normalization. Obtain the approved current handler to check its rules. In the snapshot, consent gates submission. It sends no consent field to LeadAI and records neither a timestamp nor a wording version."
           }
         ]
       },
       {
         "id": "setup-mapping",
-        "title": "3. Check the WordPress-to-LeadAI mapping",
+        "title": "5. Map the form fields to the LeadAI payload",
         "body": "Use these mappings to review the PHP handler. They come from the implementation record. Required refers to the WordPress form; the destination names are the fields sent to LeadAI.",
         "parts": [
           {
@@ -55,78 +72,77 @@ window.projects = [
           {
             "title": "Website attribution → source",
             "text": "The handler sets source to the fixed value “Datum Projects Website”. The visitor does not enter it."
-          },
-          {
-            "title": "Consent and form checks",
-            "text": "The visitor must tick consent. The handler checks the form security token, drops filled honeypot submissions, sanitizes the entries and enforces required fields. The snapshot sends no consent field to LeadAI and records neither a consent timestamp nor a wording version. A created enquiry alone cannot establish permission for automated calling."
-          }
-        ]
-      },
-      {
-        "id": "setup-test",
-        "title": "4. Submit one dummy enquiry and verify receipt",
-        "body": "On the approved test Contact Us page, enter a fictional two-word name, the approved test email and phone, a fictional site location, a listed project type and a unique test marker in the design brief. For this example, leave the preferred date blank. Tick consent for the controlled test and submit once. Note the time.",
-        "parts": [
-          {
-            "title": "Check the receiving record",
-            "text": "In the approved LeadAI test workflow, search for the test email and submission time. The October 25 controlled test recorded a deal in “1.1 New Enquiries” at “NEW LEAD - WEBSITE/OUTBOUND”. Confirm before setup: the equivalent destination in your test account. Open the enquiry and compare both name fields, email, phone and source to step 3. Check that message contains the marker, location, project type and “Not provided” for the date."
-          },
-          {
-            "title": "If the enquiry is missing",
-            "text": "For a security-check error, reload the form and check for a cached copy. A silent return can indicate the hidden honeypot was filled. For a validation error, check the required entries, phone, email and consent. For a connection error, check the test endpoint, outbound connectivity and timeout. For a LeadAI error, check the response status: verify the test credential for an authentication failure and the field mapping for a payload rejection."
-          },
-          {
-            "title": "Decide what passed",
-            "text": "The handler expects both an HTTP 2xx status and a JSON response with ok set to true. If you see a thank-you page but cannot find the enquiry, check the workflow, stage and filters. A notification-mail failure is separate from lead creation. Record the test time and redacted field comparison. A matching enquiry confirms delivery for that test only. Automated call attempts and outcomes, and the cause of the reported upgrade bottleneck, remain unverified."
-          }
-        ]
-      },
-      {
-        "id": "submission",
-        "title": "Submit the website enquiry",
-        "body": "A visitor uses the WordPress contact form to request follow-up and describe the work they have in mind.",
-        "parts": [
-          {
-            "title": "What the visitor supplies",
-            "text": "The form asks for contact details, the type and location of the project, and a short brief. A preferred start date is optional. The visitor also chooses whether to consent to contact."
-          },
-          {
-            "title": "Where the submission goes",
-            "text": "WordPress receives the form first. Its submission handler checks the entries before sending an enquiry to LeadAI."
-          }
-        ]
-      },
-      {
-        "id": "validation",
-        "title": "Validate the request and check consent",
-        "body": "WordPress checks the required fields, email format and consent choice before handing the enquiry to LeadAI.",
-        "parts": [
-          {
-            "title": "An incomplete request",
-            "text": "A visitor who leaves out required information or consent returns to the form. The October test record describes a submission rejected for a missing required field."
-          },
-          {
-            "title": "What consent establishes",
-            "text": "The checkbox is a condition for submitting the form. Evidence of how the receiving service records consent or uses it for a later call remains unverified."
-          },
-          {
-            "title": "Phone-number handling",
-            "text": "A later test report describes rejection of an invalid number and delivery of an international number with its country code. The available code snapshot predates that change. Its exact deployed rules remain unverified."
           }
         ]
       },
       {
         "id": "handoff",
-        "title": "Hand the enquiry to LeadAI",
-        "body": "After validation, WordPress sends the contact fields and a message containing the project details to LeadAI.",
+        "title": "6. Check the HTTPS handoff",
+        "body": "Verify the approved handler sends one server-side HTTPS POST per accepted enquiry to the test inbound lead address.",
         "parts": [
           {
-            "title": "How WordPress decides the handoff succeeded",
-            "text": "The documented handler checks both the response status and the acknowledgement from LeadAI. A connection failure or an unsuccessful reply returns the visitor to the form. The success path leads to the confirmation page."
+            "title": "Request",
+            "text": "Use bearer authorization and application/json for both Content-Type and Accept. The documented request timeout is 20 seconds. Check the JSON payload against step 5."
           },
           {
-            "title": "What happened in the controlled test",
-            "text": "The October 25 record says the published form created an enquiry in LeadAI. This gives evidence from the receiving system as well as from the form. Follow-up takes place separately inside LeadAI."
+            "title": "Acknowledgement",
+            "text": "The handler requires both a 2xx HTTP status and a JSON reply with ok set to true. On staging, activate the approved snippet and save the Contact Us page. Reopen as a visitor and verify that the form renders before testing."
+          }
+        ]
+      },
+      {
+        "id": "setup-test",
+        "title": "7. Submit one dummy enquiry and verify receipt",
+        "body": "On the approved test Contact Us page, enter a fictional two-word name, the approved test email and phone, a fictional site location, a listed project type and a unique test marker in the design brief. For this example, leave the preferred date blank. Tick consent for the controlled test and submit once. Note the time.",
+        "parts": [
+          {
+            "title": "Compare the record in LeadAI",
+            "text": "Search the administrator-confirmed test workflow and stage for the dummy email and submission time. Open the enquiry. Compare firstName, lastName, email, phone and source to step 5. Check the message includes the unique test marker, location, project type and the omitted-date text “Not provided”. Record the time, field comparison and result in a redacted receipt."
+          }
+        ]
+      },
+      {
+        "id": "delivery-checks",
+        "title": "8. Trace a failed test",
+        "body": "Use the observed result to choose the next check before repeating a submission.",
+        "parts": [
+          {
+            "title": "Returned to Contact Us",
+            "text": "For a security-check error, reload the form and check for a stale cached page. For a silent return, check whether autofill populated the honeypot. For a validation error, review the required fields, email format, phone and consent."
+          },
+          {
+            "title": "Connection or provider error",
+            "text": "For a connection error, check the private test endpoint, outbound access and timeout with the site owner. Have the LeadAI administrator check the credential for an authentication rejection. For a payload rejection, compare the reported field to step 5."
+          },
+          {
+            "title": "Thank-you page but no visible enquiry",
+            "text": "Check the timestamp, email, stage and workflow filters. A notification-email failure is separate from lead creation. Close the delivery test only when the matching record is visible in LeadAI."
+          }
+        ]
+      },
+      {
+        "id": "form-handoff",
+        "title": "October 25, 2026 · Published form reaches LeadAI",
+        "body": "A controlled submission from the published WordPress form created an enquiry in LeadAI.",
+        "parts": [
+          {
+            "title": "What was observed",
+            "text": "The integration record describes a valid submission reaching the receiving system. It also records a required-field rejection and the confirmation page. The recorded journey ends at enquiry creation. Call attempts and bookings remain unverified."
+          },
+          {
+            "title": "Historical receiving location",
+            "text": "The October 25 test identified the workflow as “1.1 New Enquiries” and the stage as “NEW LEAD - WEBSITE/OUTBOUND”. The administrator must confirm the destination for a new test."
+          }
+        ]
+      },
+      {
+        "id": "integration-notes",
+        "title": "December 3, 2026 · Integration walkthrough documented",
+        "body": "The documentation brought the form, validation rules, phone handling and LeadAI handoff into one account.",
+        "parts": [
+          {
+            "title": "Why the date matters",
+            "text": "December 3 dates the documentation. The evidence for creating an enquiry comes from the earlier controlled submission. The later notes distinguish that observation from the unverified upgrade bottleneck and downstream call outcomes."
           }
         ]
       },
@@ -142,34 +158,17 @@ window.projects = [
           {
             "title": "Evidence still needed",
             "text": "A claim about an attempted or connected call needs an outcome recorded by the calling service. The available material supplies no such outcome. The cause of the reported upgrade bottleneck also lacks supporting evidence."
-          }
-        ]
-      },
-      {
-        "id": "form-handoff",
-        "title": "October 25, 2026 · Published form reaches LeadAI",
-        "body": "A controlled submission from the published WordPress form created an enquiry in LeadAI.",
-        "parts": [
+          },
           {
-            "title": "What was observed",
-            "text": "The integration record describes a valid submission reaching the receiving system. It also records a required-field rejection and the confirmation page. The recorded journey ends at enquiry creation. Call attempts and bookings remain unverified."
-          }
-        ]
-      },
-      {
-        "id": "integration-notes",
-        "title": "December 3, 2026 · Integration walkthrough documented",
-        "body": "The documentation brought the form, validation rules, phone handling and LeadAI handoff into one account.",
-        "parts": [
-          {
-            "title": "Why the date matters",
-            "text": "December 3 dates the documentation. The evidence for creating an enquiry comes from the earlier controlled submission. The later notes distinguish that observation from the unverified upgrade bottleneck and downstream call outcomes."
+            "title": "Next action",
+            "text": "Ask the site owner to identify the current staging handler and how it loads its secret. Ask the LeadAI administrator to confirm the test destination and safe dummy inputs. Once both confirm, follow steps 1–8 and compare the receiving record with the submitted fields."
           }
         ]
       }
     ],
     "links": [],
-    "pageTitle": "Connect the WordPress Contact form to LeadAI"
+    "pageTitle": "Connect the WordPress Contact form to LeadAI",
+    "status": "Historical delivery verified"
   },
   {
     "id": "engineering-hub",
@@ -187,6 +186,10 @@ window.projects = [
       {
         "title": "How to read a checklist",
         "text": "Checklist selections are stored in the reader’s browser. A tick helps the reader resume work. The project’s own review and release records establish its approval status."
+      },
+      {
+        "title": "Verify the review candidate",
+        "text": "Open a bookmarked scenario and a project directly, reload each, and compare the visible gate effort with the scenario matrix. Record the candidate and results for Par. Publication and independent acceptance require separate evidence."
       }
     ],
     "chapters": [
@@ -211,6 +214,25 @@ window.projects = [
             "text": "Readers could start with the problem they faced, select a scenario and follow it into the matching framework. The version history describes a review candidate at that date. Independent QA and release approval were still open."
           }
         ]
+      },
+      {
+        "id": "hub-release-history",
+        "title": "From the review library to the bookmarked Hub",
+        "body": "The November library candidate organized work by scenario and framework. The public shell later kept two destinations: the Library for repeatable work and Project Documentation for evidence about a particular initiative. The old Command Center and Timeline links redirect into those destinations.",
+        "parts": [
+          {
+            "title": "A failure that shaped the release check",
+            "text": "Desktop Safari could read the files from disk while the HTTP listener was unavailable. That left repository-relative assets and direct reload untested. A loopback server subsequently mounted the release at /vionario-engineering-knowledge-hub/. Safari loaded the same candidate under that prefix at 1440px and 390px."
+          },
+          {
+            "title": "V7 and the local archive",
+            "text": "The office image, theme controls and synthesized cues were integrated into the real application. The V7 review checked the served bytes, routes, history, 46 workflows and 322 estimates. The CTO subsequently accepted the speaker check. This archive revision is a local candidate for a new review."
+          },
+          {
+            "title": "How to qualify the next update",
+            "text": "Reload a bookmarked project, copy a gate link and open it in a fresh tab, then search by project name. Compare the served asset inventory with the intended release folder before approving a personal push."
+          }
+        ]
       }
     ],
     "links": [
@@ -221,6 +243,1252 @@ window.projects = [
       {
         "title": "Browse templates and checklists",
         "route": "#/r/templates"
+      },
+      {
+        "title": "Start Here and worked examples",
+        "route": "#/r/getting-started"
+      }
+    ],
+    "status": "Local review candidate"
+  },
+  {
+    "id": "vionario-website",
+    "title": "Vionario Website",
+    "body": "The public website uses WordPress and Elementor so the content owner can edit its pages. The enhancement work rebuilds layouts on staging while preserving existing page addresses, metadata and the contact form.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "template-to-page",
+        "title": "From the redesign brief to a saved page",
+        "body": "The redesign had to preserve six main page addresses, seven Insights articles, search metadata and the working form while making layouts editable in Elementor.",
+        "parts": [
+          {
+            "title": "Design and staging",
+            "text": "The team imported 13 review templates and checked 353 planned internal link replacements. A template stores reusable content. The public URL resolves to a WordPress page with its own saved revision. Record both identities, then compare the approved staging layout with that page."
+          },
+          {
+            "title": "What went wrong",
+            "text": "An Article Master import introduced duplicate media. The operator rolled back that import. For the next transfer, verify the backup and restore procedure first, then compare the media inventory and article links on staging."
+          },
+          {
+            "title": "What the earlier checks covered",
+            "text": "The D-23 operator record lists 39 responsive combinations and a database restore rehearsal. This tested the recorded pages and database backup. It left full-site recovery to be qualified."
+          },
+          {
+            "title": "Which baseline was accepted",
+            "text": "The historical D-23 release closed with documented exceptions for the existing six main pages and seven articles. That protected set included Home, Services, Work, Agency, Insights and Contact. The later redesign needed its own revision, test evidence and release decision for each affected page."
+          }
+        ]
+      },
+      {
+        "id": "site-enhancement",
+        "title": "What changed on Home and Services",
+        "body": "The earlier website handoff reported six main pages and seven Insights articles published. The later enhancement record covers a different scope. It records a provisional Home deployment and an edited Services layout.",
+        "parts": [
+          {
+            "title": "Implementation decision",
+            "text": "Keep the Services design editable in Elementor. Compare the saved template with the actual page revision before transferring another layout."
+          },
+          {
+            "title": "What the December 3 evidence covers",
+            "text": "A screenshot showed the enhanced Services headline and four cards on the public page. The active navigation indicator still pointed to Home. The screenshot alone cannot establish the saved revision, signed-out behavior or independent acceptance."
+          }
+        ]
+      },
+      {
+        "id": "site-release-check",
+        "title": "Verify the saved page",
+        "body": "Next, identify the saved Services revision and compare it with the signed-out page. Check the active navigation and all four section anchors at desktop, tablet and phone widths.",
+        "parts": [
+          {
+            "title": "Evidence for a release decision",
+            "text": "Record the page revision, tested links and form result, responsive findings and tested restore. Submit that exact candidate for independent QA, operator acceptance and a separate CTO release decision. The historical record leaves those decisions open."
+          }
+        ]
+      },
+      {
+        "id": "contact-release",
+        "title": "Contact and the release boundary",
+        "body": "The November 30 owner handoff reported all six main pages and seven articles live. It records the native Elementor Contact page retaining its existing form, a signed-out submission and a matching notification. That is historical evidence for this version.",
+        "parts": [
+          {
+            "title": "What still needed a decision",
+            "text": "Backup availability and full-site recovery, a broader regression pass, the privacy notice and final website acceptance remained open. In the subsequent enhancement sequence, Home was provisional, Services had an observed public rendering, and Work, Agency, Insights and Contact were queued."
+          },
+          {
+            "title": "Handoff",
+            "text": "Name the page revision and form destination in the private release record. Compare the signed-out navigation, anchor targets, search metadata and phone layout. Ask the reviewer to record failed or skipped checks before an operator seeks release authorization."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "Website redesign workflow",
+        "route": "#/s/WEB-02/workflow"
+      },
+      {
+        "title": "Original website build",
+        "route": "#/doc/website-build"
+      }
+    ],
+    "status": "Redesign · mixed release evidence"
+  },
+  {
+    "id": "website-build",
+    "title": "Original Vionario website",
+    "body": "The original site introduced Vionario’s digital marketing and business automation services. The preserved build contains Home, Services, Blog, Contact and an automation article, shared styles and scripts, and crawler files.",
+    "parts": [
+      {
+        "title": "What the record establishes",
+        "text": "The source tree separates static pages and assets from a Python service. The V2 decisions protected the V1 baseline on main with a version tag and opened a separate worktree. This kept an experimental replacement from changing the accepted starting point."
+      },
+      {
+        "title": "Open work and next action",
+        "text": "Use the preserved page and article inventory to identify incoming links and business journeys before another rebuild. An exact first-publication receipt for this static checkout is unavailable."
+      }
+    ],
+    "chapters": [
+      {
+        "id": "website-build-decisions",
+        "title": "Why the stack changed",
+        "body": "The V2 checkpoint describes a homepage-first Astro foundation with React interactions, an existing FastAPI backend and WordPress for editorial publishing. PostgreSQL was deferred. This was a separate development track.",
+        "parts": [
+          {
+            "title": "Delivery decision",
+            "text": "The October 26–27 company website direction selected WordPress and Elementor for the public pages. Native editing and a staging-only rebuild let the page owner review and maintain content. The later six-page and seven-article handoff belongs to this WordPress generation."
+          },
+          {
+            "title": "Lesson for the next brief",
+            "text": "Record whether the output is a static page, reusable layout or saved public page. For each visitor journey, identify who can edit it, which address must survive and what receipt would demonstrate delivery."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "WEB-01 workflow",
+        "route": "#/s/WEB-01/workflow"
+      },
+      {
+        "title": "WordPress and Elementor redesign",
+        "route": "#/doc/vionario-website"
+      }
+    ],
+    "status": "Historical build · preserved baseline"
+  },
+  {
+    "id": "signflow",
+    "title": "SignFlow",
+    "body": "SignFlow tested whether staff could place fields on a PDF and guide fictional signers through a sequential signing process. The preserved S13 demonstration covered a three-page document and two signers.",
+    "parts": [
+      {
+        "title": "What the record establishes",
+        "text": "The November 21 handoff and November 23 demonstration describe completed PDFs, an evidence chain and restart persistence. The technical demo checklist passed 13 of 13 checks. Scoped engineering review passed. Real contracts and public operation remained outside the accepted scope."
+      },
+      {
+        "title": "Open work and next action",
+        "text": "Qualify a specific deployment candidate, storage, database portability, email delivery and remaining negative paths before asking for a pilot decision. A provider comparison and an isolated PostgreSQL lab did not qualify the application for public signing."
+      }
+    ],
+    "chapters": [
+      {
+        "id": "signflow-editor",
+        "title": "A field moved in the staff preview",
+        "body": "An integer-formatting bug removed trailing zeros from displayed coordinates: 70 appeared as 7. Stored data, the signer view and the PDF retained the correct geometry.",
+        "parts": [
+          {
+            "title": "Repair",
+            "text": "The formatter now strips trailing zeros only after a decimal point. The editor gained drag, resize, keyboard and numeric placement controls. Staff could review fields against the same page geometry used for the output."
+          },
+          {
+            "title": "Verification",
+            "text": "Restoring the older formatter made nine of ten geometry/editor checks fail. The corrected editor journey passed 16 of 16 steps on a fresh run, after restart and in the rehearsal copy. Those checks give a reviewer a reproducible regression case."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-08 workflow",
+        "route": "#/s/DEV-08/workflow"
+      },
+      {
+        "title": "Earlier Datum prototype",
+        "route": "#/doc/datum-signflow"
+      }
+    ],
+    "status": "Local proof of concept · demo accepted"
+  },
+  {
+    "id": "datum-signflow",
+    "title": "Datum SignFlow V1 and V2",
+    "body": "V1 preserved the visual concept and an Apps Script scaffold. V2 used a local browser editor, Python and SQLite to place signer-specific fields on actual PDF pages and produce a completed document.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "datum-signflow-evidence",
+        "title": "Evidence and next action",
+        "body": "In the November 12 handoff, 13 frontend checks and seven backend checks passed. One backend check was blocked by loopback binding. Source preservation passed 15 checksum comparisons.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Verify the blocked case and confirm reuse rights before adopting historical assets. The later Genesis SignFlow demonstration has a separate candidate and acceptance record."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-08 workflow",
+        "route": "#/s/DEV-08/workflow"
+      },
+      {
+        "title": "Later SignFlow demonstration",
+        "route": "#/doc/signflow"
+      }
+    ],
+    "status": "Archived local prototypes"
+  },
+  {
+    "id": "genesis",
+    "title": "Project Genesis",
+    "body": "Genesis brought organization membership, roles, tickets, audit history and a dashboard into a Django modular monolith. Shared authentication and explicit tenant boundaries supported several workflows in one application.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "genesis-evidence",
+        "title": "Evidence and next action",
+        "body": "The historical core review recorded 204 of 204 tests and 110 of 111 browser checkpoints with findings. A November 18 consolidation identified the hardened working tree. Later CRM and signing experiments remained separate from the core acceptance baseline.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Review the hardened candidate against the earlier findings and repeat cross-organization access checks before promoting a module. The consolidation identifies source lineage, not production authorization."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-09 workflow",
+        "route": "#/s/DEV-09/workflow"
+      },
+      {
+        "title": "SignFlow local demonstration",
+        "route": "#/doc/signflow"
+      }
+    ],
+    "status": "Local platform foundation"
+  },
+  {
+    "id": "viontrio",
+    "title": "Viontrio AI",
+    "body": "The Blueprint brings the Genesis platform, CRM and assistant planning into one proposed lead-to-booking journey. Consent, tenant boundaries, human handoff and an auditable decision trail are design requirements.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "viontrio-evidence",
+        "title": "Evidence and next action",
+        "body": "The November 30 blueprint and a subsequent synthetic frontend study describe different artifacts. The local interface illustrates navigation and a simulated sign-in journey. It provides no live identity, calling or booking service.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Await the CEO’s Blueprint review. Record requested revisions and an explicit scope decision before authorizing implementation."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-08 workflow",
+        "route": "#/s/DEV-08/workflow"
+      }
+    ],
+    "status": "Blueprint submitted · awaiting CEO review"
+  },
+  {
+    "id": "template-vault",
+    "title": "Template Factory and Template Vault",
+    "body": "The factory develops fictional multi-page industry sites. The Vault concept would distribute reusable Elementor packages. The first batch selected construction, cleaning and HVAC.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "template-vault-evidence",
+        "title": "Evidence and next action",
+        "body": "A public concept card describes a design. A staging demo has a navigable site. A reusable template needs an export that imports cleanly and remains natively editable. Each requires its own evidence.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "For each demo, identify the export, import it into a clean staging site, edit a native section, test navigation at phone width and record independent review before distribution."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "WEB-07 workflow",
+        "route": "#/s/WEB-07/workflow"
+      },
+      {
+        "title": "BuildCraft",
+        "route": "#/doc/buildcraft"
+      },
+      {
+        "title": "DeepClean",
+        "route": "#/doc/deepclean"
+      },
+      {
+        "title": "Climate",
+        "route": "#/doc/climate"
+      }
+    ],
+    "status": "Portfolio planned · local pilots"
+  },
+  {
+    "id": "buildcraft",
+    "title": "BuildCraft",
+    "body": "A six-page construction pilot tested an industry-specific Elementor site.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "buildcraft-evidence",
+        "title": "Evidence and next action",
+        "body": "A migrated local workspace exists. The later first-batch direction selected a Modern Industrial design.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Match the actual export to the current design, then obtain a clean import and a staging review."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "WEB-01 workflow",
+        "route": "#/s/WEB-01/workflow"
+      },
+      {
+        "title": "Template Factory and Vault",
+        "route": "#/doc/template-vault"
+      }
+    ],
+    "status": "Paused local construction pilot"
+  },
+  {
+    "id": "deepclean",
+    "title": "DeepClean",
+    "body": "Six native Elementor page drafts explored a cleaning-services demo.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "deepclean-evidence",
+        "title": "Evidence and next action",
+        "body": "The migrated workspace and export record support an earlier local milestone. The approved first-batch direction is Clean Scandinavian.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Verify package identity and clean-site import, then review the complete navigable demo."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "WEB-07 workflow",
+        "route": "#/s/WEB-07/workflow"
+      },
+      {
+        "title": "Template Factory and Vault",
+        "route": "#/doc/template-vault"
+      }
+    ],
+    "status": "Paused local cleaning pilot"
+  },
+  {
+    "id": "climate",
+    "title": "Climate HVAC",
+    "body": "Climate is the working name for the HVAC demonstration in the first batch.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "climate-evidence",
+        "title": "Evidence and next action",
+        "body": "The Sleek Corporate direction was selected. A complete editable site or accepted export has no supporting receipt.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Review the multi-page staging candidate when an identified export and import result exist."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "WEB-01 workflow",
+        "route": "#/s/WEB-01/workflow"
+      },
+      {
+        "title": "Template Factory and Vault",
+        "route": "#/doc/template-vault"
+      }
+    ],
+    "status": "Planned industry demo"
+  },
+  {
+    "id": "motion-study",
+    "title": "MotionSites Elementor study",
+    "body": "A native Elementor experiment explored motion for selected website sections.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "motion-study-evidence",
+        "title": "Evidence and next action",
+        "body": "The November 23 operator check was followed by independent findings on reduced motion and evidence of native editability.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Retest the motion preference and edit the actual native component before adopting an effect."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "WEB-11 workflow",
+        "route": "#/s/WEB-11/workflow"
+      }
+    ],
+    "status": "Local draft · review findings"
+  },
+  {
+    "id": "site-contingency",
+    "title": "Website contingency rebuild",
+    "body": "An isolated rebuild preserved six page layouts and Insights articles as a fallback.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "site-contingency-evidence",
+        "title": "Evidence and next action",
+        "body": "The V2.2 handoff froze a locally self-verified candidate after earlier review. Its acceptance was withheld.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Reconcile the frozen version with the protected site and obtain a recovery decision before considering replacement."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "INF-05 workflow",
+        "route": "#/s/INF-05/workflow"
+      }
+    ],
+    "status": "Frozen local fallback"
+  },
+  {
+    "id": "article-master",
+    "title": "Insights publishing and Article Master",
+    "body": "The publishing track sought a repeatable way to maintain article layout while preserving existing published pages.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "article-master-evidence",
+        "title": "Evidence and next action",
+        "body": "The Article Master import created duplicate media and was rolled back. A local template and a published article have separate identities.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Run an isolated import and compare media counts, permanent links and the article revision before another transfer."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "WEB-12 workflow",
+        "route": "#/s/WEB-12/workflow"
+      }
+    ],
+    "status": "Historical import rolled back"
+  },
+  {
+    "id": "datum-recovery",
+    "title": "Datum website recovery",
+    "body": "A WordPress outage in October exposed raw Elementor markup. Runtime diagnostics recorded missing PHP extensions and a rendering error.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "datum-recovery-evidence",
+        "title": "Evidence and next action",
+        "body": "The operator restored an incident backup. The initiating infrastructure change was never established.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Keep the restore result separate from root-cause attribution. Verify required runtime components and representative page renders in a recovery rehearsal."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "INF-04 workflow",
+        "route": "#/s/INF-04/workflow"
+      }
+    ],
+    "status": "Historical recovery"
+  },
+  {
+    "id": "datum-growth",
+    "title": "Datum search and discovery",
+    "body": "A September search assessment informed separate options for organic discovery, local Maps presence and paid search.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "datum-growth-evidence",
+        "title": "Evidence and next action",
+        "body": "The November reconciliation describes proposals. It supplies no campaign activation or measured acquisition outcome.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Identify the approved channel and measurement period before treating any proposal as delivery."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "SEO-01 workflow",
+        "route": "#/s/SEO-01/workflow"
+      }
+    ],
+    "status": "Assessment delivered · proposals pending"
+  },
+  {
+    "id": "crm-pilot",
+    "title": "CRM Pilot, Vinny CRM and AI Staff",
+    "body": "The pilot began with an empty Leads workspace. A separate Genesis fork explored contacts, companies, opportunities and activities.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "crm-pilot-evidence",
+        "title": "Evidence and next action",
+        "body": "The pilot README records code creation with runtime verification pending. Vinny CRM and assistant planning fed later Viontrio requirements.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Identify the exact baseline and verify its behavior before considering reuse in the unified product."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-08 workflow",
+        "route": "#/s/DEV-08/workflow"
+      }
+    ],
+    "status": "Historical prototypes and plans"
+  },
+  {
+    "id": "delivery-kit",
+    "title": "Engineering Workflow and Delivery Kit",
+    "body": "The Practical Playbook outlined seven delivery scenarios. A later local CLI tracked fictional evidence and simulated approvals across seven gates.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "delivery-kit-evidence",
+        "title": "Evidence and next action",
+        "body": "The November 26 static review found batch failures. A November 27 implementer report documented remediation. The independent-QA assignment requested a fresh review.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Obtain an independent verdict on the repaired candidate before adopting the CLI or changing engineering policy."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-05 workflow",
+        "route": "#/s/DEV-05/workflow"
+      }
+    ],
+    "status": "Parked local experiment"
+  },
+  {
+    "id": "engineering-intelligence",
+    "title": "Engineering Intelligence and CAO",
+    "body": "The research track evaluated tools for engineering coordination. Inventory and targeted security review preceded a restricted fictional-routing lab.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "engineering-intelligence-evidence",
+        "title": "Evidence and next action",
+        "body": "An initial installation hold and a later authorized lab applied to different dates. The isolated pilot was reported complete within tested scope by November 29.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Review the scoped lab evidence before any adoption decision. Production orchestration remains unqualified."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-08 workflow",
+        "route": "#/s/DEV-08/workflow"
+      }
+    ],
+    "status": "Research held · scoped lab tested"
+  },
+  {
+    "id": "cli-bridge",
+    "title": "Native CLI Bridge",
+    "body": "This separate experiment examined a bridge between local engineering assistants.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "cli-bridge-evidence",
+        "title": "Evidence and next action",
+        "body": "The recorded milestone was a dry run. The security review withheld progression to live agent execution.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Resolve the review findings in a bounded test design before seeking a new decision."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-08 workflow",
+        "route": "#/s/DEV-08/workflow"
+      }
+    ],
+    "status": "Parked after review"
+  },
+  {
+    "id": "sentinel",
+    "title": "Vionario Sentinel",
+    "body": "Sentinel proposed authorized-channel monitoring and alerts with a small local store.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "sentinel-evidence",
+        "title": "Evidence and next action",
+        "body": "The register records the monitoring concept and a possible later Genesis integration. Neither has an implementation receipt.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Define permitted events, retention and a human alert owner before requesting a synthetic trial."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "AUT-01 workflow",
+        "route": "#/s/AUT-01/workflow"
+      }
+    ],
+    "status": "Deferred proposal"
+  },
+  {
+    "id": "seo-tool",
+    "title": "Vionario SEO Audit Tool",
+    "body": "An evidence-first audit utility explored collecting findings through a local CLI.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "seo-tool-evidence",
+        "title": "Evidence and next action",
+        "body": "The audit tool appears in the recovery inventory. A future Genesis audit module was a separate possibility.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Identify the tested revision and an example report before resuming or integrating the utility."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "SEO-01 workflow",
+        "route": "#/s/SEO-01/workflow"
+      }
+    ],
+    "status": "Historical local experiment"
+  },
+  {
+    "id": "academy",
+    "title": "WordPress and Elementor Academy",
+    "body": "The Academy organized operator exercises and workstation qualification for native website work.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "academy-evidence",
+        "title": "Evidence and next action",
+        "body": "Training records and workstation readiness supported supervised practice. They did not authorize publishing customer work.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Complete the outstanding qualification with evidence from an isolated exercise."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "WEB-03 workflow",
+        "route": "#/s/WEB-03/workflow"
+      }
+    ],
+    "status": "Delegated training"
+  },
+  {
+    "id": "workstation",
+    "title": "Engineering workstation readiness",
+    "body": "A training workstation supported local site work and QA. Storage pressure later interrupted the QA environment.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "workstation-evidence",
+        "title": "Evidence and next action",
+        "body": "A temporary workaround restored the review path. The underlying storage remediation remained open.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Verify available space and repeat a representative staging check after the controlled repair."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "INF-08 workflow",
+        "route": "#/s/INF-08/workflow"
+      }
+    ],
+    "status": "Accepted with exceptions"
+  },
+  {
+    "id": "task-training",
+    "title": "Task Manager training application",
+    "body": "The exercise used a task-management application to practice delivery and review.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "task-training-evidence",
+        "title": "Evidence and next action",
+        "body": "Fifty-two internal checks passed while four independent findings remained. The two verdicts measured different things.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Retest the four findings against the identified candidate before recording training acceptance."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-03 workflow",
+        "route": "#/s/DEV-03/workflow"
+      }
+    ],
+    "status": "Training candidate · findings open"
+  },
+  {
+    "id": "store-training",
+    "title": "Dota Market storefront exercise",
+    "body": "A fictional WooCommerce storefront provided a checkout and responsive-design exercise.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "store-training-evidence",
+        "title": "Evidence and next action",
+        "body": "The register lists backup, checkout, mobile and independent review as outstanding.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Use fictional transactions on staging and record the checkout and recovery results for the reviewer."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "WEB-08 workflow",
+        "route": "#/s/WEB-08/workflow"
+      }
+    ],
+    "status": "Training demo"
+  },
+  {
+    "id": "form-automation",
+    "title": "Form intake automation",
+    "body": "A proposed Forminator and Make workflow would route form intake to team reporting and an acknowledgement.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "form-automation-evidence",
+        "title": "Evidence and next action",
+        "body": "The register describes the destinations. It does not establish a running automation or permission to send customer data.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Agree field ownership and use a synthetic record in an approved test flow before activation review."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "AUT-02 workflow",
+        "route": "#/s/AUT-02/workflow"
+      }
+    ],
+    "status": "Assigned · activation unverified"
+  },
+  {
+    "id": "notion",
+    "title": "Company knowledge workspace",
+    "body": "A proposed Notion workspace would organize team records alongside the technical register.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "notion-evidence",
+        "title": "Evidence and next action",
+        "body": "The register identifies the ownership question and the need to avoid conflicting sources.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Confirm the authoritative record for each decision and qualify permissions before adoption."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DSC-01 workflow",
+        "route": "#/s/DSC-01/workflow"
+      }
+    ],
+    "status": "Assigned · configuration unverified"
+  },
+  {
+    "id": "lead-research",
+    "title": "Lead-finder research",
+    "body": "The initiative explored ways to identify potential leads for a marketing workflow.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "lead-research-evidence",
+        "title": "Evidence and next action",
+        "body": "Research scope is documented. No authorized automated outreach or delivery result is recorded.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Define the permitted research inputs and review sample output before proposing any downstream action."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "AUT-04 workflow",
+        "route": "#/s/AUT-04/workflow"
+      }
+    ],
+    "status": "Exploratory"
+  },
+  {
+    "id": "acquisition",
+    "title": "Client acquisition pipelines",
+    "body": "Two acquisition pipelines were identified for sales and marketing coordination.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "acquisition-evidence",
+        "title": "Evidence and next action",
+        "body": "The register assigns planning ownership without an engineering deployment or measured conversion result.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Document pipeline stages, ownership and acceptance criteria before connecting systems."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "AUT-05 workflow",
+        "route": "#/s/AUT-05/workflow"
+      }
+    ],
+    "status": "Planned"
+  },
+  {
+    "id": "reporting",
+    "title": "Team reporting integrations",
+    "body": "This initiative considered connecting team reporting with document and assistant APIs.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "reporting-evidence",
+        "title": "Evidence and next action",
+        "body": "Discovery is recorded. Automatic reporting and a verified integration remain unconfirmed.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Map the source fields, review step and destination using a fictional report."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "AUT-02 workflow",
+        "route": "#/s/AUT-02/workflow"
+      }
+    ],
+    "status": "Discovery"
+  },
+  {
+    "id": "capacity",
+    "title": "Delivery capacity planning",
+    "body": "The capacity proposal sought a shared view of concurrent assignments, owners, QA and work in progress.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "capacity-evidence",
+        "title": "Evidence and next action",
+        "body": "The register describes an operating model rather than an implemented scheduling system.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Reconcile active assignments and approval waits with available hands-on capacity before adopting the model."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DSC-01 workflow",
+        "route": "#/s/DSC-01/workflow"
+      }
+    ],
+    "status": "Parked proposal"
+  },
+  {
+    "id": "strategy",
+    "title": "Engineering strategic planning",
+    "body": "The planning work organized priorities and dependencies for engineering delivery.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "strategy-evidence",
+        "title": "Evidence and next action",
+        "body": "The December 1 closure accepted a planning scope. Execution and project release required separate decisions.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Use the approved plan to define a specific assignment and its acceptance criteria."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DSC-01 workflow",
+        "route": "#/s/DSC-01/workflow"
+      }
+    ],
+    "status": "Planning scope accepted"
+  },
+  {
+    "id": "cco",
+    "title": "Trusted engineering workspace",
+    "body": "The workspace qualification established a bounded environment for engineering tasks.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "cco-evidence",
+        "title": "Evidence and next action",
+        "body": "The revised operational scope closed separately from the orchestration experiments and the public Hub.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Recheck the qualified environment and permissions when the assignment scope changes."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "INF-07 workflow",
+        "route": "#/s/INF-07/workflow"
+      }
+    ],
+    "status": "Scoped operational acceptance"
+  },
+  {
+    "id": "infra",
+    "title": "Infrastructure and security oversight",
+    "body": "The oversight track maintains review of operating risks and controlled infrastructure changes.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "infra-evidence",
+        "title": "Evidence and next action",
+        "body": "The register retains this work as an ongoing responsibility without a project completion percentage.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Name the affected system and evidence owner for each pending change and verify recovery readiness."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "INF-03 workflow",
+        "route": "#/s/INF-03/workflow"
+      }
+    ],
+    "status": "Standing oversight"
+  },
+  {
+    "id": "engineering-os",
+    "title": "Engineering OS and change control",
+    "body": "The research backlog proposed an engineering operating outline and an upgrade review process.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "engineering-os-evidence",
+        "title": "Evidence and next action",
+        "body": "Drafts were recorded without adoption. Automated intelligence briefings were not scheduled.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Review the change-control draft before requesting an operational trial."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-08 workflow",
+        "route": "#/s/DEV-08/workflow"
+      }
+    ],
+    "status": "Draft · deferred"
+  },
+  {
+    "id": "freellm",
+    "title": "FreeLLMAPI evaluation",
+    "body": "The team considered an experimental model gateway for evaluation.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "freellm-evidence",
+        "title": "Evidence and next action",
+        "body": "No qualified installation or approved use with confidential work is recorded.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Document the evaluation boundary before a fictional-data comparison."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-08 workflow",
+        "route": "#/s/DEV-08/workflow"
+      }
+    ],
+    "status": "Parked research"
+  },
+  {
+    "id": "zipwp",
+    "title": "ZipWP evaluation",
+    "body": "A site-generation evaluation examined a possible website tool outside the official production build.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "zipwp-evidence",
+        "title": "Evidence and next action",
+        "body": "The register distinguishes the evaluation from the Academy storefront and from a website adoption decision.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Compare an identified sample export against native editing and portability requirements."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-08 workflow",
+        "route": "#/s/DEV-08/workflow"
+      }
+    ],
+    "status": "Deferred research"
+  },
+  {
+    "id": "hermes",
+    "title": "Hermes Agent evaluation",
+    "body": "An agent tooling study entered the engineering research backlog.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "hermes-evidence",
+        "title": "Evidence and next action",
+        "body": "The inventory records an experiment without a verified adoption decision.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Locate the evaluation report and define a bounded comparison before reopening it."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-08 workflow",
+        "route": "#/s/DEV-08/workflow"
+      }
+    ],
+    "status": "Deferred research"
+  },
+  {
+    "id": "ux-tools",
+    "title": "UI UX Pro Max evaluation",
+    "body": "Design tooling was considered alongside other engineering productivity experiments.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "ux-tools-evidence",
+        "title": "Evidence and next action",
+        "body": "The register identifies a research item. It supplies no accepted production workflow.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Locate a dated comparison with the existing design workflow before recommending adoption."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-08 workflow",
+        "route": "#/s/DEV-08/workflow"
+      }
+    ],
+    "status": "Deferred research"
+  },
+  {
+    "id": "layout-validator",
+    "title": "SignFlow layout validator",
+    "body": "A separate layout utility was considered for manual verification of fictional signing documents.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "layout-validator-evidence",
+        "title": "Evidence and next action",
+        "body": "The register treats it as an external review aid. Its ownership and integration authority are unresolved.",
+        "parts": [
+          {
+            "title": "Open work and next action",
+            "text": "Confirm scope and provenance before adopting it inside SignFlow."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "DEV-08 workflow",
+        "route": "#/s/DEV-08/workflow"
+      }
+    ],
+    "status": "Limited manual review"
+  },
+  {
+    "id": "review-cycle",
+    "title": "Engineering review-cycle pilot",
+    "status": "Controlled pilot",
+    "body": "A November 25 trial paired a primary implementer with an independent reviewer for two bounded cycles. The aim was to measure review effort without changing the company framework.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "review-cycle-evidence",
+        "title": "Evidence and next action",
+        "body": "The plan recorded active work, initial verdict, remediation loops and defects reaching human QA. The directive itself supplies no measured savings.",
+        "parts": [
+          {
+            "title": "Next action",
+            "text": "Recover both cycle reports and compare like-sized assignments before changing the default workflow."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "Proof-of-concept workflow",
+        "route": "#/s/DEV-08/workflow"
+      }
+    ]
+  },
+  {
+    "id": "work-research",
+    "title": "Specialist research pilot",
+    "status": "Scoped research assignments",
+    "body": "Two bounded assignments separated SignFlow portability research from review of the engineering playbook. Their outputs were decision material for the owning projects.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "work-research-evidence",
+        "title": "Evidence and next action",
+        "body": "The November 24 SignFlow research result reused existing hosting comparisons and scoped local demo evidence. It did not migrate or qualify an application.",
+        "parts": [
+          {
+            "title": "Next action",
+            "text": "Review each deliverable against its assignment and keep any implementation decision in the corresponding project record."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "Proof-of-concept workflow",
+        "route": "#/s/DEV-08/workflow"
+      }
+    ]
+  },
+  {
+    "id": "tool-benchmark",
+    "title": "Engineering tool qualification",
+    "status": "Prepared evaluation",
+    "body": "A proposed benchmark would compare engineering tools on controlled fixtures before adopting them. The planned first Mac batch was limited to read-only inventory and static runner review.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "tool-benchmark-evidence",
+        "title": "Evidence and next action",
+        "body": "The checkpoint distinguishes inspection of manifests and task fixtures from executing a runner. A prepared evaluation alone establishes no performance or safety verdict.",
+        "parts": [
+          {
+            "title": "Next action",
+            "text": "Identify the exact runner, permitted writes and acceptance criteria before requesting execution approval."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "Proof-of-concept workflow",
+        "route": "#/s/DEV-08/workflow"
       }
     ]
   }

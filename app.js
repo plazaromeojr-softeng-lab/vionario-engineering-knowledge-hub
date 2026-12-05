@@ -24,14 +24,49 @@
       <p>${esc(c.body)}</p>${paragraphs(c.parts)}</section>`).join('');
     const related = project.links.map(l => `<li>${link(l.title, l.route)}</li>`).join('');
     return `<p>${link('← Project Documentation', '#/projects')}</p>
-      <h1 tabindex="-1">${esc(project.pageTitle || project.title)}</h1><p>${esc(project.body)}</p>
+      <h1 tabindex="-1">${esc(project.pageTitle || project.title)}</h1><p class="project-status">${esc(project.status)}</p><p>${esc(project.body)}</p>
       <div class="project-reader"><nav aria-label="On this page"><h2>On this page</h2><ul>${contents}</ul></nav>
-      <article>${paragraphs(project.parts)}${body}${related ? '<ul>' + related + '</ul>' : ''}</article></div>`;
+      <article class="paper">${paragraphs(project.parts)}${body}${related ? '<ul>' + related + '</ul>' : ''}</article></div>`;
   }
   function projectList() {
-    return '<h1 tabindex="-1">Project Documentation</h1><div class="project-grid">' +
-      window.projects.map(p => `<article><h2>${link(p.title, '#/doc/' + p.id)}</h2><p>${esc(p.body)}</p></article>`).join('') + '</div>';
+    return '<h1 tabindex="-1">Project Index</h1><label for="project-query">Search projects by name, status or topic</label><input type="search" id="project-query" autocomplete="off"><p id="project-count" role="status"></p><div class="project-grid">' +
+      window.projects.map(p => `<article class="paper" data-project="${esc(p.id)}"><h2>${link(p.title, '#/doc/' + p.id)}</h2><p class="project-status">${esc(p.status)}</p><p>${esc(p.body)}</p></article>`).join('') + '</div>';
   }
+  function filterProjects(query) {
+    const phrase = query.toLowerCase().trim();
+    const terms = phrase.split(/\s+/);
+    const grid = outlet.querySelector('.project-grid');
+    const cards = new Map(Array.from(grid.children, card => [card.dataset.project, card]));
+    const ranked = window.projects.map(record => {
+      const title = record.title.toLowerCase();
+      const hay = JSON.stringify(record).toLowerCase();
+      const visible = terms.every(term => hay.includes(term));
+      const score = title === phrase ? 3 : title.includes(phrase) ? 2 : terms.every(term => title.includes(term)) ? 1 : 0;
+      return {card:cards.get(record.id), visible, score};
+    }).sort((a,b) => b.score - a.score);
+    let count = 0;
+    for (const {card, visible} of ranked) {
+      card.hidden = !visible;
+      grid.append(card);
+      if (visible) count++;
+    }
+    document.getElementById('project-count').textContent = count === 1 ? '1 project' : count + ' projects';
+  }
+  outlet.addEventListener('input', event => {
+    if (event.target.id === 'project-query') filterProjects(event.target.value);
+  });
+  outlet.addEventListener('keydown', event => {
+    if (event.target.id !== 'project-query') return;
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      outlet.querySelector('[data-project]:not([hidden]) h2 a')?.click();
+    }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.target.value = '';
+      filterProjects('');
+    }
+  });
 
   window.renderProjectRoute = function (userNavigation) {
     let hash = location.hash;
@@ -44,14 +79,20 @@
     const showProjects = hash === '#/projects' || !!project;
     library.hidden = showProjects;
     outlet.hidden = !showProjects;
+    const primary = document.getElementById('primary');
+    const oldTab = primary.querySelector('[aria-current]');
+    primary.dataset.on = showProjects ? 'docs' : 'library';
     for (const tab of tabs) {
       if (tab.hash === (showProjects ? '#/projects' : '#/knowledge')) tab.setAttribute('aria-current','page');
       else tab.removeAttribute('aria-current');
     }
+    const newTab = primary.querySelector('[aria-current]');
+    if (oldTab && newTab !== oldTab) window.moveHubLens?.(oldTab, newTab);
     if (!showProjects) return false;
     if (outlet.dataset.page !== (project?.id || 'list')) {
       outlet.innerHTML = project ? projectPage(project) : projectList();
       outlet.dataset.page = project?.id || 'list';
+      if (!project) filterProjects('');
     }
     document.title = (project?.title || 'Project Documentation') + ' · Vionario Engineering Hub';
     const chapter = document.getElementById('chapter-' + id);
@@ -63,7 +104,7 @@
   };
   window.projectSearch = [
     ['Engineering Knowledge Library', '#/knowledge', 'Scenarios, frameworks and templates'],
-    ['Project Documentation', '#/projects', 'Project directory'],
+    ['Project Documentation', '#/projects', 'Project Index and archive directory'],
     ...window.projects.map(p => [p.title, '#/doc/' + p.id, JSON.stringify(p)])
   ].map(([label, hash, text]) => ({
     label, category: hash.startsWith('#/doc/') ? 'Project' : 'Section',

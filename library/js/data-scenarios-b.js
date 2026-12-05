@@ -108,6 +108,7 @@ HUB.scenariosB = [
  not:"Ongoing two-way syncing (AUT-06) or CRM lead flows specifically (AUT-05).",
  info:["The systems, who owns each and the account used for testing","Data to move, direction and frequency","API documentation and limits","Which system is the source of truth"],
  g:["Map systems, owners, fields, direction and what “correct” means. Check access rights.","Design field mapping, triggers, retry rules, error alerts and monitoring. Prepare test accounts.","Build and test against sandboxes with fictional records.","Independent review of mapping, duplicates, missing data, permissions and failure behaviour.","System owners and CTO confirm results with sample records.","With authorization, take exports or backups, run a controlled first transfer, verify.","Watch for API changes, credential expiry and failures."],
+ reviewTask: "For each field, record the sending name, receiving name, required status and expected transformation. Use a fictional record with a unique marker. Compare the receiving record field by field, then check how a missing field and a repeated delivery are handled. Include the outcome and recovery owner in the handoff.",
  tools:["API clients for testing","Sandbox accounts"],del:["Data-flow diagram","Field map","Failure recovery guide"],
  qa:["Mapped fields are correct for sample records.","Retries do not create duplicates.","Each system works if the other is unavailable."],
  esc:["Production credentials or personal data.","The vendor’s terms or costs are unclear."],
