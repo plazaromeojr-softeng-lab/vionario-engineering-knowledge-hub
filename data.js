@@ -1,5 +1,85 @@
 window.projects = [
   {
+    "id": "engineering-change-log",
+    "title": "Engineering Change Log",
+    "status": "Dated release history",
+    "body": "What changed, when it changed, what was verified, and what is still open. Times use Asia/Manila. If the precise release time is not known, the entry says when it was reported or verified.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "contact-cta-2026-12-05",
+        "title": "Dec 5, 2026, 7:21 p.m. Manila | Contact button update",
+        "body": "The live Contact page received a frontend-only change. The submit button fills the form at 56 px high instead of appearing as a narrow pill.",
+        "parts": [
+          {
+            "title": "Verified",
+            "text": "The operator confirmed the style at desktop and 360 px widths, and found the new CSS and same seven-field form in the public response. No form configuration, page address or SEO changed."
+          },
+          {
+            "title": "Still open",
+            "text": "No enquiry was submitted; delivery was not tested. Insights article UI work is separate from the six main pages."
+          },
+          {
+            "title": "Public evidence",
+            "text": "https://vionario.com/contact/"
+          }
+        ]
+      },
+      {
+        "id": "template-vault-2026-12-05",
+        "title": "Dec 5, 2026, reported live by 7:08 p.m. Manila | Three Work demos",
+        "body": "DeepClean, BuildCraft and Climate are live as editable Elementor pages. Each is linked from its Work card and marked fictional.",
+        "parts": [
+          {
+            "title": "Verified",
+            "text": "The operator confirmed all four public responses without cookies. Each demo leads back to Work and to Contact and has no form or input fields."
+          },
+          {
+            "title": "Still open",
+            "text": "Clean export and re-import for client reuse is not verified. The time above is when release was reported, not the exact publish time."
+          },
+          {
+            "title": "Public evidence",
+            "text": "https://vionario.com/work/ | https://vionario.com/deepclean-demo/ | https://vionario.com/buildcraft-demo/ | https://vionario.com/climate-demo/"
+          }
+        ]
+      },
+      {
+        "id": "hub-domain-2026-12-05",
+        "title": "Dec 5, 2026 | Branded Engineering Hub address",
+        "body": "The Hub was verified over HTTPS at its branded address. Engineering Knowledge Library and Project Documentation remain its two main tabs.",
+        "parts": [
+          {
+            "title": "What to review",
+            "text": "WEB-01 contains the workflow and draft hands-on estimates. Datum documents the WordPress-to-LeadAI setup; call outcomes and the cause of the upgrade bottleneck remain unverified."
+          },
+          {
+            "title": "Public evidence",
+            "text": "https://engineering-hub.vionario.com/"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "Vionario Website",
+        "route": "#/doc/vionario-website"
+      },
+      {
+        "title": "Template Factory and Template Vault",
+        "route": "#/doc/template-vault"
+      },
+      {
+        "title": "Engineering Knowledge Hub",
+        "route": "#/doc/engineering-hub"
+      },
+      {
+        "title": "Datum WordPress/LeadAI",
+        "route": "#/doc/website"
+      }
+    ]
+  },
+  {
     "id": "website",
     "title": "Datum WordPress/LeadAI",
     "body": "The project connects a visitor’s request on a WordPress website to an enquiry that can be followed up in LeadAI.",
@@ -233,6 +313,21 @@ window.projects = [
             "text": "Reload a bookmarked project, copy a gate link and open it in a fresh tab, then search by project name. Compare the served asset inventory with the intended release folder before approving a personal push."
           }
         ]
+      },
+      {
+        "id": "hub-domain-2026-12-05",
+        "title": "Dec 5, 2026 | Branded Engineering Hub address",
+        "body": "The Hub was verified over HTTPS at its branded address. Engineering Knowledge Library and Project Documentation remain its two main tabs.",
+        "parts": [
+          {
+            "title": "What to review",
+            "text": "WEB-01 contains the workflow and draft hands-on estimates. Datum documents the WordPress-to-LeadAI setup; call outcomes and the cause of the upgrade bottleneck remain unverified."
+          },
+          {
+            "title": "Public evidence",
+            "text": "https://engineering-hub.vionario.com/"
+          }
+        ]
       }
     ],
     "links": [
@@ -247,9 +342,13 @@ window.projects = [
       {
         "title": "Start Here and worked examples",
         "route": "#/r/getting-started"
+      },
+      {
+        "title": "Engineering Change Log",
+        "route": "#/doc/engineering-change-log"
       }
     ],
-    "status": "Local review candidate"
+    "status": "Public Hub live · branded HTTPS address"
   },
   {
     "id": "vionario-website",
@@ -320,6 +419,25 @@ window.projects = [
             "text": "Name the page revision and form destination in the private release record. Compare the signed-out navigation, anchor targets, search metadata and phone layout. Ask the reviewer to record failed or skipped checks before an operator seeks release authorization."
           }
         ]
+      },
+      {
+        "id": "contact-cta-2026-12-05",
+        "title": "Dec 5, 2026, 7:21 p.m. Manila | Contact button update",
+        "body": "The live Contact page received a frontend-only change. The submit button fills the form at 56 px high instead of appearing as a narrow pill.",
+        "parts": [
+          {
+            "title": "Verified",
+            "text": "The operator confirmed the style at desktop and 360 px widths, and found the new CSS and same seven-field form in the public response. No form configuration, page address or SEO changed."
+          },
+          {
+            "title": "Still open",
+            "text": "No enquiry was submitted; delivery was not tested. Insights article UI work is separate from the six main pages."
+          },
+          {
+            "title": "Public evidence",
+            "text": "https://vionario.com/contact/"
+          }
+        ]
       }
     ],
     "links": [
@@ -330,9 +448,13 @@ window.projects = [
       {
         "title": "Original website build",
         "route": "#/doc/website-build"
+      },
+      {
+        "title": "Engineering Change Log",
+        "route": "#/doc/engineering-change-log"
       }
     ],
-    "status": "Redesign · mixed release evidence"
+    "status": "Six main pages live · article UI tracked separately"
   },
   {
     "id": "website-build",
@@ -522,6 +644,25 @@ window.projects = [
             "text": "For each demo, identify the export, import it into a clean staging site, edit a native section, test navigation at phone width and record independent review before distribution."
           }
         ]
+      },
+      {
+        "id": "template-vault-2026-12-05",
+        "title": "Dec 5, 2026, reported live by 7:08 p.m. Manila | Three Work demos",
+        "body": "DeepClean, BuildCraft and Climate are live as editable Elementor pages. Each is linked from its Work card and marked fictional.",
+        "parts": [
+          {
+            "title": "Verified",
+            "text": "The operator confirmed all four public responses without cookies. Each demo leads back to Work and to Contact and has no form or input fields."
+          },
+          {
+            "title": "Still open",
+            "text": "Clean export and re-import for client reuse is not verified. The time above is when release was reported, not the exact publish time."
+          },
+          {
+            "title": "Public evidence",
+            "text": "https://vionario.com/work/ | https://vionario.com/deepclean-demo/ | https://vionario.com/buildcraft-demo/ | https://vionario.com/climate-demo/"
+          }
+        ]
       }
     ],
     "links": [
@@ -540,9 +681,13 @@ window.projects = [
       {
         "title": "Climate",
         "route": "#/doc/climate"
+      },
+      {
+        "title": "Engineering Change Log",
+        "route": "#/doc/engineering-change-log"
       }
     ],
-    "status": "Portfolio planned · local pilots"
+    "status": "Three public demos live · client reuse not yet verified"
   },
   {
     "id": "buildcraft",
@@ -560,6 +705,17 @@ window.projects = [
             "text": "Match the actual export to the current design, then obtain a clean import and a staging review."
           }
         ]
+      },
+      {
+        "id": "public-demo-2026-12-05",
+        "title": "Dec 5, 2026 | Public demo available",
+        "body": "This fictional demo is live as a native Elementor page linked from Work. It contains no data-entry form. A clean, reusable client export is a separate milestone.",
+        "parts": [
+          {
+            "title": "Public demo",
+            "text": "https://vionario.com/buildcraft-demo/"
+          }
+        ]
       }
     ],
     "links": [
@@ -570,9 +726,13 @@ window.projects = [
       {
         "title": "Template Factory and Vault",
         "route": "#/doc/template-vault"
+      },
+      {
+        "title": "Engineering Change Log",
+        "route": "#/doc/engineering-change-log"
       }
     ],
-    "status": "Paused local construction pilot"
+    "status": "Fictional portfolio demo live · clean export unverified"
   },
   {
     "id": "deepclean",
@@ -590,6 +750,17 @@ window.projects = [
             "text": "Verify package identity and clean-site import, then review the complete navigable demo."
           }
         ]
+      },
+      {
+        "id": "public-demo-2026-12-05",
+        "title": "Dec 5, 2026 | Public demo available",
+        "body": "This fictional demo is live as a native Elementor page linked from Work. It contains no data-entry form. A clean, reusable client export is a separate milestone.",
+        "parts": [
+          {
+            "title": "Public demo",
+            "text": "https://vionario.com/deepclean-demo/"
+          }
+        ]
       }
     ],
     "links": [
@@ -600,9 +771,13 @@ window.projects = [
       {
         "title": "Template Factory and Vault",
         "route": "#/doc/template-vault"
+      },
+      {
+        "title": "Engineering Change Log",
+        "route": "#/doc/engineering-change-log"
       }
     ],
-    "status": "Paused local cleaning pilot"
+    "status": "Fictional portfolio demo live · clean export unverified"
   },
   {
     "id": "climate",
@@ -620,6 +795,17 @@ window.projects = [
             "text": "Review the multi-page staging candidate when an identified export and import result exist."
           }
         ]
+      },
+      {
+        "id": "public-demo-2026-12-05",
+        "title": "Dec 5, 2026 | Public demo available",
+        "body": "This fictional demo is live as a native Elementor page linked from Work. It contains no data-entry form. A clean, reusable client export is a separate milestone.",
+        "parts": [
+          {
+            "title": "Public demo",
+            "text": "https://vionario.com/climate-demo/"
+          }
+        ]
       }
     ],
     "links": [
@@ -630,9 +816,13 @@ window.projects = [
       {
         "title": "Template Factory and Vault",
         "route": "#/doc/template-vault"
+      },
+      {
+        "title": "Engineering Change Log",
+        "route": "#/doc/engineering-change-log"
       }
     ],
-    "status": "Planned industry demo"
+    "status": "Fictional portfolio demo live · clean export unverified"
   },
   {
     "id": "motion-study",
