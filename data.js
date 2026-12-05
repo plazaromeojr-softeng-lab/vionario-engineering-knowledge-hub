@@ -76,8 +76,286 @@ window.projects = [
       {
         "title": "Datum WordPress/LeadAI",
         "route": "#/doc/website"
+      },
+      {
+        "title": "Hostinger & WordPress Field Guide",
+        "route": "#/doc/hostinger-wordpress-field-guide"
       }
     ]
+  },
+  {
+    "id": "hostinger-wordpress-field-guide",
+    "title": "Hostinger & WordPress Field Guide",
+    "body": "Learn to operate a Vionario WordPress site, not just follow a click path. This is an original team guide with staging exercises and links to the vendor sources. Start with the stack map, practice each step on staging, then explain it to a teammate without notes.",
+    "parts": [],
+    "chapters": [
+      {
+        "id": "vnr-field-stack",
+        "title": "01 · Know which layer you’re looking at",
+        "body": "A request passes through DNS and HTTPS, then hosting, then WordPress. Elementor edits the layout that WordPress serves for a page. Find the layer first so you don’t change a setting that can’t fix the symptom.",
+        "parts": [
+          {
+            "title": "Hostinger dashboard",
+            "text": "Use it to find the intended website, hosting settings, staging, backups, PHP and cache. DNS may be managed by a different provider; check who is authoritative before proposing DNS changes."
+          },
+          {
+            "title": "WordPress and Elementor",
+            "text": "Use WordPress for users, pages, posts, plugins and settings. Use Elementor for the layout of the specific page or saved template. A saved template is not a public web page."
+          },
+          {
+            "title": "Drill",
+            "text": "On staging, point out the hostname, page URL, WordPress page title and Elementor layout. Explain which screen owns each without using the guide."
+          },
+          {
+            "title": "Official references",
+            "text": "Hostinger: WordPress overview; WordPress: admin screens. Open the matching links at the bottom of the guide."
+          }
+        ]
+      },
+      {
+        "id": "vnr-field-access",
+        "title": "02 · Staging access and the two login screens",
+        "body": "Production is what visitors see. Staging is a separate copy for testing. Read the hostname before any write, and make sure the browser or tool can see the same authorized tab that you can.",
+        "parts": [
+          {
+            "title": "Recognize the two gates",
+            "text": "A Restricted Access popup and HTTP 401 can come from hosting before WordPress loads. A WordPress login screen is a separate gate. A signed-in dashboard confirms browser access only; it does not authorize production work."
+          },
+          {
+            "title": "Real Vionario lesson",
+            "text": "The Template Vault work hit both gates. Chrome integration did not mean the tool was reading the signed-in tab. Using the existing signed-in staging tab resolved that access blocker. Keep access controls on and sign in privately."
+          },
+          {
+            "title": "Drill",
+            "text": "Open an approved staging draft in the browser and have the reviewer confirm the exact hostname and draft status. Explain what to do if the tool sees a login screen while your browser shows a dashboard."
+          },
+          {
+            "title": "Official reference",
+            "text": "Hostinger: staging. Open the matching links at the bottom of the guide."
+          }
+        ]
+      },
+      {
+        "id": "vnr-field-dns",
+        "title": "03 · Domains, HTTPS and redirects",
+        "body": "DNS points a hostname toward a service. HTTPS protects the connection. Redirects tell the browser to request a different address. Diagnose these separately before touching WordPress settings.",
+        "parts": [
+          {
+            "title": "First checks",
+            "text": "Write down the exact URL entered, the final URL, the observed error and whether it affects one hostname or the whole site. Check domain ownership and allow for existing DNS caches before assuming a change failed."
+          },
+          {
+            "title": "Do not guess",
+            "text": "Do not change DNS, SSL, WordPress addresses or redirect rules in production on the strength of one screenshot. Identify the relevant owner, record the intended change and rollback, and verify related hostnames."
+          },
+          {
+            "title": "Drill",
+            "text": "On a known test URL, distinguish a DNS failure, an HTTP-to-HTTPS redirect and a WordPress 404. Record what you saw instead of writing only “not working.”"
+          },
+          {
+            "title": "Official reference",
+            "text": "Hostinger: HTTPS. Open the matching links at the bottom of the guide."
+          }
+        ]
+      },
+      {
+        "id": "vnr-field-wp",
+        "title": "04 · WordPress: pages, roles, themes and plugins",
+        "body": "A page’s title, slug, publication state and saved revision are different controls. A theme provides shared presentation; plugins can affect many pages at once.",
+        "parts": [
+          {
+            "title": "Identify before editing",
+            "text": "Confirm the page in Pages, its permalink and draft/live state. Use the minimum authorized role. Read any site-wide change proposal before touching a plugin, theme or production setting."
+          },
+          {
+            "title": "Updates",
+            "text": "Capture your baseline and recovery plan first. Test the change on staging, including navigation, the main visitor path and any approved integration check. Use Tools → Site Health to investigate clues, not as proof the public site works."
+          },
+          {
+            "title": "Drill",
+            "text": "Create a private staging draft with one heading and a link. Change the title without touching the slug of any existing page. Show the draft and its preview, then explain why neither represents a release."
+          },
+          {
+            "title": "Official references",
+            "text": "WordPress: admin screens; WordPress: updates; WordPress: Site Health. Open the matching links at the bottom of the guide."
+          }
+        ]
+      },
+      {
+        "id": "vnr-field-elementor",
+        "title": "05 · Elementor: build a candidate people can review",
+        "body": "Begin with the reference and a defined page scope. Decide which native containers, typography, images and content carry that design, then build against that reference instead of defaulting to a generic demo.",
+        "parts": [
+          {
+            "title": "Native build",
+            "text": "Use an authorized staging page and the approved template/layout. For standalone demo previews, a Canvas layout can remove theme framing. Preserve native editability; a screenshot or runnable HTML file is not an Elementor export."
+          },
+          {
+            "title": "Visual acceptance",
+            "text": "Compare desktop and phone screenshots side by side with the design reference. Verify heading hierarchy, content usefulness, image rights, mobile crop, text and button contrast, keyboard focus, anchors and destination links."
+          },
+          {
+            "title": "Preview is not Publish",
+            "text": "Use the draft preview to review. Do not assume editing an Elementor library item updates the public page. Confirm the actual visitor URL after an authorized release."
+          },
+          {
+            "title": "Official references",
+            "text": "Elementor: preview and publish; Elementor: responsive editing. Open the matching links at the bottom of the guide."
+          }
+        ]
+      },
+      {
+        "id": "vnr-field-recovery",
+        "title": "06 · Backup, revision and rollback are not the same",
+        "body": "A page revision can help recover a page edit. A file or database backup covers a wider scope. A layout export is useful for reuse but does not replace either recovery mechanism.",
+        "parts": [
+          {
+            "title": "Before a change",
+            "text": "Record the page scope and last good revision. Confirm the backup timestamp covers the changes you must preserve. Document what is not covered, who may restore it, and the narrower rollback you would try first."
+          },
+          {
+            "title": "Restore safely",
+            "text": "Restoring files or a database can overwrite newer site data. Rehearse with an approved isolated copy when possible; don’t restore a production database to recover a single button change without a separate decision."
+          },
+          {
+            "title": "Drill",
+            "text": "On a disposable staging draft, make a small edit, restore the prior revision and compare screenshots. Record what the revision did not restore."
+          },
+          {
+            "title": "Official references",
+            "text": "WordPress: revisions; Elementor: revision history; Hostinger: backup restoration. Open the matching links at the bottom of the guide."
+          }
+        ]
+      },
+      {
+        "id": "vnr-field-diagnose",
+        "title": "07 · Troubleshoot before changing settings",
+        "body": "Write the symptom in a form someone can reproduce: URL, time and time zone, signed-in or signed-out state, device or width, expected result and actual result.",
+        "parts": [
+          {
+            "title": "New version not showing",
+            "text": "Check the correct URL and whether the actual page revision was published. Compare a signed-out window to a logged-in preview. If there is evidence of stale content, clear the relevant cache rather than changing every layer at once."
+          },
+          {
+            "title": "401 and 503 are different",
+            "text": "A staging 401 can be expected access control. A 503 means a service did not serve the request; it does not prove a resource limit. Record the failing action and time, stop repeated production retries, and get the relevant logs or owner help."
+          },
+          {
+            "title": "Forms",
+            "text": "Separate “it renders,” “it rejects invalid input,” and “a test reached the approved mailbox or workflow.” Don’t submit real customer data or use production routing as a test by accident."
+          },
+          {
+            "title": "Official reference",
+            "text": "Hostinger: cache troubleshooting. Open the matching links at the bottom of the guide."
+          }
+        ]
+      },
+      {
+        "id": "vnr-field-release",
+        "title": "08 · Release one scoped change and document it",
+        "body": "Start from approved acceptance criteria. Finish when the expected result is verified on the public URL and the record says what was and was not checked.",
+        "parts": [
+          {
+            "title": "Before",
+            "text": "Confirm scope and approval. Record screenshots, approved assets, known exceptions and a recovery point. For a single page, favor a page-scoped release over replacing the whole site from staging."
+          },
+          {
+            "title": "After",
+            "text": "Check the real URL signed out at desktop and phone widths. Verify navigation, relevant links and expected copy and layout. Do not treat a signed-in editor preview as public evidence."
+          },
+          {
+            "title": "Hub entry",
+            "text": "Write the Manila date and time, change, reason, public links, checks passed, checks not run and remaining work. If you only know when a result was reported, label it that way. Keep private hostnames, credentials, customer records and recovery identifiers out of the public copy."
+          }
+        ]
+      },
+      {
+        "id": "vnr-field-qualification",
+        "title": "09 · Prove you can do it without the guide",
+        "body": "Use an approved disposable staging page, a reviewer and a change that is easy to undo. Read the chapter once, do the task, then explain the result in your own words.",
+        "parts": [
+          {
+            "title": "Exercise A · Find the right control",
+            "text": "Given a report that a change doesn’t show for a visitor, identify whether you’re looking at the editor, a draft preview, the public page or cached output. Explain the evidence for your answer."
+          },
+          {
+            "title": "Exercise B · Build and recover",
+            "text": "Build one native hero and one content section. Capture a desktop and phone preview, test keyboard focus and navigation, then restore one earlier draft revision."
+          },
+          {
+            "title": "Exercise C · Teach it back",
+            "text": "Explain the two staging logins, the scope of a page revision vs. a hosting backup, and the difference between a draft and a published release. Hand in screenshots and a sample changelog. Pass only if another teammate can repeat the checks."
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "Vionario Website",
+        "route": "#/doc/vionario-website"
+      },
+      {
+        "title": "Engineering Change Log",
+        "route": "#/doc/engineering-change-log"
+      },
+      {
+        "title": "Template Factory and Template Vault",
+        "route": "#/doc/template-vault"
+      },
+      {
+        "title": "Website redesign workflow",
+        "route": "#/s/WEB-02/workflow"
+      },
+      {
+        "title": "Hostinger: WordPress overview",
+        "route": "https://www.hostinger.com/support/5609910-how-to-use-the-wordpress-overview-in-hostinger-dashboard-at-hostinger/"
+      },
+      {
+        "title": "Hostinger: staging",
+        "route": "https://www.hostinger.com/support/5720286-how-to-create-a-wordpress-staging-environment-in-hostinger/"
+      },
+      {
+        "title": "Hostinger: backup restoration",
+        "route": "https://www.hostinger.com/support/3989447-how-to-restore-a-wordpress-website-from-backups-in-hostinger/"
+      },
+      {
+        "title": "Hostinger: cache troubleshooting",
+        "route": "https://www.hostinger.com/support/1583501-how-to-clear-cache-in-hostinger/"
+      },
+      {
+        "title": "Hostinger: HTTPS",
+        "route": "https://www.hostinger.com/support/1583253-how-to-force-https-on-wordpress-websites-at-hostinger/"
+      },
+      {
+        "title": "WordPress: admin screens",
+        "route": "https://wordpress.org/documentation/article/administration-screens/"
+      },
+      {
+        "title": "WordPress: revisions",
+        "route": "https://wordpress.org/documentation/article/revisions/"
+      },
+      {
+        "title": "WordPress: updates",
+        "route": "https://wordpress.org/documentation/article/updating-wordpress/"
+      },
+      {
+        "title": "WordPress: Site Health",
+        "route": "https://wordpress.org/documentation/article/site-health-screen/"
+      },
+      {
+        "title": "Elementor: preview and publish",
+        "route": "https://elementor.com/help/preview-publish-your-page/"
+      },
+      {
+        "title": "Elementor: responsive editing",
+        "route": "https://elementor.com/help/responsive-editing/"
+      },
+      {
+        "title": "Elementor: revision history",
+        "route": "https://elementor.com/help/revision-history-undo-and-redo/"
+      }
+    ],
+    "status": "Operator training · staging exercises"
   },
   {
     "id": "website",
@@ -452,6 +730,10 @@ window.projects = [
       {
         "title": "Engineering Change Log",
         "route": "#/doc/engineering-change-log"
+      },
+      {
+        "title": "Hostinger & WordPress Field Guide",
+        "route": "#/doc/hostinger-wordpress-field-guide"
       }
     ],
     "status": "Six main pages live · article UI tracked separately"
@@ -663,6 +945,21 @@ window.projects = [
             "text": "https://vionario.com/work/ | https://vionario.com/deepclean-demo/ | https://vionario.com/buildcraft-demo/ | https://vionario.com/climate-demo/"
           }
         ]
+      },
+      {
+        "id": "vault-v2-staging-2026-12-06",
+        "title": "Dec 6, 2026 Manila | V2 design review in progress",
+        "body": "The three published demos remain the public baseline. The V2 pass compares each original industry concept with the current demo and a revised candidate.",
+        "parts": [
+          {
+            "title": "Staging checkpoint",
+            "text": "Three private draft pages were reported created. The DeepClean layout was seen in the staging editor. Browser acceptance, final asset rights and production rollout are not yet confirmed."
+          },
+          {
+            "title": "Release decision",
+            "text": "Verify the three candidates against their design references before publishing. Record live links, release time and signed-out checks only once verified. Native draft creation does not prove reusable exports."
+          }
+        ]
       }
     ],
     "links": [
@@ -685,6 +982,10 @@ window.projects = [
       {
         "title": "Engineering Change Log",
         "route": "#/doc/engineering-change-log"
+      },
+      {
+        "title": "Hostinger & WordPress Field Guide",
+        "route": "#/doc/hostinger-wordpress-field-guide"
       }
     ],
     "status": "Three public demos live · client reuse not yet verified"
