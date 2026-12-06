@@ -7,6 +7,29 @@ window.projects = [
     "parts": [],
     "chapters": [
       {
+        "id": "vault-v2-release-2026-12-06",
+        "title": "Dec 6, 2026, 10:51–10:53 a.m. Manila | Template Vault V2 released",
+        "body": "DeepClean, BuildCraft and Climate were updated on their existing public WordPress URLs. The revised demos use native Elementor layouts, industry-specific content and improved mobile presentation. Work and Contact were unchanged according to the release report.",
+        "parts": [
+          {
+            "title": "Release times · Manila",
+            "text": "DeepClean 10:51:40 a.m.; BuildCraft 10:52:25 a.m.; Climate 10:53:03 a.m. Times are from the release operator’s report."
+          },
+          {
+            "title": "What shipped",
+            "text": "DeepClean shows a room-by-room checklist and a Standard versus Deep Clean comparison. BuildCraft explains the quote process and labels its generated renovation hero as fictional. Climate offers repair, maintenance and replacement paths. All three remain fictional demos and collect no form data."
+          },
+          {
+            "title": "What was verified",
+            "text": "A public browser opened the revised content at all three URLs without an admin bar. Each had one main heading, no forms and a link back to Work. The operator separately reported checks of public responses rendered at desktop and phone widths, contrast, images, anchors and live keyboard focus. A recovery copy was checked for each page before rollout."
+          },
+          {
+            "title": "Still open",
+            "text": "This release does not establish that the demos can be exported and cleanly re-imported for client reuse. The public pages show image credits and licence links; independent legal review was not part of this release."
+          }
+        ]
+      },
+      {
         "id": "contact-cta-2026-12-05",
         "title": "Dec 5, 2026, 7:21 p.m. Manila | Contact button update",
         "body": "The live Contact page received a frontend-only change. The submit button fills the form at 56 px high instead of appearing as a narrow pill.",
@@ -80,6 +103,18 @@ window.projects = [
       {
         "title": "Hostinger & WordPress Field Guide",
         "route": "#/doc/hostinger-wordpress-field-guide"
+      },
+      {
+        "title": "Live DeepClean V2",
+        "route": "https://vionario.com/deepclean-demo/"
+      },
+      {
+        "title": "Live BuildCraft V2",
+        "route": "https://vionario.com/buildcraft-demo/"
+      },
+      {
+        "title": "Live Climate V2",
+        "route": "https://vionario.com/climate-demo/"
       }
     ]
   },
@@ -948,7 +983,7 @@ window.projects = [
       },
       {
         "id": "vault-v2-staging-2026-12-06",
-        "title": "Dec 6, 2026 Manila | V2 design review in progress",
+        "title": "Dec 6, 2026 Manila | V2 staging checkpoint before release",
         "body": "The three published demos remain the public baseline. The V2 pass compares each original industry concept with the current demo and a revised candidate.",
         "parts": [
           {
@@ -958,6 +993,33 @@ window.projects = [
           {
             "title": "Release decision",
             "text": "Verify the three candidates against their design references before publishing. Record live links, release time and signed-out checks only once verified. Native draft creation does not prove reusable exports."
+          },
+          {
+            "title": "Superseded by release",
+            "text": "This is a historical staging checkpoint. See the dated V2 release entry for the public outcome."
+          }
+        ]
+      },
+      {
+        "id": "template-vault-v2-outcome-2026-12-06",
+        "title": "Dec 6, 2026, 10:51–10:53 a.m. Manila | Template Vault V2 released",
+        "body": "DeepClean, BuildCraft and Climate were updated on their existing public WordPress URLs. The revised demos use native Elementor layouts, industry-specific content and improved mobile presentation. Work and Contact were unchanged according to the release report.",
+        "parts": [
+          {
+            "title": "Release times · Manila",
+            "text": "DeepClean 10:51:40 a.m.; BuildCraft 10:52:25 a.m.; Climate 10:53:03 a.m. Times are from the release operator’s report."
+          },
+          {
+            "title": "What shipped",
+            "text": "DeepClean shows a room-by-room checklist and a Standard versus Deep Clean comparison. BuildCraft explains the quote process and labels its generated renovation hero as fictional. Climate offers repair, maintenance and replacement paths. All three remain fictional demos and collect no form data."
+          },
+          {
+            "title": "What was verified",
+            "text": "A public browser opened the revised content at all three URLs without an admin bar. Each had one main heading, no forms and a link back to Work. The operator separately reported checks of public responses rendered at desktop and phone widths, contrast, images, anchors and live keyboard focus. A recovery copy was checked for each page before rollout."
+          },
+          {
+            "title": "Still open",
+            "text": "This release does not establish that the demos can be exported and cleanly re-imported for client reuse. The public pages show image credits and licence links; independent legal review was not part of this release."
           }
         ]
       }
@@ -986,9 +1048,21 @@ window.projects = [
       {
         "title": "Hostinger & WordPress Field Guide",
         "route": "#/doc/hostinger-wordpress-field-guide"
+      },
+      {
+        "title": "Live DeepClean V2",
+        "route": "https://vionario.com/deepclean-demo/"
+      },
+      {
+        "title": "Live BuildCraft V2",
+        "route": "https://vionario.com/buildcraft-demo/"
+      },
+      {
+        "title": "Live Climate V2",
+        "route": "https://vionario.com/climate-demo/"
       }
     ],
-    "status": "Three public demos live · client reuse not yet verified"
+    "status": "V2 live on all three demos · client reuse unverified"
   },
   {
     "id": "buildcraft",
@@ -1031,9 +1105,17 @@ window.projects = [
       {
         "title": "Engineering Change Log",
         "route": "#/doc/engineering-change-log"
+      },
+      {
+        "title": "Open live BuildCraft V2",
+        "route": "https://vionario.com/buildcraft-demo/"
+      },
+      {
+        "title": "V2 release record",
+        "route": "#/doc/vault-v2-release-2026-12-06"
       }
     ],
-    "status": "Fictional portfolio demo live · clean export unverified"
+    "status": "Fictional V2 demo live · clean export unverified"
   },
   {
     "id": "deepclean",
@@ -1076,9 +1158,17 @@ window.projects = [
       {
         "title": "Engineering Change Log",
         "route": "#/doc/engineering-change-log"
+      },
+      {
+        "title": "Open live DeepClean V2",
+        "route": "https://vionario.com/deepclean-demo/"
+      },
+      {
+        "title": "V2 release record",
+        "route": "#/doc/vault-v2-release-2026-12-06"
       }
     ],
-    "status": "Fictional portfolio demo live · clean export unverified"
+    "status": "Fictional V2 demo live · clean export unverified"
   },
   {
     "id": "climate",
@@ -1121,9 +1211,17 @@ window.projects = [
       {
         "title": "Engineering Change Log",
         "route": "#/doc/engineering-change-log"
+      },
+      {
+        "title": "Open live Climate V2",
+        "route": "https://vionario.com/climate-demo/"
+      },
+      {
+        "title": "V2 release record",
+        "route": "#/doc/vault-v2-release-2026-12-06"
       }
     ],
-    "status": "Fictional portfolio demo live · clean export unverified"
+    "status": "Fictional V2 demo live · clean export unverified"
   },
   {
     "id": "motion-study",
