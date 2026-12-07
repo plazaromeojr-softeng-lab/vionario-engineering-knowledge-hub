@@ -176,3 +176,8 @@ html[data-theme=light] :is(.detail a,#projects a,#primary a):hover{color:#673016
 #project-query{display:block;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;width:min(100%,36rem)}
 #projects .project-status{font-size:13px;font-weight:650;color:var(--accent)}
 .project-grid{align-items:start}.copied{overflow-wrap:anywhere}
+
+#projects .proposal-reader { max-width: 1030px; margin-inline: auto; }
+#projects .proposal-reader h1 { margin: .55rem 0 1.25rem; line-height: 1.12; }
+#projects .proposal-reader section + section { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.25rem; }
+#projects .proposal-reader p { font-size: 1rem; max-width: 72ch; }

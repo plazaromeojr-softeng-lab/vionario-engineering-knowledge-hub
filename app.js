@@ -16,12 +16,22 @@
   const paragraphs = parts => parts.map(part =>
     `<h3>${esc(part.title)}</h3><p>${esc(part.text)}</p>`).join('');
 
+  const proposalId = "website-improvement-proposal";
+  function proposalPage(project) {
+    const c = project.chapters.find(item => item.id === proposalId);
+    const sections = c.parts.map(part => "<section><h2>" + esc(part.title) + "</h2>" +
+      part.text.split(String.fromCharCode(10,10)).map(line => "<p>" + esc(line) + "</p>").join("") +
+      (part.title.startsWith("4. Videos") ? "<p>" + link("Open the two video storyboards", "website-proposal/buyer-first.html#storyboard") + "</p>" : "") + "</section>").join("");
+    return "<p>" + link("← Vionario Website", "#/doc/" + project.id) + "</p>" +
+      "<article class=\"paper detail proposal-reader\"><p class=\"project-status\">" + esc(c.body) + "</p>" +
+      "<h1 tabindex=\"-1\">" + esc(c.title) + "</h1>" + sections + "</article>";
+  }
   function projectPage(project) {
     const contents = project.chapters.map(c =>
       `<li>${link(c.title, '#/doc/' + c.id)}</li>`).join('');
     const body = project.chapters.map(c =>
       `<section><h2 id="chapter-${esc(c.id)}" tabindex="-1">${esc(c.title)}</h2>
-      <p>${esc(c.body)}</p>${paragraphs(c.parts)}</section>`).join('');
+      <p>${esc(c.body)}</p>${c.id === proposalId ? "<p>" + link("Read the full proposal", "#/doc/" + proposalId) + "</p>" : paragraphs(c.parts)}</section>`).join('');
     const related = project.links.map(l => `<li>${link(l.title, l.route)}</li>`).join('');
     return `<p>${link('← Project Documentation', '#/projects')}</p>
       <h1 tabindex="-1">${esc(project.pageTitle || project.title)}</h1><p class="project-status">${esc(project.status)}</p><p>${esc(project.body)}</p>
@@ -89,12 +99,13 @@
     const newTab = primary.querySelector('[aria-current]');
     if (oldTab && newTab !== oldTab) window.moveHubLens?.(oldTab, newTab);
     if (!showProjects) return false;
-    if (outlet.dataset.page !== (project?.id || 'list')) {
-      outlet.innerHTML = project ? projectPage(project) : projectList();
-      outlet.dataset.page = project?.id || 'list';
+    const page = id === proposalId ? proposalId : (project?.id || 'list');
+    if (outlet.dataset.page !== page) {
+      outlet.innerHTML = id === proposalId ? proposalPage(project) : project ? projectPage(project) : projectList();
+      outlet.dataset.page = page;
       if (!project) filterProjects('');
     }
-    document.title = (project?.title || 'Project Documentation') + ' · Vionario Engineering Hub';
+    document.title = (id === proposalId ? 'Vionario Website Improvement Proposal' : project?.title || 'Project Documentation') + ' · Vionario Engineering Hub';
     const chapter = document.getElementById('chapter-' + id);
     const heading = chapter || outlet.querySelector('h1');
     if (userNavigation) heading.focus({preventScroll:true});
@@ -105,6 +116,7 @@
   window.projectSearch = [
     ['Engineering Knowledge Library', '#/knowledge', 'Scenarios, frameworks and templates'],
     ['Project Documentation', '#/projects', 'Project Index and archive directory'],
+    ['Vionario Website Improvement Proposal', '#/doc/' + proposalId, 'Team proposal for Home, Services, Work, Contact and video storyboards'],
     ...window.projects.map(p => [p.title, '#/doc/' + p.id, JSON.stringify(p)])
   ].map(([label, hash, text]) => ({
     label, category: hash.startsWith('#/doc/') ? 'Project' : 'Section',

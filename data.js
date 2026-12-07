@@ -670,6 +670,49 @@ window.projects = [
     "parts": [],
     "chapters": [
       {
+        "id": "website-improvement-proposal",
+        "title": "Vionario Website Improvement Proposal",
+        "body": "Team review · Proposed content updates, not approved for release",
+        "parts": [
+          {
+            "title": "Start with what the customer needs",
+            "text": "Hi guys, here’s my proposal to improve the content on our website. We already have a live site and three working demos. What I want to improve is what a potential customer learns when they visit: Can Vionario help me? What will I get? How do I start?\n\nI’d write the first version for Australian service businesses and start with cleaning as our first example. DeepClean gives us something concrete to show, but it doesn’t limit who we can serve. This is a content update, not a full rebuild or an online store."
+          },
+          {
+            "title": "1. Home: show people where to start",
+            "text": "I’d put two choices near the top: “I need a new or better website” and “I have a website, but customers aren’t finding it.” Each goes to the relevant service, then to an example and a way to ask for help.\n\nSample headline: “Need a better website, or help getting found online?” Under it: “We build WordPress websites for service businesses and help improve the ones they already have. Tell us what isn’t working, and we’ll help you decide what to do next.”\n\nBelow that, show one demo, one example of a search finding, common questions, and the “Tell us what you need” button. Buyers shouldn’t have to book a call to find out what we actually offer."
+          },
+          {
+            "title": "2. Services: explain what people get",
+            "text": "Website design and development: Agree on what the business needs, who provides the content, and what visitors should be able to do. Show the design and get approval before building. Build in WordPress, let the customer try a private preview, test it, then launch with their sign-off. At handover, show them how to make the edits we agreed they can do.\n\nThe build quote should include standard launch work. List what’s included or charged separately for domain, hosting, licences, renewals, and ongoing support. Don’t promise that every expense is covered or publish prices and timeframes the team hasn’t agreed on.\n\nSearch visibility: Start with a short conversation. If they want a closer look, offer a paid review. Start with public checks and ask for limited access only if necessary. Check whether key pages can be found, whether they explain the services clearly, and whether customers can take the next step. The report says what we found, why it matters, and what to fix first. Customers can act on it themselves, hire us for agreed fixes, or add monitoring separately. Explain SEO, direct answers and AI search in plain language without promising rankings, traffic or mentions."
+          },
+          {
+            "title": "3. Work: show how we make decisions",
+            "text": "Keep DeepClean, BuildCraft and Climate. Next to the gallery, add two short examples that show the problem, what we did or recommended, and how we checked it.\n\nBuild example: On DeepClean, visitors might not know if they need a standard clean or a deep clean. Show the actual side-by-side comparison and explain how it helps someone decide before asking for a quote. Label DeepClean as a demo for a fictional business, not a client case study.\n\nSearch example: When we reviewed Vionario’s Work page, it showed three demos but its browser title still said “2 Examples.” Show the mismatch, recommend a title that describes the page, and explain that we’d check the title after publishing. That’s proof of what the review can find, not proof of a ranking improvement. Add client case studies only with permission and evidence."
+          },
+          {
+            "title": "4. Videos: show what happens if someone hires us",
+            "text": "Start with a short search-review video. Open with a problem the customer recognizes: “You have a website, but you’re not sure why customers aren’t finding it.” Show one page we’d check and one sample report finding. Explain that they can use the report themselves or ask us to make the fixes. End with “Tell us what you need.”\n\nThe second video follows a website from the first conversation to an approved design, a private WordPress build, testing, launch and handover. Use our own screens and have someone from the team explain a real decision. Add captions and a written summary, don’t autoplay, and put the Contact button below each video. The two storyboards are for review; the videos aren’t made yet."
+          },
+          {
+            "title": "5. Contact: make the first message easy to write",
+            "text": "Keep the existing form and where it sends enquiries. Add this above it: “Share your website if you have one. Tell us what isn’t working, or name a demo you liked. You don’t need to know which service you need yet.”\n\nGive every service page, Work example and video a clear next step. “Try the demo” can be an intermediate step, but “Tell us what you need” should be easy to find when someone is ready. Name who replies before promising a response time. The reply should address what the person actually said, not just send a generic booking link."
+          },
+          {
+            "title": "How it should feel for a customer",
+            "text": "A cleaning business owner sees the DeepClean comparison and sends this: “People call without knowing which cleaning service they need. Can you help me make the choices clearer on my website?” We reply to that specific problem and suggest where to look first. The owner doesn’t have to diagnose it or pick a package before talking to us."
+          },
+          {
+            "title": "Questions worth answering on the site",
+            "text": "Do I need a rebuild? Not necessarily. We’ll explain whether the existing site is worth improving and why.\n\nCan I use a demo as a starting point? Yes. Tell us what you liked and we can adapt the design and content to your business.\n\nWill I have to pay before I know what the review covers? No. Start with a short conversation. We’ll explain the scope and quote before you decide.\n\nCan I edit the website myself? We’ll agree on what you want to edit and show you how at handover.\n\nCan you guarantee higher rankings? No. We can show what we reviewed, what we changed, and what we observed if we’re monitoring it."
+          },
+          {
+            "title": "What I’m asking the team to approve",
+            "text": "Start with Home, Services, Work and Contact. Agree on the first buyer group and what each offer includes, then name who writes the copy, approves the evidence and claims, builds the pages, and answers enquiries. Put the first batch on staging before publishing. Make the search video alongside the page updates so it doesn’t hold up the rest. Agency and Insights can follow once the main journey works.\n\nBefore launch, ask someone who hasn’t worked on the site to try it on their phone. Can they tell what we sell, what they get, and how to start? Check the links and make sure the Contact form hasn’t changed. After launch, compare qualified enquiries against a baseline: are the right businesses contacting us, and do they already understand what they want help with?"
+          }
+        ]
+      },
+      {
         "id": "template-to-page",
         "title": "From the redesign brief to a saved page",
         "body": "The redesign had to preserve six main page addresses, seven Insights articles, search metadata and the working form while making layouts editable in Elementor.",
