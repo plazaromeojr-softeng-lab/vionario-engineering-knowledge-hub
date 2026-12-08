@@ -713,6 +713,37 @@ window.projects = [
         ]
       },
       {
+        "id": "website-design-improvement-brief",
+        "title": "Home and Agency Design Improvement Brief",
+        "body": "Team review · Visual updates only · Staging preview proposed; no WordPress changes approved.",
+        "parts": [
+          {
+            "title": "Decision requested",
+            "text": "Approve a staging-only preview of four visual updates. Choose a hero direction after reviewing desktop and mobile samples. A live WordPress release would be a separate decision."
+          },
+          {
+            "title": "Agency",
+            "text": "Remove the STEP 01–04 labels above Discover, Design, Deliver and Improve. Keep their headings, descriptions and order. Replace the large decorative V in the hero with a faded official Vionario logo. Leave the navigation logo alone."
+          },
+          {
+            "title": "Home",
+            "text": "Replace the posed hero image with a more natural visual. Compare a genuine, approved team photo against a screenshot of Vionario work. Refresh the three featured article thumbnails with topic-specific visuals."
+          },
+          {
+            "title": "Scope",
+            "text": "Design and imagery only. Keep page copy, article titles and links, navigation, forms and search metadata unchanged. This is separate from the broader website content proposal."
+          },
+          {
+            "title": "Recommended direction",
+            "text": "Lead with an approved work screenshot and compare it with a genuine team photo if one is available. If the work shown is a fictional demo, label it as a demo. Do not pass off stock models as staff or demos as paid client work."
+          },
+          {
+            "title": "Review checks",
+            "text": "On desktop and mobile: no visible step numbers; process order preserved; official watermark is subtle; hero text and calls to action remain readable; article crops match their topics; links still work; no horizontal overflow. Review keyboard focus, alt text and decorative image treatment."
+          }
+        ]
+      },
+      {
         "id": "template-to-page",
         "title": "From the redesign brief to a saved page",
         "body": "The redesign had to preserve six main page addresses, seven Insights articles, search metadata and the working form while making layouts editable in Elementor.",

@@ -29,9 +29,10 @@
   function projectPage(project) {
     const contents = project.chapters.map(c =>
       `<li>${link(c.title, '#/doc/' + c.id)}</li>`).join('');
+    const designBriefId = "website-design-improvement-brief";
     const body = project.chapters.map(c =>
       `<section><h2 id="chapter-${esc(c.id)}" tabindex="-1">${esc(c.title)}</h2>
-      <p>${esc(c.body)}</p>${c.id === proposalId ? "<p>" + link("Read the full proposal", "#/doc/" + proposalId) + "</p>" : paragraphs(c.parts)}</section>`).join('');
+      <p>${esc(c.body)}</p>${c.id === proposalId ? "<p>" + link("Read the full proposal", "#/doc/" + proposalId) + "</p>" : (c.id === designBriefId ? "<p>" + link("Open the Idea Defense Brief (PDF)", "website-proposal/Vionario-Website-Design-Improvement-Brief.pdf") + "</p>" : "") + paragraphs(c.parts)}</section>`).join('');
     const related = project.links.map(l => `<li>${link(l.title, l.route)}</li>`).join('');
     return `<p>${link('← Project Documentation', '#/projects')}</p>
       <h1 tabindex="-1">${esc(project.pageTitle || project.title)}</h1><p class="project-status">${esc(project.status)}</p><p>${esc(project.body)}</p>
