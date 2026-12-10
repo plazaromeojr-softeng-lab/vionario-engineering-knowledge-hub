@@ -181,3 +181,72 @@ html[data-theme=light] :is(.detail a,#projects a,#primary a):hover{color:#673016
 #projects .proposal-reader h1 { margin: .55rem 0 1.25rem; line-height: 1.12; }
 #projects .proposal-reader section + section { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.25rem; }
 #projects .proposal-reader p { font-size: 1rem; max-width: 72ch; }
+
+/* Cleaning operations proposal: compare each pair without a wide table. */
+.cleaning-proposal .cleaning-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem 1rem; margin:1rem 0; padding:1rem; border:1px solid var(--line); border-radius:12px; }
+.cleaning-proposal .cleaning-row h3 { grid-column:1/-1; margin:0; }
+.cleaning-proposal .cleaning-row p { margin:.35rem 0 0; }
+.cleaning-proposal .cleaning-flow { margin:1rem 0; max-width:760px; }
+.cleaning-proposal .cleaning-flow img { display:block; width:100%; height:auto; border-radius:10px; }
+.cleaning-proposal .cleaning-flow figcaption { margin-top:.6rem; }
+@media(max-width:650px) { .cleaning-proposal .cleaning-row { grid-template-columns:1fr; } }
+
+/* Proposal uses the Hub's live glass tokens and its Daylight / After Hours themes. */
+#projects .cleaning-proposal { width:min(100%,1040px); padding:clamp(.95rem,3.2vw,2.5rem); }
+.cleaning-proposal .cleaning-hero,
+.cleaning-proposal .cleaning-step-panel {
+  background:var(--panel);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 13%,transparent),transparent 58%),color-mix(in srgb,var(--panel) 85%,transparent);
+  border:1px solid var(--line); border-radius:clamp(14px,2.2vw,24px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  padding:clamp(1rem,4vw,2.75rem);
+}
+#projects .cleaning-hero h1 { font-size:clamp(2rem,5.5vw,4rem); letter-spacing:-.045em; margin:.5rem 0 .8rem; }
+#projects .cleaning-eyebrow { color:var(--accent); letter-spacing:.1em; text-transform:uppercase; font-size:.75rem; font-weight:750; margin:0; }
+#projects .cleaning-badge { display:inline-block; margin:.9rem 0 0; padding:.36rem .68rem; border:1px solid var(--line); border-radius:999px; font-size:.84rem; font-weight:650; }
+.cleaning-step-controls { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.5rem; margin:1rem 0; }
+.cleaning-step-controls button {
+  min-width:0; min-height:48px; display:flex; gap:.5rem; flex-wrap:wrap; align-items:center;
+  padding:.55rem .65rem; text-align:left; color:var(--text); font:inherit; font-size:.92rem; font-weight:650; cursor:pointer;
+  background:var(--panel); border:1px solid var(--line); border-radius:13px;
+}
+.cleaning-step-controls button span { color:var(--accent); }
+.cleaning-step-controls button[aria-pressed="true"] {
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 17%,var(--panel));
+  box-shadow:inset 0 -2px 0 var(--accent);
+}
+.cleaning-proposal :is(button,summary,a):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.cleaning-step-panel h3 { margin:.45rem 0; }
+.cleaning-step-panel p { margin:.55rem 0; }
+.cleaning-branch { margin-top:1rem; padding:.75rem .9rem; border:1px solid var(--line); border-radius:12px; }
+.cleaning-branch summary { cursor:pointer; font-weight:700; padding:.15rem 0; }
+.cleaning-branch p { margin:.65rem 0 0; }
+.cleaning-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media(prefers-reduced-motion:no-preference) {
+  .cleaning-step-controls button { transition:transform .2s ease,background .2s ease,border-color .2s ease; }
+  .cleaning-step-controls button:hover { transform:translateY(-2px); }
+  .cleaning-step-copy { animation:cleaning-reveal .25s ease both; }
+  @keyframes cleaning-reveal { from { opacity:.5; transform:translateY(5px); } to { opacity:1; transform:none; } }
+}
+@media(max-width:700px) { .cleaning-step-controls { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.cleaning-engineering-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin:1rem 0; }
+.cleaning-engineering-card { min-width:0; border:1px solid var(--line); border-radius:16px; padding:clamp(.85rem,2.5vw,1.35rem); background:var(--soft); box-shadow:inset 0 1px 0 rgba(255,255,255,.09); }
+.cleaning-engineering-card h3 { margin:.25rem 0 .4rem; }
+.cleaning-engineering-card p { margin:.35rem 0; }
+.cleaning-engineering-card:first-child, .cleaning-engineering-card:nth-child(2), .cleaning-engineering-card:last-child { grid-column:1/-1; }
+.cleaning-engineering-card ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem 1.75rem; margin:.85rem 0 0; padding-left:1.3rem; }
+.cleaning-engineering-card li { padding-left:.15rem; }
+.cleaning-engineering-note { border-left:2px solid var(--accent); padding:.5rem 0 .5rem .85rem; }
+@media(max-width:650px) { .cleaning-engineering-grid,.cleaning-engineering-card ul { grid-template-columns:1fr; } }
+
+/* The diagram gets the full width of the proposal; open it separately to zoom. */
+.cleaning-proposal .cleaning-flow { max-width:none; }
+.cleaning-flow-action a { display:inline-flex; align-items:center; min-height:44px; padding:.36rem .82rem; border:1px solid var(--line); border-radius:12px; background:var(--soft); text-underline-offset:.22em; }
+.cleaning-proposal .cleaning-flow img { border:1px solid var(--line); }
+.cleaning-step-controls button { justify-content:center; text-align:center; }
+.cleaning-engineering-card .cleaning-tool-list { list-style:none; padding:0; gap:.75rem; }
+.cleaning-tool-list li { padding:.8rem; border:1px solid var(--line); border-radius:12px; }
+.cleaning-tool-list .cleaning-tool-sources { font-size:.88rem; overflow-wrap:anywhere; }

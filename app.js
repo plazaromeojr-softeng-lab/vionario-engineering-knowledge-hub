@@ -26,7 +26,95 @@
       "<article class=\"paper detail proposal-reader\"><p class=\"project-status\">" + esc(c.body) + "</p>" +
       "<h1 tabindex=\"-1\">" + esc(c.title) + "</h1>" + sections + "</article>";
   }
+  function cleaningStep(workflow, index) {
+    const step = workflow[index];
+    return `<div class="cleaning-step-copy">
+      <p class="cleaning-eyebrow">${esc(step.label)}</p>
+      <h3>${esc(step.title)}</h3>
+      <p>${esc(step.office)}</p>
+      <p class="cleaning-outcome"><strong>Why it helps:</strong> ${esc(step.outcome)}</p>
+    </div>
+    <details class="cleaning-branch">
+      <summary>${esc(step.branch)}</summary><p>${esc(step.answer)}</p>
+    </details>`;
+  }
+  function cleaningWalkthrough(project) {
+    const workflow = project.walkthrough;
+    return `<section class="cleaning-walkthrough" aria-labelledby="cleaning-walkthrough-title">
+      <p class="cleaning-eyebrow">Try the workflow</p>
+      <h2 id="cleaning-walkthrough-title">Follow the customer’s booking</h2>
+      <p>This example uses a fictional customer. Pick a step below, then open its “What if?” to see what the office does when plans change.</p>
+      <div class="cleaning-step-controls" role="group" aria-label="Booking steps">
+        ${workflow.map((step,index)=>`<button type="button" data-cleaning-step="${index}" aria-pressed="${index === 0}" aria-controls="cleaning-step-panel">${esc(step.label)}</button>`).join('')}
+      </div>
+      <div class="cleaning-sr-only" role="status" data-cleaning-status></div>
+      <div id="cleaning-step-panel" class="cleaning-step-panel">${cleaningStep(workflow,0)}</div>
+    </section>`;
+  }
+  function handleCleaningStep(event) {
+    const button = event.target.closest('[data-cleaning-step]');
+    if (!button || !outlet.contains(button)) return;
+    const area = button.closest('.cleaning-walkthrough');
+    const project = docs.get('cleaning-operations-proposal');
+    const index = Number(button.dataset.cleaningStep);
+    if (!project?.walkthrough?.[index] || button.getAttribute('aria-pressed') === 'true') return;
+    area.querySelectorAll('[data-cleaning-step]').forEach(candidate => {
+      candidate.setAttribute('aria-pressed', String(candidate === button));
+    });
+    area.querySelector('#cleaning-step-panel').innerHTML = cleaningStep(project.walkthrough, index);
+    area.querySelector('[data-cleaning-status]').textContent = `${project.walkthrough[index].title}`;
+  }
+  outlet.addEventListener('click', handleCleaningStep);
+
+  function cleaningEngineering(project, plan) {
+    const cards = plan.parts.map(part => `<div class="cleaning-engineering-card">
+      <h3>${esc(part.title)}</h3><p>${esc(part.text)}</p>
+      ${part.title === 'Tools' ? '<ul class="cleaning-tool-list">' + project.engineeringTools.map(tool =>
+        `<li><strong>${esc(tool.label)}</strong><p>${esc(tool.description)}</p>
+        ${tool.links ? '<p class="cleaning-tool-sources">' + tool.links.map(source => link(source.title, source.route)).join(' · ') + '</p>' : ''}</li>`).join('') + '</ul>' : ''}
+      ${part.title === 'Timeline' ? '<ul>' + project.engineeringTimeline.map(phase =>
+        `<li><strong>${esc(phase.label)} · ${esc(phase.time)}</strong><br>${esc(phase.description)}</li>`).join('') + '</ul>' : ''}
+    </div>`).join('');
+    return `<section class="cleaning-engineering" aria-labelledby="chapter-${esc(plan.id)}">
+      <p class="cleaning-eyebrow">Only after team approval</p>
+      <h2 id="chapter-${esc(plan.id)}" tabindex="-1">${esc(plan.title)}</h2>
+      <p>${esc(plan.body)}</p>
+      <div class="cleaning-engineering-grid">${cards}</div>
+      <p class="cleaning-engineering-note"><strong>Out of scope for the first demo:</strong> a FieldRoutes replacement, automatic texts or emails, payments, live customer data, and any production deployment.</p>
+    </section>`;
+  }
+  function cleaningProposalPage(project) {
+    const [research, example, decision, engineering] = project.chapters;
+    const section = c => `<section><h2 id="chapter-${esc(c.id)}" tabindex="-1">${esc(c.title)}</h2><p>${esc(c.body)}</p>${paragraphs(c.parts)}</section>`;
+    const rows = project.comparison.map(row => `<div class="cleaning-row">
+      <h3>${esc(row.title)}</h3>
+      <div><strong>What happens now</strong><p>${esc(row.today)}</p></div>
+      <div><strong>What I propose</strong><p>${esc(row.proposed)}</p></div></div>`).join('');
+    return `<p>${link('← Project Documentation', '#/projects')}</p>
+      <article class="paper detail proposal-reader cleaning-proposal">
+      <div class="cleaning-hero">
+        <p class="cleaning-eyebrow">Proposal for planning</p>
+        <h1 tabindex="-1">${esc(project.pageTitle)}</h1>
+        <p>${esc(project.body)}</p>
+        <p class="cleaning-badge">${esc(project.status)}</p>
+      </div>
+      ${section(research)}
+      <section><h2>Proposal for each pain point</h2>${rows}</section>
+      ${cleaningWalkthrough(project)}
+      <section class="cleaning-flow-section"><h2>Follow the flowchart</h2>
+      <p>The middle shows the usual path. The side branches show what to do if someone doesn’t reply, a cleaner calls out, or the customer says no.</p>
+      <p class="cleaning-flow-action">${link('Open full-size flowchart', project.flowchart)}</p>
+      <figure class="cleaning-flow">
+        <a href="${esc(project.flowchart)}" aria-label="Open the full-size cleaning workflow diagram"><img width="1400" height="2140" src="${esc(project.flowchart)}" alt="From enquiry to repeat clean. The story immediately below describes the same path and decisions in text."></a>
+        <figcaption>Read from the first enquiry down to the next clean.</figcaption>
+      </figure></section>
+      ${section(example)}
+      ${section(decision)}
+      ${cleaningEngineering(project, engineering)}
+      </article>`;
+  }
   function projectPage(project) {
+    if (project.id === 'cleaning-operations-proposal') return cleaningProposalPage(project);
     const contents = project.chapters.map(c =>
       `<li>${link(c.title, '#/doc/' + c.id)}</li>`).join('');
     const designBriefId = "website-design-improvement-brief";

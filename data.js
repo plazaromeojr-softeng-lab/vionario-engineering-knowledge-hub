@@ -1,5 +1,211 @@
 window.projects = [
   {
+    "id": "cleaning-operations-proposal",
+    "title": "Cleaning Operations Proposal",
+    "pageTitle": "From first enquiry to repeat clean",
+    "status": "Planning only · No build approved",
+    "body": "Hi team. Here are my research findings and my proposal. A cleaning team should be able to answer three questions in one place: Who needs a reply? Who’s doing the clean? Who wants another visit?",
+    "parts": [],
+    "comparison": [
+      {
+        "title": "A customer asks, but nobody gets back to them",
+        "today": "A missed call sits in one phone, or a quote is sent and the office forgets to check back.",
+        "proposed": "Give every request an owner and a date for the next action. Keep “Call the customer back” separate from “Ask whether the customer wants to accept the quote.”"
+      },
+      {
+        "title": "A cleaner calls out, and the backup is missing details",
+        "today": "The office scrambles for cover. The replacement doesn’t know how to get in or what the customer booked.",
+        "proposed": "Keep the job details and checklist on the booking so a replacement gets the same information. If nobody can cover, flag it so the office can contact the customer."
+      },
+      {
+        "title": "A happy customer never gets asked about another clean",
+        "today": "The first clean goes well, but nobody offers the next visit. Or the proposed date sends a crew across town for one job.",
+        "proposed": "Ask whether they want repeat service. If it works for the customer, suggest a day the crew is already nearby. Book only after they say yes."
+      }
+    ],
+    "flowchart": "website-proposal/cleaning-operations-flow.svg",
+    "chapters": [
+      {
+        "id": "cleaning-research-findings",
+        "title": "What I found",
+        "body": "I compared our small-business pre-research with two reports on Australian cleaning businesses. These three problems stood out as worth testing with a small team that already gets enquiries. We don’t know yet how often they happen or whether businesses need new software to fix them.",
+        "parts": []
+      },
+      {
+        "id": "cleaning-example",
+        "title": "How it would work: a customer needs a clean",
+        "body": "Follow a fictional customer’s booking from the first call to their next clean.",
+        "parts": [
+          {
+            "title": "Log the enquiry",
+            "text": "A customer calls about a first clean. The office records their contact details, suburb and request, then gives one person responsibility for calling them back."
+          },
+          {
+            "title": "Start the conversation: call or text the customer",
+            "text": "The office asks what needs cleaning, when the customer wants it and whether they need anything extra. If the customer doesn’t answer, they record the attempt and set a date to try again."
+          },
+          {
+            "title": "Send the quote and follow up",
+            "text": "The office sends the customer the price and what it covers. If the customer hasn’t decided, they check back on the agreed date. If the customer says no, they close the request. If the customer says yes, the quote details carry into the booking without being typed again."
+          },
+          {
+            "title": "Confirm the time, assign the crew, and finish the job",
+            "text": "The office confirms the slot with the customer and shares the job details, access instructions and checklist with the crew. If a cleaner calls out, a backup gets the same instructions. If nobody is free, the office contacts the customer to rearrange. After the visit, the crew records completion and any issue. Resolve any issue before offering another clean."
+          },
+          {
+            "title": "Ask if the customer wants another clean",
+            "text": "After a successful first clean, offer any frequency the business supports: for example, weekly, every two weeks, monthly, or another agreed interval. If the customer wants monthly and the crew already works nearby on Thursdays, offer a Thursday. Add it to the schedule only after they confirm. If the customer declines, leave it as a one-off."
+          }
+        ]
+      },
+      {
+        "id": "cleaning-proposal-decision",
+        "title": "For the team’s approval",
+        "body": "Approval to test the idea with one prospective client, a small cleaning business, not approval to build an app.",
+        "parts": [
+          {
+            "title": "Look at two real cases",
+            "text": "With the client’s permission, walk through one enquiry that went cold and one completed first clean. Ask where it first got stuck, who was meant to act, and what time or work was lost. Keep customer details out of the report."
+          },
+          {
+            "title": "Try what they already have first",
+            "text": "See whether assigning an owner, setting a reminder or changing a step in their existing tools fixes the problem. If it does, recommend that change. If the same costly gap keeps happening and their tools can’t close it, bring back that one problem for a separate build decision."
+          },
+          {
+            "title": "Keep the scope small",
+            "text": "This proposal doesn’t promise new leads, better prices or more cleaners. We’re testing whether the team can miss fewer handoffs between the first enquiry, the clean and the next booking."
+          }
+        ]
+      },
+      {
+        "id": "cleaning-engineering-approach",
+        "title": "If approved: Engineering approach",
+        "body": "First, we check how the client handled two recent cases in their current tools. If their setup can fix the problem, we stop there. If it can’t, we bring one specific gap back to the team. Only with separate build approval do we make a small local demo with fictional data.",
+        "parts": [
+          {
+            "title": "Tools",
+            "text": "Use the client’s current tools first. If the team later approves a demo, start locally so we can test the idea without paying for hosting. Consider a free cloud preview only if the team needs a link to try the demo remotely."
+          },
+          {
+            "title": "Timeline",
+            "text": "Estimated hands-on work: 16–24 hours total, about 2–3 working weeks at 8 hours per week, plus time waiting for the client or approvals. We’ll confirm the estimate once we know which problem we’re solving."
+          },
+          {
+            "title": "Tests",
+            "text": "Check that every open enquiry has an owner and a next action. Test first contact separately from quote follow-up. An accepted quote should create one booking, even if the button is clicked twice. A declined quote must create none. If crew cover and repeat booking are approved later, test that an uncovered job is flagged and a repeat visit is never booked without a customer yes."
+          },
+          {
+            "title": "QA",
+            "text": "The developer runs the tests first. A separate reviewer, such as Codex using a different session, checks the saved demo against the agreed scope. Then the CTO walks through it on desktop and phone sizes. Record what passed, failed or wasn’t tested. Any issue that loses a booking, creates a duplicate or changes the schedule without confirmation stops sign-off."
+          },
+          {
+            "title": "Expenses",
+            "text": "Target: ₱0 in new cash expenses. Use tools we already have or stay within free plans. A cloud preview is optional, requires separate approval and uses fictional data only. No paid hosting, messaging, upgrades or add-ons. If a cost is unavoidable, pause and ask first. ₱1,000 is the ceiling, not a budget to use, and excludes existing AI subscriptions. Track staff time separately."
+          }
+        ]
+      }
+    ],
+    "links": [],
+    "walkthrough": [
+      {
+        "label": "Log enquiry",
+        "title": "A customer asks for a clean",
+        "office": "The office writes down what the customer needs, where they live and how to reach them. One person is assigned to call them back.",
+        "outcome": "Everyone knows who owns the next step.",
+        "branch": "What if the call was missed?",
+        "answer": "Log the missed call as a new enquiry. Give it an owner and a time to call back."
+      },
+      {
+        "label": "Call or text",
+        "title": "The office starts the conversation",
+        "office": "The assigned person calls or texts the customer to ask what they want cleaned and when.",
+        "outcome": "The team knows what to include in the quote.",
+        "branch": "What if the customer doesn’t answer?",
+        "answer": "Record the attempt and set a date to try again. This is still a lead follow-up, not a quote follow-up."
+      },
+      {
+        "label": "Send quote",
+        "title": "The customer gets a price",
+        "office": "The office sends the customer the price and what it covers, with a date to check back. When the customer accepts, their quote details carry into the booking.",
+        "outcome": "The office knows which quotes are still waiting for a decision.",
+        "branch": "What if the customer hasn’t decided?",
+        "answer": "Follow up on the agreed date. If the customer declines, close the quote. Don’t book anything without a yes."
+      },
+      {
+        "label": "Do the clean",
+        "title": "The crew gets the job details",
+        "office": "The office confirms the time with the customer. The crew gets the access notes and a checklist. After the visit, they mark the job done and report any issues.",
+        "outcome": "The office can see who’s going and whether the job was finished.",
+        "branch": "What if a cleaner calls out?",
+        "answer": "Give a backup the same instructions. If nobody can cover it, flag the job so the office can contact the customer and reschedule."
+      },
+      {
+        "label": "Book again",
+        "title": "The customer is offered another clean",
+        "office": "If the first clean went well, the office asks how often the customer would like a visit. If the customer wants monthly and a crew is already nearby on Thursdays, offer that slot.",
+        "outcome": "A repeat booking goes on the calendar only if the customer confirms.",
+        "branch": "What if the customer wants a different schedule or says no?",
+        "answer": "Offer any frequency the business supports: weekly, every two weeks, monthly, or another agreed interval. If the customer says no, leave it as a one-off."
+      }
+    ],
+    "engineeringTimeline": [
+      {
+        "label": "Review two cases",
+        "time": "2–3h",
+        "description": "Check where the work got stuck and what their tools already handle."
+      },
+      {
+        "label": "Map one fix",
+        "time": "3–5h",
+        "description": "Agree on the smallest useful change and write its pass criteria."
+      },
+      {
+        "label": "Build a local demo",
+        "time": "8–12h",
+        "description": "If approved, start with enquiry to booking if that’s the gap the evidence shows."
+      },
+      {
+        "label": "Test and show it",
+        "time": "3–4h",
+        "description": "Run checks, get an independent review and show the result to the team."
+      }
+    ],
+    "engineeringTools": [
+      {
+        "label": "Validate with the client’s existing tools",
+        "description": "Walk through a lost enquiry and a completed first clean using their existing form, inbox, calendar or job software. A spreadsheet can show who owns each next step. If a setting or a clearer handoff fixes the problem, we don’t build."
+      },
+      {
+        "label": "Local demo: Python, Django and SQLite",
+        "description": "Django runs the booking screens and rules. SQLite saves fictional enquiry and booking records on the same computer. Use Git and the team’s existing GitHub setup for change review, and a browser for desktop, phone-width and keyboard checks. This is the ₱0 default."
+      },
+      {
+        "label": "Free cloud preview: Render and Neon",
+        "description": "My pick if the team needs a link and we’re keeping Django. Render runs the demo; Neon keeps the sample records in PostgreSQL so they aren’t lost when Render restarts. Render’s free service sleeps when idle, so the first open may be slow. No customer data, paid upgrades or production use. Check the free limits and access before sharing.",
+        "links": [
+          {
+            "title": "Render free limits",
+            "route": "https://render.com/docs/free"
+          },
+          {
+            "title": "Neon free plan",
+            "route": "https://neon.com/pricing"
+          }
+        ]
+      },
+      {
+        "label": "Alternative: Supabase",
+        "description": "A hosted database and sign-in in one place. Worth considering if we choose a browser-first demo without Django running the backend. Its free project can pause after inactivity. Use fictional data and test who can see or edit records before sharing.",
+        "links": [
+          {
+            "title": "Supabase free plan",
+            "route": "https://supabase.com/pricing"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "engineering-change-log",
     "title": "Engineering Change Log",
     "status": "Dated release history",

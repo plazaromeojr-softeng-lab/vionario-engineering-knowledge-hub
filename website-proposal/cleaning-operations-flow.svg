@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="2140" viewBox="0 0 1400 2140" role="img" aria-labelledby="title desc"><title id="title">From enquiry to repeat clean</title><desc id="desc">A cleaning office follows enquiries, quotes, jobs and repeat cleanings. The main path runs down the centre; side branches show what to do for no reply, declined quotes, crew callouts and unresolved issues.</desc><defs><linearGradient id="ink" x2="1" y2="1"><stop stop-color="#1a2637"/><stop offset="1" stop-color="#101722"/></linearGradient><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9db2c7"/></marker></defs><rect width="1400" height="2140" rx="24" fill="url(#ink)"/>
+<text x="59" y="69" text-anchor="start" fill="#f7d1ae" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="700">CLEANING OPERATIONS  /  PROPOSED WORKFLOW</text>
+<text x="56" y="132" text-anchor="start" fill="#f8fafc" font-family="DejaVu Sans,sans-serif" font-size="51" font-weight="700">From enquiry to repeat clean</text>
+<text x="59" y="174" text-anchor="start" fill="#cbd6e0" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400">Follow the middle for the usual path. The side branches show what to do when plans change.</text>
+<rect x="32" y="205" width="1336" height="739" rx="22" fill="#192431" stroke="#34495f" stroke-width="2"/>
+<text x="58" y="253" text-anchor="start" fill="#f7d1ae" font-family="DejaVu Sans,sans-serif" font-size="29" font-weight="700">Win the job</text>
+<text x="58" y="284" text-anchor="start" fill="#bac8d5" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Enquiry, reply and quote</text>
+<rect x="32" y="966" width="1336" height="610" rx="22" fill="#192431" stroke="#34495f" stroke-width="2"/>
+<text x="58" y="1014" text-anchor="start" fill="#f7d1ae" font-family="DejaVu Sans,sans-serif" font-size="29" font-weight="700">Deliver the clean</text>
+<text x="58" y="1045" text-anchor="start" fill="#bac8d5" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Booking, crew and checklist</text>
+<rect x="32" y="1598" width="1336" height="463" rx="22" fill="#192431" stroke="#34495f" stroke-width="2"/>
+<text x="58" y="1646" text-anchor="start" fill="#f7d1ae" font-family="DejaVu Sans,sans-serif" font-size="29" font-weight="700">Book again</text>
+<text x="58" y="1677" text-anchor="start" fill="#bac8d5" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Customer choice and repeat visits</text>
+<path d="M700 363V378" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M700 466V481" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M700 572V589" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M700 677V709" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M700 797V826" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M700 917V996" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M700 1084V1118" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M700 1206V1227" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M700 1318V1337" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M700 1425V1444" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M700 1535V1653" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M700 1764V1788" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M700 1879V1908" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M938 528H1009" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1178 477V422H956" fill="none" stroke="#9db2c7" stroke-width="3" stroke-dasharray="9 7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M462 873H396" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M938 873H1009" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1178 827V815H878V860" fill="none" stroke="#9db2c7" stroke-width="3" stroke-dasharray="9 7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M938 1274H1009" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1015 1294H980V1384H956" fill="none" stroke="#9db2c7" stroke-width="3" stroke-dasharray="9 7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1345 1274H1356V1384H1349" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M462 1491H396" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M225 1446V1439H609L628 1476" fill="none" stroke="#9db2c7" stroke-width="3" stroke-dasharray="9 7" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M938 1835H1009" fill="none" stroke="#9db2c7" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="450" y="264" width="500" height="99" rx="17" fill="#25394d" stroke="#57728a" stroke-width="2"/>
+<text x="700" y="299" text-anchor="middle" fill="#f4f8fc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Log the enquiry</text>
+<text x="700" y="328" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Write down contact details, suburb and job request.</text>
+<text x="700" y="351" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Give one person responsibility for replying.</text>
+<rect x="450" y="381" width="500" height="85" rx="17" fill="#25394d" stroke="#57728a" stroke-width="2"/>
+<text x="700" y="416" text-anchor="middle" fill="#f4f8fc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Start the conversation</text>
+<text x="700" y="445" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Call or text. Ask what needs cleaning and when.</text>
+<path d="M700 484L938 528L700 572L462 528Z" fill="#204448" stroke="#6ca8a2" stroke-width="2"/>
+<text x="700" y="535" text-anchor="middle" fill="#e6f8f1" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="700">Did the customer reply?</text>
+<rect x="1015" y="477" width="330" height="102" rx="17" fill="#3b3029" stroke="#a67c54" stroke-width="2"/>
+<text x="1180" y="512" text-anchor="middle" fill="#fff0dc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Set a time to try again</text>
+<text x="1180" y="541" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Log the call or text.</text>
+<text x="1180" y="564" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Keep the enquiry open.</text>
+<rect x="450" y="592" width="500" height="85" rx="17" fill="#25394d" stroke="#57728a" stroke-width="2"/>
+<text x="700" y="627" text-anchor="middle" fill="#f4f8fc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Confirm what’s needed</text>
+<text x="700" y="656" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Record rooms, extras and timing before quoting.</text>
+<rect x="450" y="712" width="500" height="85" rx="17" fill="#25394d" stroke="#57728a" stroke-width="2"/>
+<text x="700" y="747" text-anchor="middle" fill="#f4f8fc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Send the quote</text>
+<text x="700" y="776" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Include price and scope. Set a follow-up date.</text>
+<path d="M700 829L938 873L700 917L462 873Z" fill="#204448" stroke="#6ca8a2" stroke-width="2"/>
+<text x="700" y="880" text-anchor="middle" fill="#e6f8f1" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="700">What did they decide?</text>
+<rect x="55" y="827" width="336" height="102" rx="17" fill="#3b3029" stroke="#a67c54" stroke-width="2"/>
+<text x="223" y="862" text-anchor="middle" fill="#fff0dc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Close the quote</text>
+<text x="223" y="891" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">If they decline, record why if known.</text>
+<text x="223" y="914" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Don’t create a booking.</text>
+<rect x="1015" y="827" width="330" height="102" rx="17" fill="#3b3029" stroke="#a67c54" stroke-width="2"/>
+<text x="1180" y="862" text-anchor="middle" fill="#fff0dc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Follow up on the quote</text>
+<text x="1180" y="891" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Check in on the agreed date.</text>
+<text x="1180" y="914" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Then record the reply.</text>
+<rect x="450" y="999" width="500" height="85" rx="17" fill="#25394d" stroke="#57728a" stroke-width="2"/>
+<text x="700" y="1034" text-anchor="middle" fill="#f4f8fc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Create and confirm the booking</text>
+<text x="700" y="1063" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Carry over the accepted quote. Agree on a time.</text>
+<rect x="450" y="1121" width="500" height="85" rx="17" fill="#25394d" stroke="#57728a" stroke-width="2"/>
+<text x="700" y="1156" text-anchor="middle" fill="#f4f8fc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Assign the crew</text>
+<text x="700" y="1185" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Share the scope, access notes and checklist.</text>
+<path d="M700 1230L938 1274L700 1318L462 1274Z" fill="#204448" stroke="#6ca8a2" stroke-width="2"/>
+<text x="700" y="1281" text-anchor="middle" fill="#e6f8f1" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="700">Is the crew available?</text>
+<rect x="1015" y="1228" width="330" height="90" rx="17" fill="#3b3029" stroke="#a67c54" stroke-width="2"/>
+<text x="1180" y="1263" text-anchor="middle" fill="#fff0dc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Try a backup cleaner</text>
+<text x="1180" y="1292" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Share the same job instructions.</text>
+<rect x="1015" y="1340" width="330" height="93" rx="17" fill="#3b3029" stroke="#a67c54" stroke-width="2"/>
+<text x="1180" y="1375" text-anchor="middle" fill="#fff0dc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Flag the uncovered job</text>
+<text x="1180" y="1404" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">No backup? Contact the customer</text>
+<text x="1180" y="1427" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">to rearrange the visit.</text>
+<rect x="450" y="1340" width="500" height="85" rx="17" fill="#25394d" stroke="#57728a" stroke-width="2"/>
+<text x="700" y="1375" text-anchor="middle" fill="#f4f8fc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Complete the clean</text>
+<text x="700" y="1404" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Record completion and any issues from the visit.</text>
+<path d="M700 1447L938 1491L700 1535L462 1491Z" fill="#204448" stroke="#6ca8a2" stroke-width="2"/>
+<text x="700" y="1498" text-anchor="middle" fill="#e6f8f1" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="700">Did the first clean go well?</text>
+<rect x="55" y="1446" width="336" height="95" rx="17" fill="#3b3029" stroke="#a67c54" stroke-width="2"/>
+<text x="223" y="1481" text-anchor="middle" fill="#fff0dc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Address the issue</text>
+<text x="223" y="1510" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Sort it out before offering</text>
+<text x="223" y="1533" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">another clean.</text>
+<rect x="450" y="1656" width="500" height="108" rx="17" fill="#25394d" stroke="#57728a" stroke-width="2"/>
+<text x="700" y="1691" text-anchor="middle" fill="#f4f8fc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Offer repeat service</text>
+<text x="700" y="1720" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Ask what frequency suits the customer.</text>
+<text x="700" y="1743" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Weekly, biweekly, monthly, or another option.</text>
+<path d="M700 1791L938 1835L700 1879L462 1835Z" fill="#204448" stroke="#6ca8a2" stroke-width="2"/>
+<text x="700" y="1842" text-anchor="middle" fill="#e6f8f1" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="700">Did the customer confirm?</text>
+<rect x="1015" y="1791" width="330" height="93" rx="17" fill="#3b3029" stroke="#a67c54" stroke-width="2"/>
+<text x="1180" y="1826" text-anchor="middle" fill="#fff0dc" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Leave it as a one-off</text>
+<text x="1180" y="1855" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Don’t create a repeat booking.</text>
+<rect x="450" y="1911" width="500" height="107" rx="17" fill="#203e38" stroke="#629d8d" stroke-width="2"/>
+<text x="700" y="1946" text-anchor="middle" fill="#e5fbf2" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="700">Book the recurring schedule</text>
+<text x="700" y="1975" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Offer a day the crew is already nearby if possible.</text>
+<text x="700" y="1998" text-anchor="middle" fill="#dce7ee" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="400">Add the visits only after the customer agrees.</text>
+<text x="971" y="515" text-anchor="middle" fill="#ffe1bd" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700">No</text>
+<text x="723" y="587" text-anchor="middle" fill="#ffe1bd" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700">Yes</text>
+<text x="425" y="851" text-anchor="middle" fill="#ffe1bd" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700">Declined</text>
+<text x="973" y="860" text-anchor="middle" fill="#ffe1bd" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700">Waiting</text>
+<text x="752" y="950" text-anchor="middle" fill="#ffe1bd" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700">Accepted</text>
+<text x="973" y="1261" text-anchor="middle" fill="#ffe1bd" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700">No</text>
+<text x="725" y="1334" text-anchor="middle" fill="#ffe1bd" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700">Yes</text>
+<text x="426" y="1479" text-anchor="middle" fill="#ffe1bd" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700">No</text>
+<text x="725" y="1568" text-anchor="middle" fill="#ffe1bd" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700">Yes</text>
+<text x="971" y="1822" text-anchor="middle" fill="#ffe1bd" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700">No</text>
+<text x="725" y="1898" text-anchor="middle" fill="#ffe1bd" font-family="DejaVu Sans,sans-serif" font-size="18" font-weight="700">Yes</text>
+<text x="59" y="2105" text-anchor="start" fill="#eee0d0" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="700">Planning decision: test this workflow with a prospective client before approving a build.</text>
+</svg>
