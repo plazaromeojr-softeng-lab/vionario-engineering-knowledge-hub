@@ -2362,3 +2362,15 @@ window.projects = [
     ]
   }
 ];
+
+window.projects.push({
+  id: 'job-pool-proposal',
+  title: 'Job Pool',
+  status: 'Proposal for planning · For the team’s approval',
+  body: 'Job Pool is a proposed private website for rule-based job matching and automatic applications through authorized connections. Approval moves the team into frontend design with fictional examples only.',
+  parts: [],
+  chapters: [],
+  links: [
+    {title: 'Read the full Job Pool proposal and decision diagrams', route: 'website-proposal/job-pool.html'}
+  ]
+});
