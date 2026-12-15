@@ -40,7 +40,7 @@ ul{padding-left:1.3rem}li+li{margin-top:.5rem}
 .sim-resume button{margin-top:.75rem}.sim-resume p{margin-bottom:0}
 .sim-rows,.sim-notices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 20px}
 .sim-pill{display:inline-block;border:1px solid var(--line);border-radius:100px;padding:.18rem .58rem;font-size:.77rem;color:var(--accent)}
-.sim-pill.applied{color:var(--mint)}.sim-job h4{margin:.5rem 0 .25rem}.sim-job p,.sim-alert p{font-size:.9rem;margin:.25rem 0}.sim-job details p{padding:0 12px}
+.sim-pill.applied{color:var(--mint)}.sim-slot>h4{margin:1rem 0 .55rem}.sim-slot+.sim-slot{margin-top:1.75rem}.sim-job h5{font-size:1rem;margin:.5rem 0 .25rem}.sim-job p,.sim-alert p{font-size:.9rem;margin:.25rem 0}.sim-job details p{padding:0 12px}
 @media(max-width:650px){.sim-fields,.sim-rows,.sim-notices{grid-template-columns:1fr}}
 </style>
 </head>
@@ -57,46 +57,53 @@ ul{padding-left:1.3rem}li+li{margin-top:.5rem}
     <nav aria-label="In this proposal"><a href="#example">Example</a><a href="#schedule">When JP runs</a><a href="#flow">Decision diagrams</a><a href="#scope">Scope</a><a href="#requirements">Requirements</a><a href="#faq">FAQs</a><a href="#jp-sim">Try JP</a><a href="#decision">Approval</a></nav>
   </div>
 
-  <section class="block" id="roles">
-  <p class="eyebrow">The whole idea in four moves</p><h2>What do we do, and what does JP do?</h2>
-  <div class="grid">
-    <article class="glass"><h3>The admin connects sources</h3><p>Engineering adds approved job feeds once. A source can be read-only. We separately record which employer or hiring system lets JP send applications.</p></article>
-    <article class="glass"><h3>Each teammate sets their own rules</h3><p>Add a verified résumé and answers, choose job type, location, pay, shift, schedule and daily limit, then opt in. No one has to supply a fresh list of jobs every morning.</p></article>
-    <article class="glass"><h3>JP checks and sends</h3><p>At the scheduled time, JP checks the connected sources, not the whole internet. If a job matches and the destination allows it, JP sends without a click for that job. One daily check is not a promise of one daily application.</p></article>
-    <article class="glass"><h3>The teammate sees the outcome</h3><p>Every decision appears on the dashboard. JP alerts the teammate after confirmed receipt or when there’s something to review. Routine skips stay on the dashboard. An unclear receipt means Unconfirmed, with no automatic resend.</p></article>
-  </div>
-</section>
+  <section class="block" id="roles" aria-labelledby="jp-changes">
+    <p class="eyebrow">What changed after team feedback</p>
+    <h2 id="jp-changes">What’s new in this proposal?</h2>
+    <div class="grid">
+      <article class="glass"><h3>JP looks for jobs on its own</h3><p>We keep our trusted job feeds. JP also checks public job listings it’s allowed to search, so the team doesn’t have to add each job by hand.</p></article>
+      <article class="glass"><h3>Two checks a day, at times you choose</h3><p>Set your times in your profile. The suggested schedule is <strong>9 AM and 3 PM Manila</strong>. JP can try one application per check. If nothing fits, it sends nothing.</p></article>
+      <article class="glass"><h3>No AI subscription for the first version</h3><p>JP follows the rules you set, like role, location, pay and shift. We can consider adding AI later if it solves a real problem.</p></article>
+      <article class="glass"><h3>JP still applies for you</h3><p>If the job fits, the employer allows JP to send, and your answers are ready, JP applies automatically. If a key detail is missing, it asks you to review instead of guessing.</p></article>
+    </div>
+    <p class="tip"><strong>Want to see what that feels like?</strong> <a href="#jp-sim">Try a morning and afternoon run</a> using Romeo’s fictional profile. Nothing is submitted.</p>
+  </section>
 <section class="block" id="example">
     <p class="eyebrow">A typical day</p><h2>What would JP do for Romeo?</h2>
-    <p>Romeo signs in, checks the facts on his résumé, and turns on Auto-Apply. He chooses eligible locations, an acceptable shift, a minimum guaranteed base, and a maximum of one application per day. He picks 9:00 a.m. Manila time for his daily check, then closes the website. Here’s what happens next.</p>
+    <p>Romeo verifies his résumé, sets his rules and turns on Auto-Apply. He keeps the sample schedule at 9:00 a.m. and 3:00 p.m. Manila time, then closes the website.</p>
     <div class="grid">
-      <article class="glass"><h3>Sales Representative · applied</h3><p>The job is open, every rule matches, and the employer’s hiring system accepts submissions from JP. JP sends the verified application without another click. Once there’s a receipt, Romeo gets: “Hey Romeo! JP applied for a job for you.” <strong>View details</strong> shows what was sent and the receipt.</p></article>
-      <article class="glass"><h3>Customer Care Rep · held or skipped</h3><p>If the job requires a shift Romeo ruled out, JP skips it and shows why. If the shift fits but guaranteed pay isn’t stated, JP holds the job for review. It doesn’t guess or treat potential commission as base pay.</p></article>
+      <article class="glass"><h3>Morning · Sales Representative applied</h3><p>JP finds an open job that fits Romeo’s rules and has an authorized hiring connection. It sends once. When a receipt comes back, Romeo gets: “Hey Romeo! JP applied for a job for you.” <strong>View details</strong> shows the receipt.</p></article>
+      <article class="glass"><h3>Afternoon · Customer Care Rep held</h3><p>The public ad says “Remote” but doesn’t confirm applicants in the Philippines are eligible. JP flags it for review. It recognizes the morning job when it appears again and doesn’t resend. This run ends with zero attempts.</p></article>
     </div>
-    <p class="tip"><strong>All examples are fictional.</strong> The pilot will prove automatic sending against a test employer, not a real vacancy.</p>
+    <p class="tip"><strong>All examples are fictional.</strong> This page runs an offline simulation. Proving a real hiring-system connection requires a separate employer-authorized sandbox.</p>
   </section>
 
   <section class="block" id="schedule">
     <p class="eyebrow">What starts the process</p><h2>When does JP look for jobs and apply?</h2>
     <div class="grid">
-      <article class="glass"><h3>Romeo sets it up once</h3><p>Choose roles, locations or work eligibility, minimum guaranteed pay, shift, time zone, daily check time, and maximum applications per day. Review the facts and answers JP may use, then turn on Auto-Apply. Proposed pilot default: one check daily at 9:00 a.m. Manila time, with one automatic submission per day.</p></article>
-      <article class="glass"><h3>The server wakes up at the chosen time</h3><p>JP reads the approved job feeds configured for the pilot and rechecks supported links people added. It does not crawl the whole internet or monitor every job board. A listing posted after the daily check can wait until the next one.</p></article>
-      <article class="glass"><h3>A match can trigger an immediate send</h3><p>During that check, JP compares each open job’s stated requirements with Romeo’s verified profile and preferences. If it passes, the destination permits automatic submission, and all required answers are known, JP queues and sends it without a per-job click. It checks consent, eligibility and the daily cap again just before sending.</p></article>
+      <article class="glass"><h3>Choose two times in your profile</h3><p>Set role, work eligibility, minimum guaranteed pay, shift and time zone. Review the facts JP may use and turn on Auto-Apply. Suggested times: 9:00 a.m. and 3:00 p.m. Manila time. Up to one attempt per run, two per day. Unused attempts don’t carry over.</p></article>
+      <article class="glass"><h3>The server looks for new listings</h3><p>JP searches using role and location keywords, checks curated feeds and supported links, verifies jobs at their source and combines duplicates. Coverage depends on the sources and their permissions. JP doesn’t scan the entire internet or send résumé data to search tools.</p></article>
+      <article class="glass"><h3>A match can trigger an automatic send</h3><p>Code compares the listing with your verified profile. Before sending, it rechecks consent, job status, required answers, employer permission and attempt limits. A match without an approved submission route stays manual.</p></article>
       <article class="glass"><h3>Known mismatch, unknown, or unconfirmed?</h3><p>Skip a known mismatch. Hold unknown requirements or answers for review. If JP sends but gets no receipt, it records Unconfirmed rather than trying again blindly. The employer still decides who actually qualifies for the role.</p></article>
     </div>
-    <p class="tip"><strong>Example:</strong> A Sales Representative role found at 9:00 a.m. can be sent during that run if all checks pass. One found on the feed after that morning’s check is considered on the next run. Faster checks or new-posting alerts can be added later for approved sources that support them.</p>
+    <p class="tip"><strong>An attempt is not a receipt.</strong> A timeout still uses that run’s attempt. JP marks it <strong>Unconfirmed</strong> and won’t resend blindly in the afternoon or on another day.</p>
   </section>
 
   <section class="block" id="flow">
     <p class="eyebrow">End-to-end decisions</p><h2>How JP decides to send, hold or skip</h2>
-    <p>Open a diagram below and follow the Yes and No arrows. Text summaries are included for smaller screens and screen readers.</p>
+    <p>Open the steps below to see each Yes or No outcome. Text explanations are included for smaller screens and screen readers.</p>
     <details class="flow"><summary>Screen · Does this job match?</summary><div class="answer">
-      <p>Auto-Apply off? Stop. Closed job or known mismatch? Skip and show why. Unknown eligibility, guaranteed pay, or availability? Hold for review. Existing or unresolved application? Show that record instead of sending again. A verified match moves to send checks.</p>
+      <p>Auto-Apply off? Stop. Closed job or known mismatch? Skip and show why. Unknown eligibility, guaranteed pay, or availability? Hold for review. Existing or unresolved application? Show that record instead of sending again. Jobs found through broader public searches go through these same checks. A verified match moves to send checks.</p>
       <figure><a href="job-pool-assets/Job-Pool-01-Screen.png"><img src="job-pool-assets/Job-Pool-01-Screen.png" alt="Yes/no flowchart for job screening. The text above describes each outcome."></a><figcaption>Tap or click the diagram to open it full size.</figcaption></figure>
     </div></details>
     <details class="flow"><summary>Send · Are we allowed to apply?</summary><div class="answer">
-      <p>No authorized hiring connection? Manual only. Missing a verified answer or required declaration? Ask the candidate. Before sending, recheck consent, job status and the daily cap. Wait if the cap is reached. If a unique attempt can be reserved, JP sends through the authorized connection with no per-job click.</p>
-      <figure><a href="job-pool-assets/Job-Pool-02-Send.png"><img src="job-pool-assets/Job-Pool-02-Send.png" alt="Yes/no flowchart for automatic submission and its stop conditions."></a><figcaption>Tap or click the diagram to open it full size.</figcaption></figure>
+      <p>No authorized connection? Manual only. Missing a required answer? Hold for review. Before sending, recheck consent and availability, and reserve one attempt for this run and one record for this person and opening.</p>
+      <div class="grid" aria-label="Automatic send decisions">
+        <article class="glass"><h4>Does the employer allow JP to send?</h4><p><strong>No:</strong> Manual only. <strong>Yes:</strong> Check consent and verified answers.</p></article>
+        <article class="glass"><h4>Consent on and required facts known?</h4><p><strong>No:</strong> Pause or hold for review. <strong>Yes:</strong> Check the attempt limits.</p></article>
+        <article class="glass"><h4>Already tried this job or used the slot?</h4><p><strong>Yes:</strong> Don’t send. Show the existing record or leave the new job for another run. <strong>No:</strong> Reserve the slot and send once.</p></article>
+        <article class="glass"><h4>Is there a receipt?</h4><p><strong>Yes:</strong> Mark Applied and notify. <strong>No:</strong> Record a clear rejection as Failed or an unclear result as Unconfirmed.</p></article>
+      </div>
     </div></details>
     <details class="flow"><summary>Confirm · Did the employer receive it?</summary><div class="answer">
       <p>Confirmed receipt means Applied and one private JP alert. A clear rejection means Failed, with the reason recorded. A timeout or unclear result means Unconfirmed: verify before trying again. No duplicate alerts or blind resends.</p>
@@ -107,8 +114,8 @@ ul{padding-left:1.3rem}li+li{margin-top:.5rem}
   <section class="block" id="scope">
     <p class="eyebrow">What we’re proposing</p><h2>What’s in the first version?</h2>
     <div class="grid">
-      <article class="glass"><h3>Candidate setup and consent</h3><p>Private sign-in, a verified résumé and reusable answers, matching preferences, a daily limit, and a visible on/off switch. Each teammate sees their own records only.</p></article>
-      <article class="glass"><h3>Job screening</h3><p>One approved read-only feed and links added by teammates. Track freshness, duplicate postings, confirmed matches, and clear reasons for holding or skipping.</p></article>
+      <article class="glass"><h3>Candidate setup and consent</h3><p>Private sign-in, a verified résumé and reusable answers, matching preferences, two configurable check times, and a visible on/off switch. Each teammate sees their own records only.</p></article>
+      <article class="glass"><h3>Discovery and screening</h3><p>Check curated feeds and use broader public discovery where permitted. Verify that postings are current and explain what was skipped or held. A paid search service, if needed later, is a separate decision.</p></article>
       <article class="glass"><h3>Automatic sending</h3><p>Use the candidate’s approved facts to submit without a per-job click. Demonstrate it in a test employer’s system first. Live sending stays off until an employer or recruiting partner authorizes it.</p></article>
       <article class="glass"><h3>Dashboard and receipts</h3><p>Show matched, queued, skipped, needs review, manual only, applied, failed and unconfirmed. Notify in the app once per confirmed application, and when the teammate needs to act. Routine skips stay on the dashboard. Link each confirmation to the private receipt.</p></article>
     </div>
@@ -120,26 +127,26 @@ ul{padding-left:1.3rem}li+li{margin-top:.5rem}
     <div class="grid">
       <article class="glass"><h3>Keep candidate information private</h3><p>Require sign-in and verify that neither the interface nor the API exposes another teammate’s data. Keep résumés and API keys out of Git and the Hub. Give users a way to pause, revoke consent, and delete their profile. Explain that stopping JP can’t recall an application already sent.</p></article>
       <article class="glass"><h3>Use a small, separate hosting setup</h3><p>A private GitHub repository holds the source. The proposed pilot uses Cloudflare Workers for the app, D1 for records and Queues for background sends. No production WordPress or Hostinger changes. The local Job Pool folder stays separate from the Hub repository.</p></article>
-      <article class="glass"><h3>Test the mistakes that matter</h3><p>Prove that a good match sends once, a mismatch sends nothing, missing facts go to review, and pause or a daily limit prevents a send. Confirm an ambiguous response won’t trigger a second application, duplicate receipts give one alert, and teammates cannot see each other’s records.</p></article>
-      <article class="glass"><h3>Separate a working demo from a live release</h3><p>The demo passes when a fictional Sales Representative application is sent, confirmed and visible in Romeo’s JP alert. A live pilot additionally requires a verified employer or partner connection, approved handling of candidate data, and a live test authorized separately.</p></article>
+      <article class="glass"><h3>Test the mistakes that matter</h3><p>Test both runs, zero matches, consent turned off, unknown eligibility, and duplicate listings. If an employer saves the application but the receipt is lost: one attempt used, Unconfirmed, no blind resend. Also test that teammates’ records stay private.</p></article>
+      <article class="glass"><h3>Prove the mock and connection separately</h3><p>First prove the flow with fictional jobs and test receipts for ₱0 additional cash. Then name an employer-side owner who can provide an authorized hiring-system sandbox. An offline mock cannot prove that a real employer can receive submissions.</p></article>
     </div>
   </section>
 
   <section class="block" id="faq">
     <p class="eyebrow">Common questions</p><h2>What the team may want to know</h2>
     <details class="faq"><summary>Will JP really click or send Apply for me?</summary><div class="answer"><p>Yes, JP sends the application automatically through an authorized connection. The teammate gives permission through their settings once, not by clicking on every matching job. The sandbox will prove this before any real application is sent.</p></div></details>
-    <details class="faq"><summary>Is an AI model making the decisions?</summary><div class="answer"><p>No AI model is required in V1. JP is the assistant’s name. Code checks the candidate’s settings and uses verified facts and approved answers. Codex may help build the software; it isn’t required to run each application. Suggestions from AI can be considered later, with human review.</p></div></details>
+    <details class="faq"><summary>Does V1 need Claude, ChatGPT or an AI subscription?</summary><div class="answer"><p>No. Code searches permitted sources, compares clear rules and uses verified answers. Later, AI could suggest matches or draft text for review. That would be a separate feature and cost decision.</p></div></details>
     <details class="faq"><summary>Can we apply to every site we find?</summary><div class="answer"><p>No. Reading a public job ad isn’t permission to send an application through that platform. For example, the <a href="https://docs.greenhouse.io/job-board.html">Greenhouse job board API</a> permits public reads, while application submission requires an API key from the employer’s side. No real partner has been confirmed yet.</p></div></details>
     <details class="faq"><summary>Will JP keep running when I close the browser?</summary><div class="answer"><p>Yes, in the proposed hosted setup. You sign in from a phone or computer, set your rules, and the server does scheduled checks and sends. You don’t need to leave a tab open or keep your laptop awake.</p></div></details>
-    <details class="faq"><summary>Is JP watching the whole internet all day?</summary><div class="answer"><p>No. The pilot checks the sources we configure at the scheduled time. It can automatically apply during that run, but its coverage is limited to those sources and its sends are limited to authorized destinations. More frequent checks are a later decision.</p></div></details>
+    <details class="faq"><summary>Does someone need to feed JP each job?</summary><div class="answer"><p>No. Engineering maintains the connections. The server checks curated feeds and searches permitted public sources twice using your rules. JP can find jobs outside the curated list, but can’t promise to see every posting or bypass site restrictions.</p></div></details>
     <details class="faq"><summary>Can it apply twice or claim it sent something it didn’t?</summary><div class="answer"><p>The design gives each candidate and job one application record and protects it from concurrent sends. JP logs a confirmed receipt before marking it Applied. If the employer may have received it but didn’t confirm, JP holds the record as Unconfirmed rather than sending a second copy.</p></div></details>
-    <details class="faq"><summary>Are we buying anything or signing up for paid AI?</summary><div class="answer"><p>Proposed sandbox budget: <strong>₱0 additional cash</strong>, excluding staff time and existing subscriptions. Use development tooling and the published <a href="https://developers.cloudflare.com/workers/platform/limits/">Workers</a>, <a href="https://developers.cloudflare.com/d1/platform/pricing/">D1</a> and <a href="https://developers.cloudflare.com/queues/platform/pricing/">Queues</a> free tiers. No extra domain, VPS or AI API plan is requested. Live integration fees, real résumé storage, or higher usage could change the cost; return for approval before spending.</p></div></details>
+    <details class="faq"><summary>Are we buying anything or signing up for paid AI?</summary><div class="answer"><p>Proposed sandbox budget: <strong>₱0 additional cash</strong>, excluding staff time and existing subscriptions. Use development tooling and the published <a href="https://developers.cloudflare.com/workers/platform/limits/">Workers</a>, <a href="https://developers.cloudflare.com/d1/platform/pricing/">D1</a> and <a href="https://developers.cloudflare.com/queues/platform/pricing/">Queues</a> free tiers. No extra domain, VPS, paid search service or AI API plan is requested. Live integration fees, real résumé storage, or higher usage could change the cost; return for approval before spending.</p></div></details>
     <details class="faq"><summary>Does approving this document approve real applications?</summary><div class="answer"><p>No. Approval lets the team move to frontend design with fictional data. It doesn’t approve a live deployment, spending, collecting real résumés, or sending applications. Those decisions come separately.</p></div></details>
   </section>
 
   <section class="block glass callout" id="jp-sim" aria-labelledby="jp-sim-title">
-<p class="eyebrow">Interactive proposal sample · offline simulation</p><h2 id="jp-sim-title">Try a morning run with JP</h2>
-<p>Load Romeo’s fictional profile or change the sample settings. Then run the scheduler once and watch five fictional jobs take different paths.</p>
+<p class="eyebrow">Interactive proposal sample · offline simulation</p><h2 id="jp-sim-title">Try both scheduled runs</h2>
+<p>Load Romeo’s fictional profile and run both checks. See a test receipt in the morning and an unclear “Remote” listing held for review in the afternoon.</p>
 <p class="tip"><strong>Use fictional details only.</strong> The file picker simulates attaching a résumé. It does not read, upload or save the file. This page sends no applications and stores no profile.</p>
 <div class="sim-actions"><button type="button" id="jp-sample">Load Romeo’s sample</button></div>
 <div class="sim-fields">
@@ -148,8 +155,8 @@ ul{padding-left:1.3rem}li+li{margin-top:.5rem}
 <label>Roles <select id="jp-role"><option value="all">Sales Representative or Customer Care Rep</option><option value="sales">Sales Representative</option><option value="care">Customer Care Rep</option></select></label>
 <label>Preferred shift <select id="jp-shift"><option value="day">Day shift</option><option value="night">Night shift</option><option value="any">Either shift</option></select></label>
 <label>Minimum guaranteed monthly pay (PHP) <input id="jp-floor" type="number" min="0" max="999999" value="70000" required></label>
-<label>Daily check time (Manila) <input id="jp-time" type="time" value="09:00" required></label>
-<label>Daily application cap <select id="jp-cap"><option value="1">1 application</option><option value="2">2 applications</option><option value="3">3 applications</option></select></label>
+<label>Morning check (Manila) <input id="jp-morning" type="time" value="09:00" required></label>
+<label>Afternoon check (Manila) <input id="jp-afternoon" type="time" value="15:00" required></label>
 <label class="sim-opt"><input id="jp-enabled" type="checkbox" checked> Auto-Apply enabled for this demo run</label>
 </div>
 <div class="sim-resume">
@@ -158,11 +165,11 @@ ul{padding-left:1.3rem}li+li{margin-top:.5rem}
 <button id="jp-use-resume" type="button">Use fictional résumé instead</button>
 <p id="jp-file-state" class="ec" role="status">No sample résumé attached</p>
 </div>
-<div class="sim-actions"><button id="jp-run" class="sim-primary" type="button">Run scheduled check</button><span class="ec">Each run starts fresh. Try “Either shift” to see an unconfirmed receipt.</span></div>
-<p id="jp-empty" class="ec">Results will appear here. Start by loading the sample and running a check.</p>
+<div class="sim-actions"><button id="jp-run" class="sim-primary" type="button">Simulate both checks</button><span class="ec">Up to one attempt per check. Try “Either shift” to see a missing receipt.</span></div>
+<p id="jp-empty" class="ec">Results will appear here. Start by loading the sample and running both checks.</p>
 <div id="jp-result" hidden>
 <h3>Simulated job dashboard</h3><p id="jp-run-summary" role="status" aria-live="polite"></p>
-<div id="jp-cards" class="sim-rows"></div>
+<div id="jp-cards"></div>
 <h3>Private JP notifications</h3><div id="jp-notices" class="sim-notices"></div>
 </div>
 <noscript><p>Enable JavaScript to run the simulation. You can still read the proposal and Yes/No diagrams above.</p></noscript>
@@ -170,11 +177,11 @@ ul{padding-left:1.3rem}li+li{margin-top:.5rem}
 <section class="block glass callout" id="decision">
     <p class="eyebrow">For the team’s approval</p><h2>Approve the scope and next step</h2>
     <p><strong>Requested decision:</strong> Approve the Job Pool scope above and let Engineering start the frontend design using fictional examples. Agree that genuine automatic sending is part of the scope, and that the demo must show it end to end.</p>
-    <p><strong>After approval:</strong> Design the profile and Auto-Apply settings, dashboard and job details, and JP notification and receipt. Review those screens before implementation. Bring the live-connector, privacy and cost questions back to the team before any live test.</p>
+    <p><strong>After approval:</strong> Design the fictional profile, schedule, dashboard and receipt screens. Ask the team to name an employer-side sandbox owner for a later connection test. Approval does not authorize live applications, real résumés, paid search, AI subscriptions or other spending.</p>
     <p><strong>Status:</strong> Proposed. The sample above is a proposal illustration, not the product frontend or deployment.</p><p class="tip"><strong>Please provide approval to Romeo or provide feedback and/or suggestions.</strong></p>
   </section>
 </main>
 <footer>Vionario Engineering Hub · Project Documentation · Planning draft</footer>
-<script src="job-pool-sim.js"></script>
+<script src="job-pool-sim.js?v=two-checks"></script>
 </body>
 </html>

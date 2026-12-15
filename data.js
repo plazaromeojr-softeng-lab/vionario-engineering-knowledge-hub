@@ -2367,7 +2367,7 @@ window.projects.push({
   id: 'job-pool-proposal',
   title: 'Job Pool',
   status: 'Proposal for planning · For the team’s approval',
-  body: 'Job Pool is a proposed private website for rule-based job matching and automatic applications through authorized connections. Approval moves the team into frontend design with fictional examples only.',
+  body: 'Job Pool is a proposed private website that combines public job discovery with curated feeds. Two configurable checks can attempt up to one authorized application each. No AI subscription is needed for V1. Approval moves the team into frontend design with fictional examples only.',
   parts: [],
   chapters: [],
   links: [
