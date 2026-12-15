@@ -42,11 +42,12 @@ ul{padding-left:1.3rem}li+li{margin-top:.5rem}
 .sim-pill{display:inline-block;border:1px solid var(--line);border-radius:100px;padding:.18rem .58rem;font-size:.77rem;color:var(--accent)}
 .sim-pill.applied{color:var(--mint)}.sim-slot>h4{margin:1rem 0 .55rem}.sim-slot+.sim-slot{margin-top:1.75rem}.sim-job h5{font-size:1rem;margin:.5rem 0 .25rem}.sim-job p,.sim-alert p{font-size:.9rem;margin:.25rem 0}.sim-job details p{padding:0 12px}
 @media(max-width:650px){.sim-fields,.sim-rows,.sim-notices{grid-template-columns:1fr}}
+.header-links{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1rem}.hub-home{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);padding:.4rem .72rem;border-radius:100px;font-weight:680;min-height:44px}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to proposal</a>
-<header><strong>VIONARIO / ENGINEERING HUB</strong><a href="../index.html#/projects">Project Documentation</a></header>
+<header><strong>VIONARIO / ENGINEERING HUB</strong><div class="header-links"><a class="hub-home" href="https://engineering-hub.vionario.com/"><span aria-hidden="true">←</span> Engineering Hub Home</a><a href="../index.html#/projects">Project Documentation</a></div></header>
 <main id="main">
   <div class="hero glass">
     <p class="eyebrow">Proposal for planning</p>
@@ -54,7 +55,7 @@ ul{padding-left:1.3rem}li+li{margin-top:.5rem}
     <p class="lede">Set the rules once. JP finds matching jobs and automatically sends applications where it has permission to do so.</p>
     <p class="ec">Proposed private team website: <strong>job-pool.vionario.com</strong>. Works in the browser, with nothing to install. <strong>Not built or live yet.</strong></p>
     <span class="badge">For the team’s approval</span>
-    <nav aria-label="In this proposal"><a href="#example">Example</a><a href="#schedule">When JP runs</a><a href="#flow">Decision diagrams</a><a href="#scope">Scope</a><a href="#requirements">Requirements</a><a href="#faq">FAQs</a><a href="#jp-sim">Try JP</a><a href="#decision">Approval</a></nav>
+    <nav aria-label="In this proposal"><a href="#example">Example</a><a href="#schedule">When JP runs</a><a href="#flow">Decision diagrams</a><a href="#scope">Scope</a><a href="#requirements">Requirements</a><a href="#faq">FAQs</a><a href="#jp-sim">Try JP</a><a href="#tools">Technology</a><a href="#decision">Approval</a></nav>
   </div>
 
   <section class="block" id="roles" aria-labelledby="jp-changes">
@@ -174,6 +175,7 @@ ul{padding-left:1.3rem}li+li{margin-top:.5rem}
 </div>
 <noscript><p>Enable JavaScript to run the simulation. You can still read the proposal and Yes/No diagrams above.</p></noscript>
 </section>
+<section class="block" id="tools"><p class="eyebrow">If approved</p><h2>Technology we would use</h2><div class="grid"><article class="glass"><h3>HTML, CSS and TypeScript</h3><p>The private dashboard, profile settings and inbox. TypeScript also runs the rule checks for role, location, pay and shift. The first version does not require a model or AI subscription.</p></article><article class="glass"><h3>Cloudflare Workers and Cron Triggers</h3><p><a href="https://developers.cloudflare.com/workers/configuration/cron-triggers/">Cron Triggers</a> wake a Worker on a schedule. The Worker checks who is due using profile time zones, and reserves no more than one attempt per slot. The browser does not have to stay open.</p></article><article class="glass"><h3>Cloudflare D1 and Queues</h3><p><a href="https://developers.cloudflare.com/d1/">D1</a> would store rules, job IDs, attempts and receipts. <a href="https://developers.cloudflare.com/queues/">Queues</a> would run background work. The database, not the queue, prevents a duplicate attempt; a lost receipt stays Unconfirmed.</p></article><article class="glass"><h3>Job discovery and approved submission</h3><p>Start with curated feeds and permitted public sources. Treat job search and submission as separate connections. Add a real submission connector only after an employer-authorized sandbox exists. If no authorized route exists, show the manual Apply link.</p></article><article class="glass"><h3>Private sign-in and document storage</h3><p>Use invite-only access for the pilot. Recheck ownership on every backend request. The production résumé storage and retention policy are separate decisions; no real résumé goes into GitHub Pages or the demo.</p></article><article class="glass"><h3>VS Code, Codex, GitHub and tests</h3><p>Build in a private repo. Run unit tests for match rules and attempt limits. Run integration tests for lost receipts, duplicate events and cross-user access, plus browser QA for the dashboard.</p></article></div><p class="tip"><strong>Cost gate:</strong> Start with fictional data and a mock employer at ₱0 additional cash target. Any paid search, real storage or live integration comes back for approval.</p></section>
 <section class="block glass callout" id="decision">
     <p class="eyebrow">For the team’s approval</p><h2>Approve the scope and next step</h2>
     <p><strong>Requested decision:</strong> Approve the Job Pool scope above and let Engineering start the frontend design using fictional examples. Agree that genuine automatic sending is part of the scope, and that the demo must show it end to end.</p>

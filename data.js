@@ -2374,3 +2374,16 @@ window.projects.push({
     {title: 'Read the full Job Pool proposal and decision diagrams', route: 'website-proposal/job-pool.html'}
   ]
 });
+
+// Standalone AI Receptionist planning proposal.
+window.projects.push({
+  id: 'ai-receptionist-proposal',
+  title: 'AI Receptionist',
+  status: 'Proposal for planning · For the team’s approval',
+  body: 'A browser-first pilot for missed calls. Walk through the decisions, and try a fictional call and inbox before any phone carrier is purchased.',
+  parts: [],
+  chapters: [],
+  links: [
+    {title: 'Read the proposal and try the call simulator', route: 'website-proposal/ai-receptionist.html'}
+  ]
+});
