@@ -2387,3 +2387,59 @@ window.projects.push({
     {title: 'Read the proposal and try the call simulator', route: 'website-proposal/ai-receptionist.html'}
   ]
 });
+
+// Release records, separate from the original planning documents.
+window.projects.push({
+  id: 'job-pool-frontend-release',
+  title: 'Job Pool frontend release',
+  pageTitle: 'Job Pool is live as a frontend',
+  status: 'Frontend live · Backend pending · 17 December 2026',
+  body: 'The approved Job Pool design is now available at its own Vionario address. The release intentionally ships an empty workspace, with no fictional jobs or real applications.',
+  parts: [
+    {title: 'What we shipped', text: 'The Overview puts jobs needing review first and separates confirmed applications from attempts. Jobs, History and Sources have their own views. Notifications and account controls are in the upper-right. Sources is visible without sample entries or editing controls.'},
+    {title: 'From proposal to deployment', text: 'The team reviewed the Hub proposal and simulator, approved Job Pool and refined the frontend. The release removed sample records. The code is in a separate, private GitHub repository. Cloudflare Workers builds the static site from main, and its GitHub access is restricted to Job Pool. The application has its own Vionario subdomain.'},
+    {title: 'What we verified', text: 'We opened the custom domain over HTTPS, loaded Overview and clicked Sources. The workspace reported Not connected. Sources opened with no records and explained that an admin account is needed.'},
+    {title: 'What is not live yet', text: 'Sign-in, source storage, job scanning, matching, résumé intake, notifications and application submission are not connected. The Hub simulator is separate from the live shell. Sound and default background playback were left unchanged.'},
+    {title: 'Next engineering step', text: 'Connect private sign-in and an admin-managed source catalog. Prove one permitted read-only source before enabling scheduling. Test submission separately in a sandbox and count an application as Applied only when a receipt confirms it.'}
+  ],
+  chapters: [],
+  links: [
+    {title: 'Open the live Job Pool frontend', route: 'https://job-pool-web-app.vionario.com/'},
+    {title: 'Read the planning proposal and try its simulator', route: 'website-proposal/job-pool.html'}
+  ]
+}, {
+  id: 'datum-articles-navigation-release',
+  title: 'Datum articles and navigation release',
+  pageTitle: 'Datum website release: two articles and clearer navigation',
+  status: 'Released · 17 December 2026',
+  body: 'Two owner-approved articles are live in Latest News. Inner-page navigation now includes Testimonials and Latest News on desktop, tablet and mobile. The Home header was intentionally left unchanged.',
+  parts: [
+    {title: 'What we published', text: 'Both articles were built as editable Elementor posts from the approved source. They use a collapsible guide on mobile, a desktop guide that stops before the bottom call to action, and native Elementor buttons. Article 2’s Inlet Road reference points to the matching project; approved wording was not rewritten during release.'},
+    {title: 'Publishing checks', text: 'Both posts were found in Latest News, with the rural-block article first and the project-home comparison second at release. They are blog posts, not Project Portfolio items. Article 2’s public link, project reference and bottom calls to action were checked.'},
+    {title: 'What changed in navigation', text: 'Testimonials and Latest News appear after Our Process on inner pages. Desktop spacing fits all seven items on one row, using 15px text from 1200px and 13px below that on desktop. A separate inner-page hamburger menu kept the Home menu intact. The logo, contact strip, Services and Contact Us were retained.'},
+    {title: 'QA and coverage', text: 'The release handoff recorded an inner-page sweep, one-row desktop layout at 1025, 1199, 1200, 1280, 1440 and 1920px, and menu checks at 390 and 768px. These were browser viewport checks. Physical devices and a full signed-out browser sweep of the navbar were not tested.'},
+    {title: 'What stayed out of scope', text: 'The Home header, shared footer, other articles and SEO settings were not changed. Home’s existing desktop wrapping is separate. The client team owns SEO follow-up and confirmation of project details not stated on the linked project page.'}
+  ],
+  chapters: [],
+  links: [
+    {title: 'Datum Latest News', route: 'https://datumprojects.com.au/latest-news/'},
+    {title: 'Building a Custom Home on a Rural Block Near Tamworth? Start With the Site', route: 'https://datumprojects.com.au/building-a-custom-home-on-a-rural-block-near-tamworth-start-with-the-site/'},
+    {title: 'Project Home or Custom Home? A Tamworth Homeowner’s Decision Guide', route: 'https://datumprojects.com.au/project-home-or-custom-home-a-tamworth-homeowners-decision-guide/'},
+    {title: 'Datum Testimonials', route: 'https://datumprojects.com.au/testimonials/'}
+  ]
+});
+
+const jobPoolProposalRecord = window.projects.find(project => project.id === 'job-pool-proposal');
+jobPoolProposalRecord.status = 'Approved proposal · Frontend released';
+jobPoolProposalRecord.body = 'The team approved the planning proposal. The frontend is live as an empty workspace; job discovery and submission are not connected. See the release record for what shipped and what remains.';
+jobPoolProposalRecord.links.unshift({title: 'Read the Job Pool frontend release', route: '#/doc/job-pool-frontend-release'});
+
+const engineeringReleaseLog = window.projects.find(project => project.id === 'engineering-change-log');
+engineeringReleaseLog.chapters.unshift(
+  {id: 'job-pool-live-2026-12-17', title: 'Dec 17, 2026 | Job Pool frontend released', body: 'The HTTPS workspace and empty Sources page were verified. Backend work remains open.', parts: []},
+  {id: 'datum-website-live-2026-12-17', title: 'Dec 17, 2026 | Datum articles and inner navigation released', body: 'Both posts went live in Latest News. Inner-page navigation gained Testimonials and Latest News, with the Home header kept separate.', parts: []}
+);
+engineeringReleaseLog.links.unshift(
+  {title: 'Job Pool frontend release', route: '#/doc/job-pool-frontend-release'},
+  {title: 'Datum articles and navigation release', route: '#/doc/datum-articles-navigation-release'}
+);
