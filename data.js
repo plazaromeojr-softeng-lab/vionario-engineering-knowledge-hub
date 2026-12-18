@@ -2443,3 +2443,14 @@ engineeringReleaseLog.links.unshift(
   {title: 'Job Pool frontend release', route: '#/doc/job-pool-frontend-release'},
   {title: 'Datum articles and navigation release', route: '#/doc/datum-articles-navigation-release'}
 );
+
+// Separate final Phase 1 proposal; the original planning document remains intact.
+window.projects.push({
+  id: 'ai-receptionist-phase-1',
+  title: 'AI Receptionist: Phase 1 Inbound Pilot',
+  status: 'Final proposal · For team review',
+  body: 'Provider-independent inbound plan. See how the SIP handoff connects the caller to the voice agent and how the app stores a callback ticket. Local storage verified; live SIP proof pending.',
+  parts: [],
+  chapters: [],
+  links: [{title: 'Open the Phase 1 proposal', route: 'website-proposal/ai-receptionist-phase-1.html'}]
+});
