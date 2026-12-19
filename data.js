@@ -2456,7 +2456,7 @@ window.projects.push({
   id: 'ai-receptionist-phase-1',
   title: 'AI Receptionist: Phase 1 Inbound Pilot',
   status: 'Final proposal · For team review',
-  body: 'Provider-independent inbound plan. See how the SIP handoff connects the caller to the voice agent and how the app stores a callback ticket. Local storage verified; live SIP proof pending.',
+  body: 'Retell is the proposed voice layer. A browser call saved one confirmed callback ticket locally; the standalone hosted demo and real carrier/SIP routing are not yet verified.',
   parts: [],
   chapters: [],
   links: [{title: 'Open the Phase 1 proposal', route: 'website-proposal/ai-receptionist-phase-1.html'}]
