@@ -2434,7 +2434,7 @@ jobPoolProposalRecord.status = 'Approved proposal · Frontend released';
 jobPoolProposalRecord.body = 'The team approved the planning proposal. The frontend is live as an empty workspace; job discovery and submission are not connected. See the release record for what shipped and what remains.';
 jobPoolProposalRecord.links.unshift({title: 'Read the Job Pool frontend release', route: '#/doc/job-pool-frontend-release'});
 jobPoolProposalRecord.status = 'Assisted Apply V1 · Proposal for team review';
-jobPoolProposalRecord.body = 'The public frontend is live. The revised proposal explains why Job Pool prepares applications while the applicant reviews and submits on the official form. Assisted Apply is not live.';
+jobPoolProposalRecord.body = 'The public frontend is live. Assisted Apply proposes user-approved email for listings that expressly accept it, with manual portal submission for other jobs. The email rehearsal was tested locally; live sending is not connected.';
 jobPoolProposalRecord.links = [
   {title: 'Read the current Assisted Apply proposal', route: 'website-proposal/job-pool-assisted-apply.html'},
   {title: 'Read the Job Pool frontend release', route: '#/doc/job-pool-frontend-release'},
