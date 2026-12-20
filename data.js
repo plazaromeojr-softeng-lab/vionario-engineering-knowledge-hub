@@ -2461,3 +2461,6 @@ window.projects.push({
   chapters: [],
   links: [{title: 'Open the Phase 1 proposal', route: 'website-proposal/ai-receptionist-phase-1.html'}]
 });
+
+// Add the voice comparison proposal without replacing Phase 1.
+window.projects.push({id:'ai-receptionist-voice-agent-evaluation',title:'AI Receptionist: Five Voice Agent Proposals',status:'Proposal · For team review',body:'Five voice models, two call routes, one Vionario inbox. Includes deployment costs and the pilot acceptance plan.',parts:[],chapters:[],links:[{title:'Open the five-option proposal',route:'website-proposal/ai-receptionist-voice-agent-evaluation.html'}]});
