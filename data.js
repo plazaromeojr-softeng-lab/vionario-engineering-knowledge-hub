@@ -213,6 +213,37 @@ window.projects = [
     "parts": [],
     "chapters": [
       {
+        "id": "ai-receptionist-preparation-2026-12-23",
+        "title": "Dec 23, 2026, evening Manila | AI Receptionist Phase 1 preparation",
+        "body": "Preparation reached 31 of 37 checklist items. The approved customer-card UX, engineering specifications, account inventory and deployment plan are aligned. This is preparation, not a deployed application or live receptionist.",
+        "parts": [
+          {
+            "title": "Project and design",
+            "text": "Archived the three legacy project folders and verified the ZIP. Created a clean private pilot repository with locked dependencies and offline preparation checks (2 tests and CI tooling passed). Reviewed the Figma team prototype: one customer card with separate call records, movable card, lead history, client/admin workspaces, review and manual callback. Verified desktop interactions; no live backend. Approved API contract and data model; private documentation-only commit dc6c701. Updated the Hub blueprint with plain-English explanations throughout."
+          },
+          {
+            "title": "Zadarma and Retell",
+            "text": "Company email hello@vionario.com verified for Zadarma Standard and Retell Vionario workspace. Retell unpublished single-prompt inbound agent: Tell 1, Willa (British), English (Australia); trial balance $10, upcoming invoice $0 and auto-recharge off when checked. Zadarma Australian phone number not purchased or activated."
+          },
+          {
+            "title": "Supabase and Sentry",
+            "text": "Supabase Vionario AI Receptionist Pilot created on Free, Sydney, status Healthy. Data API enabled; automatic grants disabled; automatic RLS enabled. Sentry Vionario organization, EU, python-fastapi project, error monitoring only; 14-day trial then free Developer plan as shown. Owner confirmed project credentials and DSN saved privately. No database migrations, real customer records or sent error events."
+          },
+          {
+            "title": "Hosting and domain",
+            "text": "Render Vionario Hobby workspace: no payment card, no deployed services or pending charges. Cloudflare vionario.com Free zone active; DNS records access verified. Selected receptionist-pilot.vionario.com (no matching record at check); existing Hub and ChatGPT Site hostname untouched. No hosting purchase, deployment or DNS change."
+          },
+          {
+            "title": "Pending (6)",
+            "text": "Five Zadarma items: company-controlled phone verification, legal documents, number eligibility and managed use, final monthly price/budget, number activation. One Sentry test: confirm real scrubbed error reporting during application development. Live routing, secure app implementation and all Phase 1 acceptance tests still pending; hosted app target December 27, subject to QA and approvals."
+          },
+          {
+            "title": "Evidence",
+            "text": "https://engineering-hub.vionario.com/website-proposal/ai-receptionist-phase-1-blueprint.html"
+          }
+        ]
+      },
+      {
         "id": "vault-v2-release-2026-12-06",
         "title": "Dec 6, 2026, 10:51–10:53 a.m. Manila | Template Vault V2 released",
         "body": "DeepClean, BuildCraft and Climate were updated on their existing public WordPress URLs. The revised demos use native Elementor layouts, industry-specific content and improved mobile presentation. Work and Contact were unchanged according to the release report.",
