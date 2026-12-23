@@ -2464,3 +2464,6 @@ window.projects.push({
 
 // Add the voice comparison proposal without replacing Phase 1.
 window.projects.push({id:'ai-receptionist-voice-agent-evaluation',title:'AI Receptionist: Five Voice Agent Proposals',status:'Proposal · For team review',body:'Five voice models, two call routes, one Vionario inbox. Includes deployment costs and the pilot acceptance plan.',parts:[],chapters:[],links:[{title:'Open the five-option proposal',route:'website-proposal/ai-receptionist-voice-agent-evaluation.html'}]});
+
+// Phase 1 discussion mock: preparation and infrastructure, not release authorization.
+window.projects.push({id:'ai-receptionist-phase-1-blueprint',title:'AI Receptionist: Phase 1 Blueprint & Preparation',status:'Discussion mock · Preparation in progress',body:'End-to-end infrastructure and collapsible preparation checklist. Separates CEO-dependent requirements, verified readiness, build and release gates.',parts:[],chapters:[],links:[{title:'Open blueprint and preparation checklist',route:'website-proposal/ai-receptionist-phase-1-blueprint.html'}]});
