@@ -2467,3 +2467,6 @@ window.projects.push({id:'ai-receptionist-voice-agent-evaluation',title:'AI Rece
 
 // Phase 1 discussion mock: preparation and infrastructure, not release authorization.
 window.projects.push({id:'ai-receptionist-phase-1-blueprint',title:'Vionario AI Receptionist Blueprint',status:'Phase 1 · Preparation in progress',body:'End-to-end infrastructure and collapsible preparation checklist. Separates CEO-dependent requirements, verified readiness, build and release gates.',parts:[],chapters:[],links:[{title:'Open blueprint and preparation checklist',route:'website-proposal/ai-receptionist-phase-1-blueprint.html'}]});
+
+// Interactive Phase 1 UX design preview.
+window.projects.push({id:'ai-receptionist-phase-1-ux',title:'Vionario AI Receptionist — UX Design',status:'Frontend prototype · Sample data',body:'Interactive admin portal and client call inbox aligned with the Phase 1 blueprint. Simulate call-card intake, correction, review and callback completion.',parts:[],chapters:[],links:[{title:'Open the interactive UX prototype',route:'website-proposal/ai-receptionist-phase-1-ux.html'},{title:'Phase 1 blueprint',route:'website-proposal/ai-receptionist-phase-1-blueprint.html'}]});
