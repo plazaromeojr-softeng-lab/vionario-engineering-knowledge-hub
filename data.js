@@ -2501,3 +2501,205 @@ window.projects.push({id:'ai-receptionist-phase-1-blueprint',title:'Vionario AI 
 
 // Interactive Phase 1 UX design preview.
 window.projects.push({id:'ai-receptionist-phase-1-ux',title:'Vionario AI Receptionist — UX Design',status:'Frontend prototype · Sample data',body:'Interactive admin portal and client call inbox aligned with the Phase 1 blueprint. Simulate call-card intake, correction, review and callback completion.',parts:[],chapters:[],links:[{title:'Open the interactive UX prototype',route:'website-proposal/ai-receptionist-phase-1-ux.html'},{title:'Phase 1 blueprint',route:'website-proposal/ai-receptionist-phase-1-blueprint.html'}]});
+
+// Dated 28 Dec 2026 release and draft handoff; historical entries remain intact.
+window.projects.push({
+  "id": "team-progress-2026-12-28",
+  "title": "Daily Task & Progress Report — 28 December 2026",
+  "status": "Team update · Internal pilots ready for review",
+  "body": "Romeo Plaza Jr. | CTO. This dated record consolidates the three team updates shared on December 28. The team reports focus on working features, user workflows and remaining approvals. The final JP background-generation verification was completed after the reports were originally shared.",
+  "parts": [],
+  "chapters": [
+    {
+      "id": "team-ai-receptionist-2026-12-28",
+      "title": "AI Receptionist — Phase 1",
+      "body": "The application and illustrated documentation are live for internal training and review.",
+      "parts": [
+        {
+          "title": "What already works",
+          "text": "Separate Admin and Demo Client access, real browser test calls with recordings and transcripts, call review, customer cards, missed-call and callback tracking, and a training workspace. Client onboarding controls are prepared; full invitation, recovery and access-removal acceptance still needs testing."
+        },
+        {
+          "title": "End-to-end workflow",
+          "text": "In the pilot, a browser test call collects and confirms caller details. The call record, transcript and recording appear in the dashboard; staff reviews the lead, creates or links a customer card, and completes follow-up. Real Australian phone routing is not yet active."
+        },
+        {
+          "title": "Next priorities",
+          "text": "Team feedback; Australian Zadarma number verification and activation; always-on hosting budget; backups, Sentry and security/operational acceptance; real phone-call testing before customer onboarding."
+        }
+      ]
+    },
+    {
+      "id": "team-job-pool-2026-12-28",
+      "title": "Job Pool — Phase 1",
+      "body": "The private job application assistant is live and ready for internal review. It uses public job feeds and consented AI assistance.",
+      "parts": [
+        {
+          "title": "What already works",
+          "text": "Invited user sign-in, saved profiles and work preferences, background discovery and matching, shortlist and dismiss/restore, AI job evaluation and draft preparation, application tracking, follow-up dates, notifications and aggregate Admin view."
+        },
+        {
+          "title": "End-to-end workflow",
+          "text": "Sign in and save preferences; JP discovers and matches jobs in the background. Review matches, save a job and let AI prepare requirement checks and application materials; review the draft, apply manually and track progress. The improved requirement-level structured result was verified from scheduled production processing. This confirms generation, not an applicant's qualifications or draft accuracy."
+        },
+        {
+          "title": "Next priorities",
+          "text": "Team feedback and wider account, security and operational acceptance. Review Gmail and human-approved email submission for Phase 2. No employer applications sent by JP."
+        }
+      ]
+    },
+    {
+      "id": "team-daily-progress-2026-12-28",
+      "title": "Daily progress and remaining priorities",
+      "body": "Internal Phase 1 releases and documentation completed for both products. Jerome completed the three remaining Datum article drafts at operator level.",
+      "parts": [
+        {
+          "title": "Datum Projects",
+          "text": "Three article drafts prepared and tested in native Elementor with approved content and image ALT. Article 3 SEO score reached the agreed target; Articles 4 and 5 await SEO-owner configuration. Drafts have not been published. Independent QA, acceptance of minor design differences, and publication approval remain."
+        },
+        {
+          "title": "Pending requirements",
+          "text": "Australian number and reliable hosting, call routing, monitoring, backups and security; team feedback and readiness review; Datum independent QA and approval; Phase 2 email integration review."
+        },
+        {
+          "title": "Release boundary",
+          "text": "No new paid services purchased during this release work. No employer applications sent through JP. Core internal pilot delivery is complete, not client production acceptance."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "title": "AI Receptionist app",
+      "route": "https://app.vionario.com/"
+    },
+    {
+      "title": "AI Receptionist blueprint",
+      "route": "website-proposal/ai-receptionist-phase-1-blueprint.html"
+    },
+    {
+      "title": "AI Receptionist readiness",
+      "route": "website-proposal/ai-receptionist-phase-1-readiness.html"
+    },
+    {
+      "title": "Admin and support manual",
+      "route": "website-proposal/ai-receptionist-admin-support-manual.html"
+    },
+    {
+      "title": "Client manual",
+      "route": "website-proposal/ai-receptionist-client-manual.html"
+    },
+    {
+      "title": "Job Pool private app",
+      "route": "https://job-pool-private.vionario.com/login"
+    },
+    {
+      "title": "Job Pool blueprint",
+      "route": "website-proposal/job-pool-assisted-apply.html"
+    },
+    {
+      "title": "Job Pool readiness",
+      "route": "website-proposal/job-pool-readiness.html"
+    },
+    {
+      "title": "Job Pool user manual",
+      "route": "website-proposal/job-pool-user-manual.html"
+    },
+    {
+      "title": "Datum draft handoff",
+      "route": "#/doc/datum-articles-draft-handoff-2026-12-28"
+    }
+  ]
+},{
+  "id": "datum-articles-draft-handoff-2026-12-28",
+  "title": "Datum Projects — Articles 3–5 Draft Handoff",
+  "status": "Draft preparation complete · Management review pending",
+  "body": "December 28, 2026. Jerome completed the three assigned native Elementor drafts. This handoff records operator-reported implementation and QA, not an independently verified live publication. Existing earlier articles and unrelated content were reportedly preserved.",
+  "parts": [],
+  "chapters": [
+    {
+      "id": "datum-a3-2026-12-28",
+      "title": "Article 3 — Home extension approvals",
+      "body": "Does a Home Extension Need Council Approval in Tamworth? WordPress Draft #3064. The operator reported the approved content was preserved, including 1 H1, 6 H2s, 5 FAQs, 12 sources, 28 citations and six guide anchors.",
+      "parts": [
+        {
+          "title": "What changed",
+          "text": "Native editable widgets, an accessible semantic comparison table inside a Text Editor widget, corrected mobile cell padding and keyboard focus, a dedicated exact-byte hero attachment with approved ALT. Shared media was untouched. Approved SEO title and description, BlogPosting schema and slug were retained; Rank Math reached 80/100 without keyword stuffing."
+        },
+        {
+          "title": "Open",
+          "text": "Independent QA and publication approval; final canonical and indexing checks after authorized publication. Some external-source checks used cached responses."
+        }
+      ]
+    },
+    {
+      "id": "datum-a4-2026-12-28",
+      "title": "Article 4 — Living at home during a major extension",
+      "body": "Can You Live at Home During a Major Extension? WordPress Draft #3096. Operator reported all 158 source blocks, 14 links, seven anchors and eleven editable worksheet rows present.",
+      "parts": [
+        {
+          "title": "What changed",
+          "text": "Three approved images with ALT, native Elementor content, sticky sidebar, corrected line-height and Spring Ridge image sizing. Responsive viewport checks found no horizontal overflow. Approved eyebrow contrast fix passed (5.49:1); all 21 tested text styles passed. Two external links opened in Chrome."
+        },
+        {
+          "title": "Open",
+          "text": "SEO untouched. Minor breakpoint, tablet sticky and image-crop differences remain. Physical-device, screen-reader, phone-width keyboard activation and hover contrast testing remain limited."
+        }
+      ]
+    },
+    {
+      "id": "datum-a5-2026-12-28",
+      "title": "Article 5 — Multigenerational custom home",
+      "body": "Planning a Multigenerational Custom Home? Start With How Everyone Will Live. WordPress Draft #3123. Operator reported all 76 source text blocks, eight anchors, nine editable worksheet entries, 12 citations and six sources present.",
+      "parts": [
+        {
+          "title": "What changed",
+          "text": "Exact approved hero bytes, ALT, caption and link; five internal links returned 200. Native Elementor layout, desktop sticky sidebar and mobile guide; no measured overflow or contrast failure. The darker citation and hover colour was applied beyond the authorized eyebrow-only adjustment and awaits acceptance."
+        },
+        {
+          "title": "Open",
+          "text": "SEO untouched, verify external references and actual phone-width keyboard use. Minor breakpoint differences and physical-device/screen-reader checks remain."
+        }
+      ]
+    },
+    {
+      "id": "datum-release-gates-2026-12-28",
+      "title": "Review and publishing gates",
+      "body": "Draft-only assignment complete. Article 1 remains Draft; Article 2 remains Published. No new articles were published, no shared templates or global styles changed per operator reports.",
+      "parts": [
+        {
+          "title": "Evidence and limitations",
+          "text": "Jerome reported screenshot and QA packages for all three drafts. The handoff was recovered from his operator reports; evidence ZIP contents and live authenticated draft states have not been independently rechecked. No independent Codex clearance was performed."
+        },
+        {
+          "title": "Next",
+          "text": "Obtain independent QA, accept Article 5 accessibility-related colour changes, finish Articles 4 and 5 SEO with the designated owner, then obtain CTO/CEO publishing approval and run post-publication checks. Draft previews remain available only via authenticated WordPress; no private preview credentials or unpublished source content are included here."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "title": "Earlier Datum release (historical)",
+      "route": "#/doc/datum-articles-navigation-release"
+    },
+    {
+      "title": "Datum Latest News",
+      "route": "https://datumprojects.com.au/latest-news/"
+    },
+    {
+      "title": "Daily consolidated team report",
+      "route": "#/doc/team-progress-2026-12-28"
+    }
+  ]
+});
+jobPoolProposalRecord.status = 'Phase 1 · Private internal pilot live';
+jobPoolProposalRecord.body = 'Private Job Pool is live for team review: background public-feed discovery, profile matching, AI-assisted preparation, review and tracking. Gmail is Phase 2. The earlier frontend-only release remains archived.';
+jobPoolProposalRecord.links = [{title:'Open private pilot',route:'https://job-pool-private.vionario.com/login'},{title:'Phase 1 blueprint',route:'website-proposal/job-pool-assisted-apply.html'},{title:'Readiness checklist',route:'website-proposal/job-pool-readiness.html'},{title:'Illustrated user manual',route:'website-proposal/job-pool-user-manual.html'},...jobPoolProposalRecord.links.slice(1)];
+window.projects.find(p=>p.id==='ai-receptionist-phase-1-blueprint').links.unshift({title:'Open live internal pilot',route:'https://app.vionario.com/'});
+const datumHistorical = window.projects.find(p=>p.id==='datum-articles-navigation-release');
+datumHistorical.status = 'Historical release · 17 December 2026';
+datumHistorical.body += ' Subsequent status: Article 1 was returned to Draft, Article 2 remains published, and Articles 3–5 have been prepared as drafts. See the dated handoff.';
+datumHistorical.links.unshift({title:'December 28 draft handoff',route:'#/doc/datum-articles-draft-handoff-2026-12-28'});
+engineeringReleaseLog.chapters.unshift({id:'engineering-release-2026-12-28',title:'Dec 28, 2026 | Phase 1 pilots and Datum draft handoff',body:'AI Receptionist and Job Pool internal team releases are live; operator-reported Datum draft preparation is complete. Romeo reported all three team updates posted. The final JP structured AI generation was confirmed after the original reports.',parts:[{title:'Verified product release',text:'AI Receptionist internal training workflow and documentation verified; 41 readiness items reviewed, 431 local checks. JP private release and documentation verified; 48 automated checks, independent source-only review findings fixed, live applicant and sole Admin acceptance, and one refined structured AI result verified from the scheduled queue. Broader operational acceptance is still open.'},{title:'Drafts, not production publication',text:'Three Datum article drafts completed with operator QA. CEO/CTO review, SEO owner, independent QA and publishing gate remain.'}]});
+engineeringReleaseLog.links.unshift({title:'28 December daily progress report',route:'#/doc/team-progress-2026-12-28'},{title:'28 December Datum draft handoff',route:'#/doc/datum-articles-draft-handoff-2026-12-28'});
