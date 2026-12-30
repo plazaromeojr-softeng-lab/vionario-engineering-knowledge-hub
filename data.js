@@ -213,6 +213,29 @@ window.projects = [
     "parts": [],
     "chapters": [
       {
+        "id": "pilot-updates-2026-12-30-evening",
+        "title": "Dec 30, 2026, evening Manila | Job Pool and AI Receptionist pilot updates",
+        "body": "Both existing internal pilots were updated without new paid services. The expanded production integrations remain separate from the live manual workflows.",
+        "parts": [
+          {
+            "title": "Job Pool",
+            "text": "Simplified profile and Jobs workflow released: one final save, compatible-location filtering with a separate browse view, private Add a job, expanded preview and focused selected-job review. Controlled local Gmail self-delivery with a test PDF and a private Calendar event passed; company domain ownership verified. Live Google verification, consent, invitations, and n8n discovery and AI preparation remain pending. No employer applications sent by the app."
+          },
+          {
+            "title": "AI Receptionist",
+            "text": "Optional role-specific Help Tour is live for existing Admin and Client controls. Revised appointment booking, staff follow-up and notification workflows passed isolated staging QA, but were not deployed. Australian number activation, Retell call routing, actual Calendar booking, Gmail and both Sheets routes still require real end-to-end acceptance. No new calls or messages were sent."
+          },
+          {
+            "title": "Datum Article 1",
+            "text": "The published Article 1 content and six unique link destinations were checked against the approved source; independent content review completed. Live mobile/keyboard, table accessibility and separate design/SEO acceptance remain. No article changes were made during the independent review."
+          },
+          {
+            "title": "Live apps and blueprints",
+            "text": "https://job-pool-private.vionario.com/login | https://engineering-hub.vionario.com/website-proposal/job-pool-assisted-apply.html | https://app.vionario.com/ | https://engineering-hub.vionario.com/website-proposal/ai-receptionist-phase-1-blueprint.html"
+          }
+        ]
+      },
+      {
         "id": "ai-receptionist-preparation-2026-12-23",
         "title": "Dec 23, 2026, evening Manila | AI Receptionist Phase 1 preparation",
         "body": "Preparation reached 31 of 37 checklist items. The approved customer-card UX, engineering specifications, account inventory and deployment plan are aligned. This is preparation, not a deployed application or live receptionist.",
